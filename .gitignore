@@ -28,4 +28,8 @@ dist-ssr
 # Environment variables (secrets - never commit)
 # .env
 # .env.local
-# .env.*.local.env
+# .env.*.local
+
+.env
+.env.local
+.env.*.local
