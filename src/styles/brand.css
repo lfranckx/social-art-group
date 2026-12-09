@@ -89,3 +89,7 @@ html body .service-card .service-kicker { font-weight: 700; }
 html body .contact-section *, html body .services-section * { border-radius: revert !important; }
 html body .services-section .service-card, html body .services-inner { border-radius: 20px !important; }
 html body .btn, html body .sag-pill, html body .inquiry-option, html body .contact-section button { border-radius: 50px !important; }
+/* header backdrop on light pages after scrolling */
+html body .sag-hdr { transition: background-color .35s, backdrop-filter .35s, padding .35s; }
+html body .sag-hdr--bd-white { background: rgba(255,255,255,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding-top: 12px; padding-bottom: 12px; }
+html body .sag-hdr--bd-sand { background: rgba(210,197,187,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding-top: 12px; padding-bottom: 12px; }

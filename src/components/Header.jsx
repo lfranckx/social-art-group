@@ -59,6 +59,17 @@ export default function Header() {
   }, [artist]);
   const light = (pathname.startsWith("/artists") && !(artist && onHero)) || pathname.startsWith("/agency") || pathname.startsWith("/partnerships");
 
+  // once you scroll on a light page the bar gets a soft backdrop, so its
+  // links never sit on top of page content
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 60);
+    const raf = requestAnimationFrame(on);
+    window.addEventListener("scroll", on, { passive: true });
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", on); };
+  }, []);
+  const backdrop = scrolled && light && !home ? (pathname.startsWith("/agency") ? "sag-hdr--bd-sand" : "sag-hdr--bd-white") : "";
+
   // close menus on route change (state-during-render pattern, no effect)
   const [prevPath, setPrevPath] = useState(pathname);
   if (prevPath !== pathname) { setPrevPath(pathname); setOpen(false); setEnq(false); }
@@ -67,7 +78,7 @@ export default function Header() {
 
   return (
     <>
-      <header className={`sag-hdr ${home ? "sag-hdr--home" : "sag-hdr--inner"} ${onHero ? "sag-hdr--onhero" : ""}`}>
+      <header className={`sag-hdr ${home ? "sag-hdr--home" : "sag-hdr--inner"} ${onHero ? "sag-hdr--onhero" : ""} ${backdrop}`}>
         <div className="sag-hdr__left">
           {!home && (
             <Link to="/" className="sag-hdr__mark" aria-label="Social Art Group home">
