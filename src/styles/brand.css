@@ -445,3 +445,31 @@ html body .sag-404__links .sag-pill { padding: 12px 26px; border: 1px solid rgba
   html body .sag-burger { flex-direction: column; gap: 7.5px; justify-content: center; }
   html body .sag-burger span { width: 26px; flex: none; }
 }
+
+/* ================= footer v2: centred container, even columns, even spacing ================= */
+html body footer.sag-footer {
+  display: grid !important; grid-template-columns: 140px repeat(3, minmax(0, 1fr)) !important;
+  gap: 40px 56px !important; justify-content: stretch !important; align-items: start;
+  max-width: 1200px; margin: 0 auto; box-sizing: border-box;
+  padding: 120px 48px 48px !important; font-size: 15px;
+}
+html body footer.sag-footer a.sag-footer__cta { grid-column: 1 / -1; justify-self: start !important; text-align: left; margin: 0 0 24px !important; padding-bottom: 40px; border-bottom: 1px solid currentColor; border-bottom-color: rgba(127,127,127,.3); width: 100%; box-sizing: border-box; }
+html body .sag-footer__col { gap: 0 !important; min-width: 0; }
+html body .sag-footer__col a, html body .sag-footer__col p:not(.sag-footer__h) { display: block !important; min-height: 0 !important; padding: 3px 0; line-height: 1.5; overflow-wrap: anywhere; }
+html body .sag-footer__h { margin: 20px 0 4px !important; font-size: 11px !important; letter-spacing: .2em !important; text-transform: uppercase; opacity: .55; font-weight: 400 !important; }
+html body .sag-footer__col > .sag-footer__h:first-child { margin-top: 0 !important; }
+html body .sag-footer__mark img { width: 72px; }
+html body .sag-footer__legal { grid-column: 1 / -1; text-align: left !important; margin: 16px 0 0 !important; padding-top: 24px; border-top: 1px solid rgba(127,127,127,.3); }
+@media (max-width: 1024px) {
+  html body footer.sag-footer { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; padding: 96px 32px 40px !important; }
+  html body .sag-footer__mark { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  html body footer.sag-footer { grid-template-columns: 1fr 1fr !important; gap: 32px 24px !important; padding: 72px 20px 32px !important; }
+  html body footer.sag-footer a.sag-footer__cta { padding-bottom: 28px; }
+  html body .sag-footer__col a, html body .sag-footer__col p:not(.sag-footer__h) { padding: 8px 0; }
+}
+@media (max-width: 600px) {
+  html body .sag-footer__col:first-of-type { grid-column: 1 / -1; }
+  html body .sag-footer__col a, html body .sag-footer__col p:not(.sag-footer__h) { overflow-wrap: normal; }
+}
