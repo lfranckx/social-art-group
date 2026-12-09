@@ -139,3 +139,41 @@ html body .sag-roster__dash { position: static; width: 24px; height: 1px; backgr
 html body .sag-roster__cat.is-active .sag-roster__dash { opacity: 1; width: 24px; }
 html body .sag-roster__cat:not(.is-active) .sag-roster__dash { opacity: .5; width: 12px; }
 @media (max-width: 760px) { html body .sag-roster__col { grid-auto-flow: row; grid-template-rows: none !important; width: auto !important; } }
+
+/* ---------- Pass 3 (live review): artist hero, colour grids, menu, partnerships, agency ---------- */
+/* artist hero pinned behind the page; portfolio scrolls up over it */
+html body .sag-ahero { height: 100vh; background: transparent; overflow: visible; }
+html body .sag-ahero__pin { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #000; }
+html body .sag-ahero__img { filter: grayscale(1) blur(14px); transform: scale(1.08); }
+html body .sag-ahero__shade { background: rgba(0,0,0,.25); }
+html body .sag-artist__body, html body .sag-acta, html body .sag-artist ~ footer, html body .sag-footer { position: relative; z-index: 1; background: #fff; }
+/* portfolio photos are shown in full colour on the reference */
+html body .sag-jgrid__item img { filter: none; }
+html body .sag-jgrid__item:hover img { transform: scale(1.02); }
+/* partnerships: colour tiles sized to the screen height (~56vh), slower drift */
+html body .sg-partner__tile { flex-basis: calc(56vh * 0.5625); height: 56vh; min-height: 420px; min-width: 236px; }
+html body .sg-partner__tile img { filter: brightness(.85); }
+html body .sg-partner__tile figcaption { top: 50%; transform: translateY(-50%); }
+html body .sg-partner__track { animation-duration: 90s; }
+/* menu: 60vw video panel centred, logo on top, links at 60% until hover */
+html body .sag-menu__visual { left: 20vw; top: calc(50vh - 16.875vw); width: 60vw; height: 33.75vw; }
+html body .sag-menu__img img { opacity: .25; }
+html body .sag-menu__links a { opacity: .6; transition: opacity .3s; }
+html body .sag-menu__links a:hover { opacity: 1; }
+html body .sag-menu__links { top: 42vh; }
+/* agency covers sit at 60% like the reference */
+html body .sg-agency__cover { background: #000; }
+html body .sg-agency__cover img { filter: grayscale(1); opacity: .6; }
+html body .sag-menu__mark { font-size: 4.4vw; white-space: nowrap; }
+html body .sg-partner__tile figcaption { left: 20px; right: 20px; font-size: 18px; line-height: 1.3; }
+@media (max-width: 760px) { html body .sag-menu__mark { font-size: 7vw; } }
+html body .sg-partner__tile figcaption { white-space: normal; font-size: 16px; }
+@media (max-width: 760px) {
+  html body .sag-menu__links { top: 110px; left: 20px; width: auto; align-items: flex-start; gap: 22px; }
+  html body .sag-menu__visual { left: 20px; right: 20px; width: auto; top: 330px; height: 52vw; }
+  html body .sag-artist__body { grid-template-columns: 1fr; gap: 24px; padding: 32px 16px 48px; }
+  html body .sag-sidenav { position: static; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 10px 16px; }
+  html body .sag-sidenav__item { font-size: 15px; line-height: 20px; }
+  html body .sag-abio { max-width: none; }
+}
+html body .sg-partner__tile figcaption { font-size: 14px; letter-spacing: .04em; overflow-wrap: anywhere; }
