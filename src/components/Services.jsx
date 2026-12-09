@@ -95,7 +95,7 @@ export default function Services() {
           <a href="#hero" className="services-topbar-logo" aria-label="Home" />
           <div className="services-topbar-socials" aria-label="Social links">
             <a
-              href="https://www.instagram.com/socialartgroup/"
+              href="https://instagram.com"
               target="_blank"
               rel="noreferrer"
               className="social-link"

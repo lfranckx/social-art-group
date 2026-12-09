@@ -9,7 +9,7 @@ import logoWhite from "../assets/Logo_White-Square.webp";
 import logoBlack from "../assets/Logo_Black-Square.webp";
 import "../styles/chrome.css";
 
-const IG = "https://www.instagram.com/socialartgroup/";
+const IG = "https://instagram.com";
 
 function IgIcon() {
   return (

@@ -274,7 +274,7 @@ export default function Contact({ asPage = false }) {
       <div className="contact-inner">
         <div className="contact-topbar">
           <div className="contact-topbar-socials">
-            <a href="https://www.instagram.com/socialartgroup/" aria-label="Instagram" target="_blank" rel="noreferrer" className="social-link">
+            <a href="https://instagram.com" aria-label="Instagram" target="_blank" rel="noreferrer" className="social-link">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6.5A4.5 4.5 0 1016.5 13 4.5 4.5 0 0012 8.5zm6.6-3.4a1.1 1.1 0 11-1.1-1.1 1.1 1.1 0 011.1 1.1z"/></svg>
             </a>
           </div>
@@ -350,7 +350,7 @@ export default function Contact({ asPage = false }) {
               <div className="contact-row"><p className="label">email:</p><p className="value"><a href="mailto:marlene@socialartgroup.com">marlene@socialartgroup.com</a></p></div>
               <div className="contact-row"><p className="label">phone:</p><p className="value"><a href="tel:9175137555">+1 917 513 7555</a></p></div>
               <div className="contact-row"><p className="label">address:</p><p className="value">1070 norumbega dr. monrovia, ca 91016</p></div>
-              <div className="contact-row"><p className="label">instagram:</p><p className="value"><a href="https://instagram.com/socialartgroup" target="_blank" rel="noreferrer">@socialartgroup</a></p></div>
+              <div className="contact-row"><p className="label">instagram:</p><p className="value"><a href="https://instagram.com" target="_blank" rel="noreferrer">@socialartgroup</a></p></div>
               <div className="contact-row"><p className="label">website:</p><p className="value"><a href="https://socialartgroup.com">socialartgroup.com</a></p></div>
             </div>
           </div>

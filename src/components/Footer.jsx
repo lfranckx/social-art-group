@@ -23,7 +23,7 @@ export default function Footer() {
         <p className="sag-footer__h">phone</p>
         <a href="tel:+19175137555">+1 917 513 7555</a>
         <p className="sag-footer__h">instagram</p>
-        <a href="https://instagram.com/socialartgroup" target="_blank" rel="noreferrer">socialartgroup</a>
+        <a href="https://instagram.com" target="_blank" rel="noreferrer">socialartgroup</a>
       </div>
       <nav className="sag-footer__col" aria-label="Footer">
         <p className="sag-footer__h">explore</p>
