@@ -26,13 +26,14 @@ export default function AgencyPage() {
   return (
     <div className="sg-agency">
       <h1 className="sag-sr">Social Art Group: creative management agency for beauty artists</h1>
-      {BLOCKS.map((b) => (
-        <section key={b.id} id={b.id} className="sg-agency__block">
+      {BLOCKS.map((b, i) => (
+        <section key={b.id} id={b.id} className={`sg-agency__block ${i % 2 ? "is-flip" : ""}`}>
           <div className="sg-agency__cover">
             <img src={b.img} alt="" loading="lazy" />
             <SplitText as="h2" text={`${b.title}.`} className="sg-agency__title" />
           </div>
           <div className="sg-agency__copy">
+            <p className="sag-label sg-agency__n">0{i + 1} / 0{BLOCKS.length}</p>
             {b.copy.map((p, k) => <Reveal key={k} delay={k * 0.08}><p>{p}</p></Reveal>)}
           </div>
         </section>

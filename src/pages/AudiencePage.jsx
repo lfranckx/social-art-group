@@ -20,7 +20,7 @@ const CONTENT = {
       ["content + creative", "creative direction and content production that looks like the industry, because it's made by it."],
       ["strategy", "brand positioning, offer and go-to-market support for beauty and pro brands."],
     ],
-    showRoster: true, cta: "start a brand partnership",
+    showRoster: true, rosterTitle: "our artists.", cta: "start a brand partnership",
   },
   artists: {
     path: "/artist-management", form: "creator",
@@ -32,7 +32,13 @@ const CONTENT = {
       ["education + speaking", "turning what you know into classes, stages and curriculum."],
       ["platform growth", "content strategy and creative support that builds authority, not just followers."],
     ],
-    showRoster: false, cta: "apply for representation",
+    showRoster: true, rosterTitle: "join the roster.",
+    steps: [
+      ["apply", "tell us about your work, your audience and where you want your career to go."],
+      ["plan", "we meet, then map your positioning, your offers and the brands that fit."],
+      ["grow", "we negotiate, produce and manage, so you can focus on the craft."],
+    ],
+    cta: "apply for representation",
   },
 };
 
@@ -54,9 +60,19 @@ export default function AudiencePage({ who }) {
           </Reveal>
         ))}
       </ul>
+      {c.steps && (
+        <section className="sag-aud__steps" aria-label="How representation works">
+          <h2 className="sag-display sag-aud__sub">how it works.</h2>
+          <ol>
+            {c.steps.map(([h, t], i) => (
+              <Reveal as="li" key={h} delay={i * 0.08}><span>0{i + 1}</span><h3>{h}</h3><p>{t}</p></Reveal>
+            ))}
+          </ol>
+        </section>
+      )}
       {c.showRoster && (
         <section className="sag-aud__roster" aria-label="Featured artists">
-          <h2 className="sag-display sag-aud__sub">our artists.</h2>
+          <h2 className="sag-display sag-aud__sub">{c.rosterTitle}</h2>
           <div className="sag-aud__grid">
             {featured.map((a) => (
               <Link key={a.slug} to={artistUrl(a)} className="sag-aud__card">

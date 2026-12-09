@@ -283,3 +283,32 @@ html body .sag-abio__btn { justify-self: start; margin-top: 6px; padding: 12px 2
 html body footer.sag-footer a.sag-footer__cta { font-size: clamp(36px, 5.4vw, 80px) !important; font-family: var(--sag-font-display); font-weight: 800; text-transform: lowercase; letter-spacing: -0.01em; }
 html body footer.sag-footer a.sag-footer__cta { margin-bottom: 64px !important; white-space: nowrap; }
 @media (max-width: 760px) { html body footer.sag-footer a.sag-footer__cta { font-size: 30px !important; justify-self: start; margin-bottom: 36px !important; } }
+
+/* ---------- /agency: alternating photo / copy blocks on desktop ---------- */
+@media (min-width: 901px) {
+  html body .sg-agency__block { display: grid; grid-template-columns: 440px minmax(0, 520px); gap: 96px; justify-content: center; align-items: center; padding: 0 48px 120px; }
+  html body .sg-agency__block.is-flip { grid-template-columns: minmax(0, 520px) 440px; }
+  html body .sg-agency__block.is-flip .sg-agency__cover { order: 2; }
+  html body .sg-agency__cover { width: 440px; margin: 0; }
+  html body .sg-agency__title { width: 90%; font-size: 56px; }
+  html body .sg-agency__copy { width: auto; margin: 0; }
+  html body .sg-agency__copy p { font-size: 22px; line-height: 1.45; }
+  html body .sg-agency__copy > :nth-child(2) p { font-size: 28px; line-height: 1.3; }
+}
+html body .sg-agency__n { opacity: .55; margin: 0 0 18px !important; font-size: 12px !important; }
+
+/* ---------- /artist-management steps ---------- */
+html body .sag-aud__steps { max-width: 1200px; margin: 120px auto 0; padding: 0 48px; }
+html body .sag-aud__steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+html body .sag-aud__steps li { border: 1px solid rgba(255,255,255,.18); border-radius: 20px; padding: 32px; }
+html body .sag-aud__steps span { font-family: var(--sag-font-display); font-weight: 800; color: var(--sag-sand, #e9dccb); }
+html body .sag-aud__steps h3 { font-family: var(--sag-font-display); font-weight: 800; font-size: 32px; margin: 14px 0 10px; text-transform: lowercase; }
+html body .sag-aud__steps p { margin: 0; opacity: .8; line-height: 1.55; }
+@media (max-width: 900px) { html body .sag-aud__steps { padding: 0 20px; margin-top: 72px; } html body .sag-aud__steps ol { grid-template-columns: 1fr; } }
+
+/* ---------- contact page desktop: heading anchored top-left of its column ---------- */
+@media (min-width: 901px) {
+  html body .sg-contact-page .contact-grid { grid-template-columns: 0.8fr 1.2fr; align-items: start; gap: 80px; padding: 0 48px; }
+  html body .sg-contact-page .contact-left { justify-content: flex-start; position: sticky; top: 140px; }
+  html body .sg-contact-page .contact-display { font-size: clamp(64px, 7vw, 112px) !important; line-height: .95; }
+}
