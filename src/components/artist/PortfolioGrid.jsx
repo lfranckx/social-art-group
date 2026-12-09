@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { motion as Motion } from "framer-motion";
+import { isVideo, isEmbed } from "./media";
 
 /* Justified rows like the reference: every row runs edge to edge with one
    shared height, so there are no empty gaps at the end of a section.
@@ -45,7 +46,12 @@ export default function PortfolioGrid({ items, onOpen }) {
                   viewport={{ once: true, margin: "-5% 0px" }}
                   transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: (i % 5) * 0.06 }}
                 >
-                  <img src={it.src} alt={it.alt} loading="lazy" decoding="async" />
+                  {isVideo(it) ? (
+                    <video src={it.src} poster={it.poster} muted loop autoPlay playsInline preload="metadata" aria-label={it.alt} />
+                  ) : (
+                    <img src={isEmbed(it) ? it.poster : it.src} alt={it.alt} loading="lazy" decoding="async" />
+                  )}
+                  {(isVideo(it) || isEmbed(it)) && <span className="sag-jgrid__play" aria-hidden="true">▶</span>}
                   {/* optional credit: client / publication / photographer */}
                   {it.caption && <span className="sag-jgrid__cap">{it.caption}</span>}
                 </Motion.button>

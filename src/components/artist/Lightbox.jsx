@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { AnimatePresence, motion as Motion } from "framer-motion";
 import { getLenis } from "../../lib/lenis";
+import { isVideo, isEmbed } from "./media";
 
 /* Full-screen viewer: arrows / Esc / swipe. SAG has none. */
 export default function Lightbox({ items, index, onClose, onIndex }) {
@@ -31,6 +32,14 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
           exit={{ opacity: 0 }}
           onClick={onClose}
         >
+          {isEmbed(it) ? (
+            <Motion.iframe key={index} className="sag-lightbox__embed" src={it.embed} title={it.alt || "video"}
+              allow="autoplay; fullscreen; picture-in-picture" allowFullScreen
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={(e) => e.stopPropagation()} />
+          ) : isVideo(it) ? (
+            <Motion.video key={index} className="sag-lightbox__video" src={it.src} poster={it.poster} controls autoPlay playsInline
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={(e) => e.stopPropagation()} />
+          ) : (
           <Motion.img
             key={index}
             src={it.src}
@@ -46,6 +55,7 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
             }}
             onClick={(e) => e.stopPropagation()}
           />
+          )}
           {it.caption && <p className="sag-lightbox__cap sag-label">{it.caption}</p>}
           <p className="sag-lightbox__count sag-label">{index + 1} / {items.length}</p>
           <button className="sag-lightbox__close sag-label" onClick={onClose}>close</button>
