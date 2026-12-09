@@ -34,7 +34,7 @@ function crumbsFor(pathname) {
     }
     return c;
   }
-  return [{ label: parts[0] }];
+  return [{ label: parts[0].replace(/-/g, " ") }];
 }
 
 /* Two variants, like:
@@ -68,7 +68,7 @@ export default function Header() {
     window.addEventListener("scroll", on, { passive: true });
     return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", on); };
   }, []);
-  const backdrop = scrolled && light && !home ? (pathname.startsWith("/agency") ? "sag-hdr--bd-sand" : "sag-hdr--bd-white") : "";
+  const backdrop = scrolled && !home ? (light ? (pathname.startsWith("/agency") ? "sag-hdr--bd-sand" : "sag-hdr--bd-white") : (artist ? "" : "sag-hdr--bd-black")) : "";
 
   // close menus on route change (state-during-render pattern, no effect)
   const [prevPath, setPrevPath] = useState(pathname);

@@ -90,7 +90,7 @@ function Story({ s, order }) {
   return (
     <section ref={ref} className="sg-abs sg-story" style={{ top: px(s.y - 900), left: px(510), width: px(420), order }}>
       <Link to={s.to} className="sg-story__card" style={{ height: px(557) }}>
-        <Motion.img src={s.img} alt="" loading="eager" decoding="async" style={reduce ? undefined : { opacity: imgO }} />
+        <Motion.img src={s.img} alt="" loading="eager" decoding="async" fetchpriority="low" style={reduce ? undefined : { opacity: imgO }} />
         <Motion.h2 className="sg-serif sg-story__title" style={reduce ? undefined : { opacity: txtO }}>{s.title}.</Motion.h2>
       </Link>
       <Motion.div className="sg-story__body" style={reduce ? undefined : { opacity: txtO }}>
@@ -123,11 +123,11 @@ export default function HomePage() {
           <React.Fragment key={`p${i}`}>
             <ScrollFocus className="sg-abs sg-img" {...L_MOTION} peak={0.8}
               style={{ order: ORDER.indexOf(`p${i}`), top: px(p.y - 900), left: px(PAIR_L), width: px(p.l.w), height: px(p.l.h) }}>
-              <img src={p.l.src} alt="" loading="eager" decoding="async" />
+              <img src={p.l.src} alt="" loading="eager" decoding="async" fetchpriority="low" />
             </ScrollFocus>
             <ScrollFocus className="sg-abs sg-img" {...R_MOTION} peak={0.8}
               style={{ order: ORDER.indexOf(`p${i}`), top: px(p.y + PAIR_DROP - 900), left: px(PAIR_R - p.r.w), width: px(p.r.w), height: px(p.r.h) }}>
-              <img src={p.r.src} alt="" loading="eager" decoding="async" />
+              <img src={p.r.src} alt="" loading="eager" decoding="async" fetchpriority="low" />
             </ScrollFocus>
           </React.Fragment>
         ))}
@@ -137,7 +137,7 @@ export default function HomePage() {
         {WIDES.map((w, i) => ({ ...w, y: POS[`w${i}`] })).map((w, i) => (
           <ScrollFocus key={w.y} className="sg-abs sg-img sg-wide" travel={[0, 0]} peak={0.8} floor={i === 1 ? 0.8 : 0.3} minScale={i === 1 ? 1 : 0.85}
             style={{ order: ORDER.indexOf(`w${i}`), top: px(w.y - 900), left: px(w.x), width: px(w.w), height: px(w.h) }}>
-            <img src={w.src} alt="" loading="eager" decoding="async" />
+            <img src={w.src} alt="" loading="eager" decoding="async" fetchpriority="low" />
           </ScrollFocus>
         ))}
 

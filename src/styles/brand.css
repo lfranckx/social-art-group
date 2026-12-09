@@ -172,3 +172,13 @@ html body .sg-story__title { margin: 0; font-weight: 800; }
 /* minimum readable sizes on tablets/phones (both scale with --u) */
 html body .sg-kicker { font-size: max(12px, calc(var(--u) * 14)); }
 html body .sag-vtile__title { font-size: max(16px, calc(var(--u) * 32)); }
+
+/* dark pages (contact, brand/artist pitch pages): solid header once scrolled,
+   so form labels don't run under the logo on phones */
+html body .sag-hdr--bd-black { background: rgba(0,0,0,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding-top: 12px; padding-bottom: 12px; }
+
+/* footer on phones: one column so the address and email don't squeeze */
+@media (max-width: 480px) {
+  html body .sag-footer { display: flex; flex-direction: column; gap: 20px; }
+  html body .sag-footer__col { width: auto; }
+}
