@@ -182,3 +182,4 @@ html body .sag-hdr--bd-black { background: rgba(0,0,0,.88); backdrop-filter: blu
   html body .sag-footer { display: flex; flex-direction: column; gap: 20px; }
   html body .sag-footer__col { width: auto; }
 }
+.sag-partners .sag-marquee__track { animation-duration: 110s; }

@@ -9,10 +9,11 @@ import { useSeo } from "../lib/seo";
    auto-scrolling strip of 284×504 tiles captioned "ARTIST X BRAND",
    then SAG's partner logos (Dec 2 notes). Copy + pairings are placeholders. */
 const SRC = ["portrait-1","editorial-2","portrait-3","salon-1","portrait-5","editorial-1","redcarpet-1","portrait-4"];
-const BRANDS = ["Brand One","Brand Two","Brand Three","Brand Four","Brand Five","Brand Six","Brand Seven","Brand Eight"];
+// real SAG / Social Art House brand partners; photos stay placeholders until SAG sends campaign shots
+const BRANDS = ["L'Oréal Professionnel","Redken","Kérastase","Dyson","Matrix","Joico","Goldwell","Mizani"];
 /* Each tile can carry a case study: { brief, work, result } (plain sentences).
    Tiles with a case study open it in a panel; tiles without one stay static. */
-const TILES = SRC.map((f, i) => ({ src: `/placeholders/${f}.webp`, cap: `SAG artist x ${BRANDS[i]}`, story: null }));
+const TILES = SRC.map((f, i) => ({ src: `/placeholders/${f}.webp`, cap: `SAG x ${BRANDS[i]}`, story: null }));
 
 function CaseStudy({ t, onClose }) {
   return (
