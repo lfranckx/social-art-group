@@ -15,6 +15,12 @@ const BRANDS = ["L'Oréal Professionnel","Redken","Kérastase","Dyson","Matrix",
    Tiles with a case study open it in a panel; tiles without one stay static. */
 const TILES = SRC.map((f, i) => ({ src: `/placeholders/${f}.webp`, cap: `SAG x ${BRANDS[i]}`, story: null }));
 
+const STEPS = [
+  ["match", "We learn the brand, the product and the audience, then shortlist artists whose work and following genuinely fit."],
+  ["build", "Together we shape the partnership: campaigns, education, stage time, content or ambassador roles, with clear deliverables."],
+  ["deliver", "SAG runs it end to end, from contracts and scheduling to production, and reports back on what it achieved."],
+];
+
 function CaseStudy({ t, onClose }) {
   return (
     <Motion.div className="sag-case" role="dialog" aria-modal="true" aria-label={t.cap}
@@ -38,13 +44,20 @@ export default function PartnershipsPage() {
   const [open, setOpen] = useState(null);
   useSeo({ title: "Partnerships", description: "How brands partner with Social Art Group artists on campaigns, education, events and content.", path: "/partnerships" });
   return (
-    <div className="sg-partner">
-      <h1 className="sag-sr">Brand partnerships with beauty artists</h1>
-      <div className="sg-partner__intro">
-        <Reveal><p>Our partnerships division connects brands with SAG artists for campaigns, education, events and content that feel authentic to both sides.</p></Reveal>
-        <Reveal delay={0.08}><p>We build long-term collaborations, not one-off posts — matching each brand with the artists whose work and audience fit.</p></Reveal>
-        <Reveal delay={0.16}><p>From strategy to delivery, SAG manages the partnership end to end. <Link to="/contact?for=brand">Start a partnership</Link>.</p></Reveal>
-      </div>
+    <div className="sg-partner pp">
+      <section className="pp-hero">
+        <div className="pp-hero__title">
+          <p className="sag-label">brand partnerships</p>
+          <h1 className="sag-display">partnerships.</h1>
+        </div>
+        <div className="pp-hero__copy">
+          <Reveal><p className="pp-lead">We connect brands with the artists, educators and creators the professional beauty industry already trusts.</p></Reveal>
+          <Reveal delay={0.08}><p>Campaigns, education, events and content that feel authentic to both sides. We build long-term collaborations, not one-off posts, and manage every partnership end to end.</p></Reveal>
+          <Reveal delay={0.16}><Link className="sag-pill pp-pill" to="/contact?for=brand">start a partnership</Link></Reveal>
+        </div>
+      </section>
+
+      <p className="sag-label pp-strip-label">selected collaborations</p>
       <div className="sg-partner__strip" aria-label="Featured partnerships">
         <div className="sg-partner__track">
           {[...TILES, ...TILES].map((t, i) => (
@@ -56,7 +69,28 @@ export default function PartnershipsPage() {
           ))}
         </div>
       </div>
+
+      <section className="pp-how" aria-labelledby="pp-how-t">
+        <h2 id="pp-how-t" className="sag-display pp-h2">how it works.</h2>
+        <ol className="pp-steps">
+          {STEPS.map(([t, d], i) => (
+            <Reveal as="li" key={t} delay={i * 0.08} className="pp-step">
+              <span className="pp-step__n">0{i + 1}</span>
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </section>
+
       <Partners />
+
+      <section className="pp-cta">
+        <h2 className="sag-display">have a brand to grow?</h2>
+        <p>Tell us about the launch, the audience and the outcome you need. We'll come back with the right artists and a plan.</p>
+        <Link className="sag-pill pp-pill pp-pill--light" to="/contact?for=brand">start a partnership</Link>
+      </section>
+
       <AnimatePresence>{open && <CaseStudy t={open} onClose={() => setOpen(null)} />}</AnimatePresence>
     </div>
   );
