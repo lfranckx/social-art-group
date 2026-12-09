@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
+import { getArtist } from "../data/artists";
 import "../styles/inquiry.css";
 
 // Local dev mein API alag server (:3001) par chalta hai; production mein same-origin /api.
@@ -137,10 +138,22 @@ function blankValues(category) {
 /* ============================================================
    COMPONENT
    ============================================================ */
+/* Artist enquiries arrive as /?artist=slug&type=booking|partnership#contact
+   (artist page CTA + header "enquire" menu). Pre-selects Brand and tags the email. */
+function readArtistEnquiry() {
+  if (typeof window === "undefined") return null;
+  const q = new URLSearchParams(window.location.search);
+  const slug = q.get("artist");
+  if (!slug) return null;
+  const a = getArtist(slug);
+  return { name: a ? a.name : slug, type: q.get("type") === "partnership" ? "brand partnership" : "booking" };
+}
+
 export default function Contact() {
   const formRef = useRef();
-  const [category, setCategory] = useState("");
-  const [values, setValues] = useState({});
+  const [enquiry] = useState(readArtistEnquiry);
+  const [category, setCategory] = useState(enquiry ? "brand" : "");
+  const [values, setValues] = useState(() => (enquiry ? blankValues("brand") : {}));
   const [errors, setErrors] = useState({});
   const [file, setFile] = useState(null);
   const [fileError, setFileError] = useState("");
@@ -222,7 +235,7 @@ export default function Contact() {
         inquiry_category: categoryLabel,
         user_name: values.name || values.company || "(no name)",
         user_email: values.email || "(no email)",
-        summary: summaryRows.join("\n"),
+        summary: (enquiry ? `Artist enquiry: ${enquiry.type} — ${enquiry.name}\n` : "") + summaryRows.join("\n"),
         media_kit_url: mediaKitUrl || "No media kit uploaded.",
         submitted_at: new Date().toLocaleString(),
         page: typeof window !== "undefined" ? window.location.href : "",
@@ -271,6 +284,7 @@ export default function Contact() {
                   <header className="inquiry-head">
                     <h2 className="inquiry-title">{INTRO.title}</h2>
                     <p className="inquiry-intro">{INTRO.body}</p>
+                    {enquiry && <p className="inquiry-intro inquiry-artist">re: {enquiry.type} for <strong>{enquiry.name}</strong></p>}
                   </header>
 
                   <fieldset className="inquiry-fieldset">

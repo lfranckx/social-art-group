@@ -1,5 +1,8 @@
 import React from "react";
-import heroVideo from "../assets/SAG_Site_Video.mp4"; // ensure file exists
+/* Hero reel is optional: if SAG_Site_Video.mp4 isn't in src/assets (e.g. a
+   sparse checkout without people media), a neutral placeholder shows instead. */
+const reel = import.meta.glob("../assets/SAG_Site_Video.mp4", { eager: true, query: "?url", import: "default" });
+const heroVideo = Object.values(reel)[0];
 import logo from "../assets/Logo_Black-Square.png";
 
 export default function Hero() {
@@ -7,6 +10,7 @@ export default function Hero() {
     <section id="hero" className="hero-wrapper">
       <div className="hero-card" role="region" aria-roledescription="video hero">
         {/* video element: poster provides fallback visual if video fails */}
+        {heroVideo ? (
         <video
           className="hero-video"
           autoPlay
@@ -21,6 +25,9 @@ export default function Hero() {
           {/* <source src={heroVideoWebm} type="video/webm" /> */}
           Sorry, your browser doesn't support embedded videos.
         </video>
+        ) : (
+          <div className="hero-video hero-video--placeholder" aria-hidden="true" />
+        )}
 
         <div className="hero-overlay" aria-hidden="true">
           <img src={logo} alt="Social Art Group" className="hero-logo" />

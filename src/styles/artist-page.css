@@ -1,0 +1,87 @@
+/* ---------- Shared bits used by the kit ---------- */
+.sag-artist .sag-display, .sag-display { font-family: var(--sag-font-display); font-weight: 400; text-transform: lowercase; line-height: 1; margin: 0; }
+.sag-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 14px 28px; border-radius: var(--sag-pill);
+  background: var(--page-fg); color: var(--page-bg);
+  font-size: 13px; letter-spacing: .08em; text-transform: lowercase; text-decoration: none;
+  transition: transform .3s var(--sag-ease), opacity .3s;
+}
+.sag-pill:hover { transform: translateY(-2px); text-decoration: none; }
+.sag-pill--ghost { background: transparent; color: var(--page-fg); border: 1px solid currentColor; }
+.sag-duotone-img { filter: grayscale(1) sepia(.35) brightness(.85); }
+
+/* ---------- Artist hero ---------- */
+.sag-artist { padding: 0; }  /* overrides old artists.css; delete once that file is retired */
+.sag-ahero { position: relative; height: 100vh; overflow: hidden; background: #000; color: #fff; }
+.sag-ahero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.sag-ahero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.45)); }
+.sag-ahero__text { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 18px; }
+.sag-ahero__name { font-size: clamp(44px, 8vw, 120px); color: #fff; }
+.sag-ahero__meta { opacity: .8; }
+
+/* ---------- Body: sticky side nav + sections ---------- */
+.sag-artist__body { display: grid; grid-template-columns: 200px 1fr; gap: 56px; padding: 120px 6vw 80px; color: var(--page-fg); }
+.sag-sidenav { position: sticky; top: 140px; align-self: start; display: flex; flex-direction: column; align-items: flex-end; gap: 22px; }
+.sag-sidenav__item { white-space: nowrap; display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; opacity: .4; transition: opacity .3s; }
+.sag-sidenav__dash { width: 12px; height: 1px; background: currentColor; transition: width .4s var(--sag-ease); }
+.sag-sidenav__item:hover, .sag-sidenav__item.is-active { opacity: 1; }
+.sag-sidenav__item.is-active .sag-sidenav__dash { width: 28px; }
+
+.sag-asec { padding-bottom: 120px; scroll-margin-top: 100px; }
+.sag-asec__title { margin: 0 0 28px; opacity: .6; }
+
+.sag-abio { color: var(--page-fg); max-width: 620px; font-size: 16px; line-height: 1.75; }
+.sag-abio p { margin: 0 0 1.1em; }
+
+/* Masonry portfolio */
+.sag-pgrid { columns: 3; column-gap: 16px; }
+.sag-pgrid__item { display: block; width: 100%; margin: 0 0 16px; padding: 0; border: 0; background: none; cursor: zoom-in; break-inside: avoid; position: relative; }
+.sag-pgrid__item img { width: 100%; height: auto; display: block; transition: transform .6s var(--sag-ease); }
+.sag-pgrid__item:hover img { transform: scale(1.02); }
+.sag-pgrid__cap { display: block; padding-top: 8px; text-align: left; opacity: .6; }
+.sag-showmore { margin-top: 12px; background: none; border: 0; color: inherit; cursor: pointer; text-decoration: underline; }
+
+/* Video */
+.sag-vgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.sag-vtile { position: relative; aspect-ratio: 16/9; background: #111; overflow: hidden; display: block; color: #fff; }
+.sag-vtile img, .sag-vtile video, .sag-vtile iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; filter: brightness(.55); }
+.sag-vtile video, .sag-vtile iframe { filter: none; }
+.sag-vtile__btn { all: unset; position: absolute; inset: 0; cursor: pointer; }
+.sag-vtile__title { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; text-transform: uppercase; letter-spacing: .08em; font-size: 14px; }
+
+/* Social */
+.sag-social { display: grid; grid-template-columns: repeat(3, minmax(0, 260px)); gap: 16px; }
+.sag-social__card { display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none; }
+.sag-social__card img { width: 100%; aspect-ratio: 4/5; object-fit: cover; transition: opacity .3s; }
+.sag-social__card:hover img { opacity: .85; }
+.sag-social__cap { font-size: 13px; opacity: .7; }
+
+/* CTA + next */
+.sag-acta { text-align: center; padding: 120px 6vw; color: var(--page-fg); display: grid; gap: 20px; justify-items: center; }
+.sag-acta__name { font-size: clamp(40px, 6vw, 88px); }
+.sag-acta__btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.sag-nexta { position: relative; display: grid; place-content: center; text-align: center; height: 70vh; overflow: hidden; color: #fff; text-decoration: none; background: #000; }
+.sag-nexta__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; opacity: .6; }
+.sag-nexta__label, .sag-nexta__name { position: relative; }
+.sag-nexta__name { font-size: clamp(40px, 7vw, 110px); margin-top: 14px; }
+.sag-nexta:hover { text-decoration: none; }
+
+/* Lightbox */
+.sag-lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.94); display: grid; place-items: center; color: #fff; }
+.sag-lightbox img { max-width: 88vw; max-height: 82vh; object-fit: contain; cursor: grab; }
+.sag-lightbox__cap { position: absolute; bottom: 28px; left: 32px; }
+.sag-lightbox__count { position: absolute; bottom: 28px; right: 32px; }
+.sag-lightbox__close { position: absolute; top: 24px; right: 32px; background: none; border: 0; color: inherit; cursor: pointer; }
+
+@media (max-width: 900px) {
+  .sag-artist__body { grid-template-columns: 1fr; gap: 0; padding-top: 0; }
+  .sag-sidenav { position: sticky; top: 88px; z-index: 5; flex-direction: row; overflow-x: auto; gap: 20px; padding: 16px 0; background: var(--page-bg); align-items: center; }
+  .sag-sidenav__dash { display: none; }
+  .sag-pgrid { columns: 2; }
+  .sag-social { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .sag-pgrid { columns: 1; }
+  .sag-vgrid { grid-template-columns: 1fr; }
+}

@@ -1,72 +1,118 @@
-import React, { useEffect, useRef, useState } from "react";
-import logo from "../assets/Logo_White-Square.png"; // put your logo here
+import React, { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
+import MenuOverlay from "./MenuOverlay";
+import { getArtist } from "../data/artists";
+import { catSlug } from "../lib/routes";
+import logoWhite from "../assets/Logo_White-Square.png";
+import logoBlack from "../assets/Logo_Black-Square.png";
+import "../styles/chrome.css";
 
+const IG = "https://www.instagram.com/socialartgroup/";
+
+function IgIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+/* Breadcrumb from the route: artists / discipline / name */
+function crumbsFor(pathname) {
+  const parts = pathname.split("/").filter(Boolean);
+  if (!parts.length) return [];
+  if (parts[0] === "artists") {
+    const c = [{ label: "artists", to: "/artists" }];
+    const a = getArtist(parts[2] || parts[1]); // /artists/:category/:slug
+    if (a) {
+      c.push({ label: a.discipline.toLowerCase(), to: `/artists#${catSlug(a.discipline)}` });
+      c.push({ label: a.name });
+    }
+    return c;
+  }
+  return [{ label: parts[0] }];
+}
+
+/* Two variants, like A-Frame:
+   home  — hamburger left, Instagram right, no logo (the hero carries it)
+   inner — logo mark + hamburger + breadcrumb left, instagram / enquire right */
 export default function Header() {
-  const [visible, setVisible] = useState(false);    // header visible when true
-  const [scrolledPastHero, setScrolledPastHero] = useState(false); // to add bg after hero
-  const lastScroll = useRef(0);
-  const heroHeight = useRef(0);
-
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const [enq, setEnq] = useState(false);
+  const home = pathname === "/";
+  const seg = pathname.split("/");
+  const artist = pathname.startsWith("/artists/") && getArtist(seg[3] || seg[2]);
+  // Artist pages open on a dark full-screen hero: keep the header white
+  // until the hero has scrolled past, then switch to the light-page colours.
+  const [onHero, setOnHero] = useState(false);
   useEffect(() => {
-    // measure hero height (if exists)
-    const heroEl = document.getElementById("hero");
-    heroHeight.current = heroEl ? heroEl.getBoundingClientRect().height : 480;
+    if (!artist) { setOnHero(false); return; }
+    const check = () => setOnHero(window.scrollY < window.innerHeight - 80);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, [artist]);
+  const light = pathname.startsWith("/artists") && !onHero;
 
-    const onScroll = () => {
-      const curr = window.pageYOffset;
+  useEffect(() => { setOpen(false); setEnq(false); }, [pathname]);
 
-      // if we are above hero bottom, we are "over" the hero; otherwise we've scrolled past it
-      setScrolledPastHero(curr > heroHeight.current - 40); // 40px tolerance
-
-      // show header only when user scrolls up, hide when scrolling down
-      if (curr < lastScroll.current) {
-        // scrolling up
-        setVisible(true);
-      } else if (curr > lastScroll.current) {
-        // scrolling down
-        setVisible(false);
-      }
-
-      // remember last
-      lastScroll.current = curr;
-    };
-
-    // initial state: header hidden on load
-    lastScroll.current = window.pageYOffset;
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", () => {
-      heroHeight.current = heroEl ? heroEl.getBoundingClientRect().height : heroHeight.current;
-    });
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
+  const crumbs = crumbsFor(pathname);
 
   return (
-    <header
-      className={[
-        "site-header",
-        visible ? "visible" : "hidden",
-        scrolledPastHero ? "scrolled-past-hero" : "over-hero",
-      ].join(" ")}
-      aria-label="Main header"
-    >
-      <div className="header-inner">
-        <div className="left">
-          <a href="#hero" className="logo-link" aria-label="Home">
-            <img src={logo} alt="Social Art Group" className="logo" />
-          </a>
+    <>
+      <header className={`sag-hdr ${home ? "sag-hdr--home" : "sag-hdr--inner"} ${onHero ? "sag-hdr--onhero" : ""}`}>
+        <div className="sag-hdr__left">
+          {!home && (
+            <Link to="/" className="sag-hdr__mark" aria-label="Social Art Group home">
+              <img src={light ? logoBlack : logoWhite} alt="" />
+            </Link>
+          )}
+          <button
+            className={`sag-burger ${open ? "is-open" : ""}`}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span /><span /><span />
+          </button>
+          {!home && crumbs.length > 0 && (
+            <nav className="sag-bc sag-label" aria-label="Breadcrumb">
+              {crumbs.map((c, i) => (
+                <span key={i}>
+                  {i > 0 && <span className="sag-bc__sep">/</span>}
+                  {c.to ? <Link to={c.to}>{c.label}</Link> : <span aria-current="page">{c.label}</span>}
+                </span>
+              ))}
+            </nav>
+          )}
         </div>
 
-        <nav className={`nav ${visible ? "nav-visible" : "nav-hidden"}`} aria-label="Primary">
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
-          <a href="#talent-roster">Talent Roster</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </div>
-    </header>
+        <div className="sag-hdr__right sag-label">
+          {artist ? (
+            <>
+              <a href={artist.instagram} target="_blank" rel="noreferrer">instagram</a>
+              <span className="sag-bc__sep">/</span>
+              <div className="sag-enq" onMouseEnter={() => setEnq(true)} onMouseLeave={() => setEnq(false)}>
+                <button className="sag-enq__btn" aria-expanded={enq} onClick={() => setEnq((v) => !v)}>enquire</button>
+                {enq && (
+                  <div className="sag-enq__menu">
+                    <Link to={`/?artist=${artist.slug}&type=booking#contact`}>bookings</Link>
+                    <Link to={`/?artist=${artist.slug}&type=partnership#contact`}>partnerships</Link>
+                  </div>
+                )}
+              </div>
+            </>
+          ) : (
+            <a href={IG} target="_blank" rel="noreferrer" aria-label="Instagram" className="sag-hdr__ig"><IgIcon /></a>
+          )}
+        </div>
+      </header>
+
+      <AnimatePresence>{open && <MenuOverlay onClose={() => setOpen(false)} />}</AnimatePresence>
+    </>
   );
 }

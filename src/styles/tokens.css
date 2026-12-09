@@ -1,0 +1,60 @@
+/* ============================================================
+   SAG DESIGN TOKENS
+   Provisional: pulled from socialartgroup.com (Dec 2026).
+   Swap values here when the new "luxe" deck arrives.
+   ============================================================ */
+:root {
+  /* colour */
+  --sag-black: #000;
+  --sag-white: #fff;
+  --sag-taupe: #d8c4b6;      /* primary */
+  --sag-sand: #d2c5bb;       /* secondary */
+  --sag-cream: #e9dccb;      /* accent / links */
+  --sag-stone: #3a3532;      /* agency page background */
+  --sag-muted: rgba(255, 255, 255, 0.45);
+
+  /* page themes (PageTheme sets data-theme on <body>) */
+  --page-bg: var(--sag-black);
+  --page-fg: var(--sag-white);
+
+  /* type */
+  --sag-font-body: "nexa", sans-serif;
+  --sag-font-display: "MuseoModerno", "nexa", sans-serif;
+  --sag-label-size: 11px;
+  --sag-label-track: 0.18em;
+
+  /* motion */
+  --sag-ease: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+  --sag-theme-dur: 0.45s;
+
+  /* shape */
+  --sag-pill: 50px;
+}
+
+body[data-theme="light"] { --page-bg: var(--sag-white); --page-fg: var(--sag-black); }
+body[data-theme="stone"] { --page-bg: var(--sag-stone); --page-fg: var(--sag-white); }
+
+body {
+  background: var(--page-bg);
+  color: var(--page-fg);
+  transition: background var(--sag-theme-dur) var(--sag-ease), color var(--sag-theme-dur) var(--sag-ease);
+}
+
+/* small lowercase letter-spaced labels (nav, breadcrumbs, side nav) */
+.sag-label {
+  font-family: var(--sag-font-body);
+  font-size: var(--sag-label-size);
+  letter-spacing: var(--sag-label-track);
+  text-transform: lowercase;
+}
+
+/* warm duotone: black shadows -> taupe highlights (SAG's take on A-Frame's greyscale) */
+.sag-duotone { position: relative; overflow: hidden; background: var(--sag-black); }
+.sag-duotone img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.sag-duotone::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--sag-taupe); mix-blend-mode: multiply; opacity: 0.4;
+}
+
+/* Hero placeholder when the reel isn't present locally */
+.hero-video--placeholder { background: linear-gradient(135deg, #1f1c1a, #8a7a6e); }

@@ -1,0 +1,43 @@
+/* ---------- Home: doors ---------- */
+.sag-doors { padding: 16vh 6vw; display: grid; place-items: center; }
+.sag-doors__frame { position: relative; width: min(760px, 88vw); }
+.sag-doors__text { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 18px; color: #fff; }
+.sag-doors__links { display: flex; gap: .4em; align-items: baseline; font-size: clamp(36px, 5vw, 72px); }
+.sag-doors__links a { color: inherit; text-decoration: none; transition: color .3s; }
+.sag-doors__links a:hover { color: var(--sag-cream); }
+.sag-doors__links span { opacity: .5; font-weight: 300; }
+
+/* ---------- Home: story blocks ---------- */
+.sag-story { display: grid; grid-template-columns: repeat(12, 1fr); padding: 14vh 6vw; align-items: end; gap: 24px; color: var(--page-fg); }
+.sag-story__card { grid-column: 3 / span 3; }
+.sag-story__body { grid-column: 3 / span 3; }
+.sag-story--right .sag-story__card, .sag-story--right .sag-story__body { grid-column: 8 / span 3; }
+.sag-story__media { position: relative; }
+.sag-story__media img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+.sag-story__title { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: #fff; font-size: clamp(28px, 3vw, 44px); padding: 0 12px; }
+.sag-story__body { grid-row: 2; }
+.sag-story__body p { font-size: 15px; line-height: 1.6; margin: 0 0 24px; }
+.sag-story__body hr { border: 0; border-top: 1px solid currentColor; opacity: .3; margin: 0 0 20px; }
+.sag-story__more { display: block; text-align: center; text-decoration: none; }
+
+/* ---------- Home: closing line ---------- */
+.sag-closing { padding: 18vh 6vw; text-align: center; color: var(--sag-taupe); font-size: clamp(32px, 5vw, 76px); }
+
+/* ---------- Agency page (stone theme) ---------- */
+.sag-agency { padding: 140px 6vw 60px; color: var(--page-fg); }
+.sag-agency__block { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; padding: 0 0 80px; margin-bottom: 80px; border-bottom: 1px solid rgba(255,255,255,.2); scroll-margin-top: 100px; }
+.sag-agency__media { position: relative; width: min(340px, 100%); justify-self: center; }
+.sag-agency__title { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: #fff; font-size: clamp(36px, 4.5vw, 64px); }
+.sag-agency__copy { font-size: 18px; line-height: 1.6; max-width: 560px; align-self: center; }
+
+/* ---------- Partnerships page ---------- */
+.sag-partner-page { padding-top: 140px; color: var(--page-fg); }
+.sag-partner-page__intro { padding: 0 6vw 8vh; max-width: 900px; display: grid; gap: 28px; }
+.sag-partner-page__intro .sag-display { font-size: clamp(48px, 8vw, 120px); }
+.sag-partner-page__intro p { font-size: 18px; line-height: 1.6; max-width: 560px; margin: 0 0 28px; }
+
+@media (max-width: 820px) {
+  .sag-story { grid-template-columns: 1fr; padding: 10vh 8vw; }
+  .sag-story__card, .sag-story__body, .sag-story--right .sag-story__card, .sag-story--right .sag-story__body { grid-column: 1; width: min(320px, 100%); justify-self: center; }
+  .sag-agency__block { grid-template-columns: 1fr; gap: 32px; }
+}

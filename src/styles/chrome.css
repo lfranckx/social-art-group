@@ -1,0 +1,96 @@
+/* ---------- header ---------- */
+.sag-hdr {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px clamp(20px, 8vw, 116px);
+  color: var(--page-fg);
+  mix-blend-mode: normal;
+  pointer-events: none;
+}
+.sag-hdr > * { pointer-events: auto; }
+.sag-hdr--home { color: var(--sag-white); }
+.sag-hdr__left, .sag-hdr__right { display: flex; align-items: center; gap: 18px; }
+.sag-hdr__mark img { width: 46px; height: auto; display: block; }
+.sag-hdr__ig { display: flex; color: inherit; }
+.sag-hdr a:hover, .sag-menu a:hover { text-decoration: none; }
+
+.sag-burger {
+  width: 26px; height: 18px; padding: 0; border: 0; background: none; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: space-between; color: inherit;
+}
+.sag-burger span { display: block; height: 1px; background: currentColor; transition: transform .35s var(--sag-ease), opacity .2s; }
+.sag-burger.is-open span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+.sag-burger.is-open span:nth-child(2) { opacity: 0; }
+.sag-burger.is-open span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
+/* burger + logo sit above the open menu */
+.sag-hdr:has(.is-open) { color: var(--sag-black); z-index: 70; }
+
+.sag-bc { display: flex; gap: 8px; color: inherit; }
+.sag-bc a { opacity: .7; }
+.sag-bc a:hover { opacity: 1; }
+.sag-bc__sep { margin: 0 8px; opacity: .45; }
+
+.sag-enq { position: relative; }
+.sag-enq__btn { background: none; border: 0; padding: 0; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+.sag-enq__menu {
+  position: absolute; right: 0; top: 100%; padding-top: 10px;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+}
+.sag-enq__menu a { opacity: .6; }
+.sag-enq__menu a:hover { opacity: 1; }
+
+/* ---------- menu overlay ---------- */
+.sag-menu {
+  position: fixed; inset: 0; z-index: 60;
+  background: var(--sag-white); color: var(--sag-black);
+  display: grid; grid-template-columns: minmax(160px, 22%) 1fr; align-items: center;
+  padding: 90px clamp(20px, 8vw, 116px) 60px;
+}
+.sag-menu__links { display: flex; flex-direction: column; gap: 22px; align-items: flex-end; padding-right: 40px; }
+.sag-menu__links a { display: inline-flex; align-items: center; gap: 14px; color: inherit; font-size: 13px; }
+.sag-dash { display: inline-block; width: 16px; height: 1px; background: currentColor; transition: width .35s var(--sag-ease); }
+.sag-menu__links a:hover .sag-dash, .sag-menu__links a:focus-visible .sag-dash { width: 34px; }
+
+.sag-menu__visual { position: relative; width: min(100%, 620px); }
+.sag-menu__img { aspect-ratio: 16 / 10; }
+.sag-menu__img::after { opacity: .25; }
+.sag-menu__logo {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 34%; mix-blend-mode: multiply;
+}
+.sag-menu__tag { margin-top: 18px; text-align: center; opacity: .6; }
+
+@media (max-width: 760px) {
+  .sag-menu { grid-template-columns: 1fr; align-content: center; gap: 40px; }
+  .sag-menu__links { align-items: flex-start; padding: 0; }
+  .sag-menu__links a { font-size: 16px; }
+  .sag-hdr--inner .sag-bc span:not(:last-child) { display: none; } /* keep only current page */
+}
+
+/* ---------- footer ---------- */
+.sag-footer {
+  display: grid; grid-template-columns: 120px repeat(2, minmax(160px, 240px)); gap: 28px 40px;
+  justify-content: center; align-items: start;
+  padding: 22vh clamp(20px, 8vw, 116px) 60px;
+  font-size: 12px; color: var(--page-fg);
+}
+.sag-footer__mark img { width: 64px; height: auto; }
+.sag-footer__col { display: flex; flex-direction: column; gap: 3px; }
+.sag-footer__col p { margin: 0; line-height: 1.6; }
+.sag-footer__h {
+  margin: 14px 0 2px; font-size: 12px; font-weight: 400;
+  letter-spacing: .18em; text-transform: uppercase;
+}
+.sag-footer__h:first-child { margin-top: 0; }
+.sag-footer a { color: inherit; opacity: .75; }
+.sag-footer a:hover { opacity: 1; }
+.sag-footer__legal { grid-column: 1 / -1; text-align: center; margin-top: 40px; opacity: .45; }
+
+@media (max-width: 760px) {
+  .sag-footer { grid-template-columns: 1fr 1fr; padding-top: 14vh; }
+  .sag-footer__mark { grid-column: 1 / -1; }
+}
+
+/* Artist page: header sits on the dark hero until it scrolls past */
+.sag-hdr--onhero { color: var(--sag-white); }
+.sag-hdr--onhero .sag-burger span { background: currentColor; }

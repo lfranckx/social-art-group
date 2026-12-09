@@ -1,0 +1,40 @@
+.sag-collage {
+  position: relative;
+  padding: 18vh 0 24vh;
+  overflow: hidden;            /* drift pushes items past the edges */
+}
+
+.sag-collage__item {
+  position: relative;
+  width: var(--w);
+  margin-left: var(--left);
+  margin-top: calc(var(--overlap) * -1);
+  margin-bottom: 14vh;
+  transform-origin: center;
+}
+.sag-collage__item:first-child { margin-top: 0; }
+
+.sag-collage__frame {
+  margin: 0;
+  aspect-ratio: var(--ratio);
+}
+
+.sag-collage__cap {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  z-index: 1;
+  color: var(--sag-cream);
+  opacity: 0.7;
+}
+
+@media (max-width: 760px) {
+  .sag-collage { padding: 10vh 0 14vh; }
+  .sag-collage__item {
+    width: 72%;
+    margin-left: 6%;
+    margin-top: 0;
+    margin-bottom: 9vh;
+  }
+  .sag-collage__item:nth-child(even) { margin-left: 22%; }
+}

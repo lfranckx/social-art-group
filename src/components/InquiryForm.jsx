@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import "../styles/inquiry.css";
+import { getArtist } from "../data/artists";
 import {
   CATEGORIES,
   FLOWS,
@@ -27,10 +28,22 @@ function blankValues(category) {
   return values;
 }
 
+/* Artist enquiries arrive as /?artist=slug&type=booking|partnership#contact
+   (from the artist page CTA and header "enquire" menu). */
+function readArtistEnquiry() {
+  if (typeof window === "undefined") return null;
+  const q = new URLSearchParams(window.location.search);
+  const slug = q.get("artist");
+  if (!slug) return null;
+  const a = getArtist(slug);
+  return { name: a ? a.name : slug, type: q.get("type") === "partnership" ? "brand partnership" : "booking" };
+}
+
 export default function InquiryForm() {
   const formRef = useRef();
-  const [category, setCategory] = useState("");
-  const [values, setValues] = useState({});
+  const [enquiry] = useState(readArtistEnquiry);
+  const [category, setCategory] = useState(enquiry ? "brand" : "");
+  const [values, setValues] = useState(() => (enquiry ? blankValues("brand") : {}));
   const [errors, setErrors] = useState({});
 
   // media kit file
@@ -153,17 +166,17 @@ export default function InquiryForm() {
 
       // 3) Build EmailJS template params.
        const templateParams = {
-        inquiry_category: categoryLabel,
+        inquiry_category: enquiry ? `${categoryLabel} — ${enquiry.type}: ${enquiry.name}` : categoryLabel,
         user_name: values.name || values.company || "(no name)",
         user_email: values.email || "(no email)",
-        summary: summaryRows.join("\n"),
+        summary: (enquiry ? `Artist enquiry: ${enquiry.name} (${enquiry.type})\n\n` : "") + summaryRows.join("\n"),
         media_kit_url: mediaKitUrl
           ? mediaKitUrl
           : "No media kit uploaded.",
         submitted_at: new Date().toLocaleString(),
         page: typeof window !== "undefined" ? window.location.href : "",
         raw_json: JSON.stringify(
-          { category: categoryLabel, ...values },
+          { category: categoryLabel, artist: enquiry?.name, enquiry_type: enquiry?.type, ...values },
           null,
           2
         ),
@@ -235,6 +248,12 @@ export default function InquiryForm() {
             ))}
           </div>
         </fieldset>
+
+        {enquiry && (
+          <p className="inquiry-artist-note">
+            enquiring about <strong>{enquiry.name}</strong> — {enquiry.type}
+          </p>
+        )}
 
         {/* STEP 2 — conditional questions */}
         {flow && (
