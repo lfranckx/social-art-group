@@ -6,7 +6,7 @@
 .sg-hero-video { position: fixed; inset: 0; z-index: 0; transform-origin: 50% 50%; will-change: transform, opacity; pointer-events: none; }
 .sg-hero-video video { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); display: block; }
 .sg-hero { position: relative; z-index: 1; height: 100vh; display: grid; place-content: center; }
-.sg-hero__mark { text-align: center; }
+.sg-hero__mark { position: fixed; left: 0; right: 0; top: 50%; transform: translateY(-50%); z-index: 1; text-align: center; pointer-events: none; }
 .sg-canvas, .sag-partners, .contact-section { position: relative; z-index: 1; }
 .sg-serif { font-family: var(--sag-font-display); font-weight: 400; text-transform: uppercase; letter-spacing: .06em; line-height: 1.05; margin: 0; }
 .sg-kicker { font-family: var(--sag-font-body); font-size: calc(var(--u) * 14); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 calc(var(--u) * 24); }

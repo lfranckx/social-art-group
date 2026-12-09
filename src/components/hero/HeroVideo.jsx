@@ -15,7 +15,10 @@ export default function HeroVideo() {
   const { scrollY } = useScroll();
   const opacity = useTransform(scrollY, [0, 270, 450, 900], [0.7, 0.7, 0.467, 0]);
   const scale = useTransform(scrollY, [0, 360, 900], [1, 1, 0.6]);
-  const markOpacity = useTransform(scrollY, [0, 250, 450], [1, 1, 0]);
+  // wordmark stays pinned in the middle of the screen (fixed, like the video)
+  // and fades out as the page scrolls over it
+  const markOpacity = useTransform(scrollY, [0, 120, 450], [1, 1, 0]);
+  const markVis = useTransform(scrollY, (y) => (y > 460 ? "hidden" : "visible"));
 
   return (
     <>
@@ -29,7 +32,7 @@ export default function HeroVideo() {
         )}
       </Motion.div>
       <section className="sg-hero" aria-label="Social Art Group">
-        <Motion.div className="sg-hero__mark" style={reduce ? undefined : { opacity: markOpacity }}>
+        <Motion.div className="sg-hero__mark" style={reduce ? undefined : { opacity: markOpacity, visibility: markVis }}>
           <h1 className="sag-hero-mark">social art group</h1>
           <p className="sag-hero-sub sag-label">where art meets strategy</p>
         </Motion.div>

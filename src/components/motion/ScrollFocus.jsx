@@ -16,15 +16,21 @@ export default function ScrollFocus({
   minScale = 0.85,
   drift = [0, 60],      // [x, y] px offset at the entry/exit edges
   as = "div",
+  travel,               // [x, y]: reference-style linear drift — moves steadily from
+                        // -travel to +travel across the whole pass (diagonal parallax)
 }) {
   const ref = useRef(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
 
-  const opacity = useTransform(scrollYProgress, [0, 0.5, 1], [0, peak, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [minScale, 1, minScale]);
-  const x = useTransform(scrollYProgress, [0, 0.5, 1], [drift[0], 0, -drift[0]]);
-  const y = useTransform(scrollYProgress, [0, 0.5, 1], [drift[1], 0, -drift[1]]);
+  // travel mode = measured reference curve: grows to full size quickly on entry,
+  // holds at peak opacity through the middle, shrinks/fades on exit,
+  // while drifting diagonally at a constant rate the whole time
+  const t = travel;
+  const opacity = useTransform(scrollYProgress, t ? [0, 0.3, 0.75, 1] : [0, 0.5, 1], t ? [0, peak, peak, 0] : [0, peak, 0]);
+  const scale = useTransform(scrollYProgress, t ? [0, 0.2, 0.8, 1] : [0, 0.5, 1], t ? [minScale, 1, 1, minScale] : [minScale, 1, minScale]);
+  const x = useTransform(scrollYProgress, [0, 0.5, 1], t ? [-t[0], 0, t[0]] : [drift[0], 0, -drift[0]]);
+  const y = useTransform(scrollYProgress, [0, 0.5, 1], t ? [-t[1], 0, t[1]] : [drift[1], 0, -drift[1]]);
 
   const Tag = motion[as];
   if (reduce) {

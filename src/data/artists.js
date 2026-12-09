@@ -71,6 +71,13 @@ const raw = [
   ["danielle fusco", 24, "Hair"],
 ];
 
+/* Every artist shows Instagram, TikTok and Facebook by default.
+   To drop a platform an artist isn't on, add an override, e.g.
+   "sonna brado": ["instagram", "tiktok"], */
+const ALL_PLATFORMS = ["instagram", "tiktok", "facebook"];
+const PLATFORMS = {};
+const platformsFor = (name) => PLATFORMS[name] || ALL_PLATFORMS;
+
 const slugify = (s) =>
   s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
@@ -96,21 +103,25 @@ export const ARTISTS = raw.map(([name, n, discipline]) => ({
   slug: slugify(name),
   name,
   handle: null,
-  /* generic placeholders — swap for each artist's real profile when SAG approves */
-  instagram: "https://instagram.com",
-  facebook: "https://facebook.com",
-  tiktok: "https://tiktok.com",
+  /* Only platforms the artist is actually on (checked Dec 2026).
+     Links go to the platform's homepage, not the artist's profile, until SAG approves. */
+  instagram: platformsFor(name).includes("instagram") ? "https://instagram.com" : null,
+  facebook: platformsFor(name).includes("facebook") ? "https://facebook.com" : null,
+  tiktok: platformsFor(name).includes("tiktok") ? "https://tiktok.com" : null,
   discipline,
   headline: "Placeholder headline",
   headshot: photo(n),
   bio: PLACEHOLDER_BIO,
   portfolio: placeholderPortfolio(n, name),
   /* Top content: 2–3 posts linking out to Instagram / TikTok. */
+  /* Top content: one tile per platform the artist is on — no repeats. */
   topContent: [
-    { platform: "Instagram", url: "https://instagram.com", thumb: pick("social", n) },
-    { platform: "Instagram", url: "https://instagram.com", thumb: pick("social", n + 1) },
-    { platform: "TikTok", url: "https://tiktok.com", thumb: pick("social", n + 2) },
-  ],
+    ["Instagram", "https://instagram.com"],
+    ["TikTok", "https://tiktok.com"],
+    ["Facebook", "https://facebook.com"],
+  ]
+    .filter(([p]) => platformsFor(name).includes(p.toLowerCase()))
+    .map(([platform, url], k) => ({ platform, url, thumb: pick("social", n + k) })),
 }));
 
 export const getArtist = (slug) => ARTISTS.find((a) => a.slug === slug);

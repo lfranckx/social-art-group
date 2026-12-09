@@ -95,3 +95,9 @@ html body .sag-asec { padding: 0; min-height: 0; }
 html body .sag-jgrid__item { max-width: none; min-width: 0; }
 html body .sag-roster__name { font-size: 21.96px; line-height: 27px; text-transform: lowercase; color: #000; cursor: default; }
 @media (max-width: 760px) { html body .sag-roster__name { font-size: 20px; } }
+
+/* header insets measured on the reference: logo at x164, menu at x224,
+   right-hand icons end at x1188 (1440 wide) */
+html body .sag-hdr { padding: 20px calc(var(--u) * 252) 20px calc(var(--u) * 164); }
+html body .sag-hdr--home { padding-left: calc(var(--u) * 224); }
+@media (max-width: 760px) { html body .sag-hdr, html body .sag-hdr--home { padding: 16px 20px; } }

@@ -53,11 +53,11 @@ export default function HomePage() {
 
         {PAIRS.map((p, i) => (
           <React.Fragment key={`p${i}`}>
-            <ScrollFocus className="sg-abs sg-img" drift={[0, 60]} peak={0.8}
+            <ScrollFocus className="sg-abs sg-img" travel={[-48, 140]} peak={0.8}
               style={{ top: px(p.y - 900), left: px(64), width: px(p.l.w), height: px(p.l.h) }}>
               <img src={p.l.src} alt="" loading="lazy" />
             </ScrollFocus>
-            <ScrollFocus className="sg-abs sg-img" drift={[0, 90]} peak={0.8}
+            <ScrollFocus className="sg-abs sg-img" travel={[48, 140]} peak={0.8}
               style={{ top: px(p.y + 400 - 900), left: px(1376 - p.r.w), width: px(p.r.w), height: px(p.r.h) }}>
               <img src={p.r.src} alt="" loading="lazy" />
             </ScrollFocus>

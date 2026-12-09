@@ -40,9 +40,9 @@ html body .hero-card::before { background: rgba(0,0,0,.25); }
   margin: 0; color: #fff; text-align: center;
   font-family: var(--sag-font-display); font-weight: 400;
   text-transform: uppercase; letter-spacing: .08em; line-height: .95;
-  font-size: clamp(44px, 8vw, 128px);
+  font-size: clamp(30px, 4.4vw, 64px);  /* ~700px wide at 1440, same footprint as the reference logo */
 }
-.sag-hero-sub { color: #fff; margin: 22px 0 0; text-align: center; letter-spacing: .4em; font-size: 13px; text-transform: uppercase; }
+.sag-hero-sub { color: #fff; margin: 14px 0 0; text-align: center; letter-spacing: .4em; font-size: 13px; text-transform: uppercase; }
 
 /* ---------- Collage: brighter, bigger, like SAG ---------- */
 html body .sag-duotone::after { opacity: 0.12; }
