@@ -41,14 +41,14 @@ export default function PartnershipsPage() {
       <div className="sg-partner__intro">
         <Reveal><p>Our partnerships division connects brands with SAG artists for campaigns, education, events and content that feel authentic to both sides.</p></Reveal>
         <Reveal delay={0.08}><p>We build long-term collaborations, not one-off posts — matching each brand with the artists whose work and audience fit.</p></Reveal>
-        <Reveal delay={0.16}><p>From strategy to delivery, SAG manages the partnership end to end. <Link to="/contact?type=partnership">Start a partnership</Link>.</p></Reveal>
+        <Reveal delay={0.16}><p>From strategy to delivery, SAG manages the partnership end to end. <Link to="/contact?for=brand">Start a partnership</Link>.</p></Reveal>
       </div>
       <div className="sg-partner__strip" aria-label="Featured partnerships">
         <div className="sg-partner__track">
           {[...TILES, ...TILES].map((t, i) => (
             <figure key={i} className={`sg-partner__tile ${t.story ? "has-story" : ""}`} aria-hidden={i >= TILES.length || undefined}
               onClick={t.story ? () => setOpen(t) : undefined}>
-              <img src={t.src} alt="" loading="lazy" />
+              <img src={t.src} alt="" loading="eager" decoding="async" />
               <figcaption>{t.cap}</figcaption>
             </figure>
           ))}
