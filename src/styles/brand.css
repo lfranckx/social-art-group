@@ -377,3 +377,6 @@ html body .inquiry-option input:checked + span { border-color: var(--sag-sand, #
 html body .inquiry-field input[type="text"], html body .inquiry-field input[type="email"], html body .inquiry-field input[type="tel"], html body .inquiry-field input:not([type]), html body .inquiry-field textarea { border: 1px solid rgba(255,255,255,.3) !important; border-radius: 14px !important; background: rgba(255,255,255,.05) !important; }
 html body .inquiry-field input:focus, html body .inquiry-field textarea:focus { border-color: var(--sag-sand, #e9dccb) !important; }
 html body .inquiry-file-btn { border: 1px dashed rgba(255,255,255,.45) !important; border-radius: 50px !important; }
+/* roster "all" view: hide the discipline columns beside it so no name shows twice */
+html body .sag-roster.is-all .sag-roster__col:not(.is-active) { visibility: hidden; }
+html body .sag-roster.is-all .sag-roster__viewport { -webkit-mask-image: none; mask-image: none; }

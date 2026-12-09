@@ -15,11 +15,14 @@ export default function ArtistsPage() {
   const { hash } = useLocation();
   const navigate = useNavigate();
   const groups = useMemo(
-    () =>
-      DISCIPLINES.map((d) => ({
+    () => [
+      // "all" comes first and is the default view: every artist, A to Z
+      { d: "All", list: [...ARTISTS].sort((a, b) => a.name.localeCompare(b.name)) },
+      ...DISCIPLINES.map((d) => ({
         d,
         list: ARTISTS.filter((a) => a.discipline === d).sort((a, b) => a.name.localeCompare(b.name)),
       })).filter((g) => g.list.length),
+    ],
     []
   );
   // active discipline lives in the URL hash (#hair, #color) so it's shareable
@@ -36,12 +39,15 @@ export default function ArtistsPage() {
 
   /* Reference layout: names run down in columns of 16, then wrap into the
      next column; each discipline's block is as wide as its columns. */
-  const ROWS = 18, COLW = 236, GROUP_GAP = 0;
-  const widths = groups.map((g) => Math.ceil(g.list.length / ROWS) * COLW + GROUP_GAP);
+  const COLW = 236, GROUP_GAP = 0;
+  // "all" runs in columns of 8 (24 artists = 3 even columns); disciplines in one column of up to 18
+  const rowsOf = (g) => (g.d === "All" ? Math.ceil(g.list.length / Math.ceil(g.list.length / 8)) : 18);
+  const colW = (g) => (g.d === "All" ? 300 : COLW);
+  const widths = groups.map((g) => Math.ceil(g.list.length / rowsOf(g)) * colW(g) + GROUP_GAP);
   const offset = widths.slice(0, active).reduce((a, b) => a + b, 0);
 
   return (
-    <section className="sag-roster" onMouseMove={onMove}>
+    <section className={`sag-roster ${active === 0 ? "is-all" : ""}`} onMouseMove={onMove}>
       <h1 className="sag-sr">Our artists: hair stylists, colorists, makeup artists and educators</h1>
       <nav className="sag-roster__cats" aria-label="Disciplines">
         {groups.map((g, i) => (
@@ -64,7 +70,7 @@ export default function ArtistsPage() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
           {groups.map((g, i) => (
-            <ul key={g.d} className={`sag-roster__col ${i === active ? "is-active" : ""}`} aria-label={g.d} style={{ width: widths[i], gridTemplateRows: `repeat(${Math.min(ROWS, g.list.length)}, 33px)` }}>
+            <ul key={g.d} className={`sag-roster__col ${i === active ? "is-active" : ""}`} aria-label={g.d} style={{ width: widths[i], gridAutoColumns: colW(g), gridTemplateRows: `repeat(${Math.min(rowsOf(g), g.list.length)}, 33px)` }}>
               {g.list.map((a) => (
                 <li key={a.slug}>
                   <Link
