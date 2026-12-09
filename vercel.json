@@ -158,7 +158,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
+      "source": "/((?!api/|assets/|placeholders/|artists/.*\\.(?:webp|jpg|png|mp4)$).*)",
       "destination": "/index.html"
     }
   ],
