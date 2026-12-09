@@ -218,7 +218,12 @@ export default function Contact({ asPage = false }) {
     e.preventDefault();
     if (status === "sending") return;
     if (!validate()) {
-      document.querySelector("[data-error='true']")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      // after React paints the errors, scroll to and focus the first invalid field
+      requestAnimationFrame(() => {
+        const field = document.querySelector("[data-error='true']");
+        field?.scrollIntoView({ behavior: "smooth", block: "center" });
+        field?.querySelector("input, textarea")?.focus({ preventScroll: true });
+      });
       return;
     }
     setStatus("sending");

@@ -41,6 +41,7 @@ export default function PortfolioGrid({ items, onOpen }) {
                   className="sag-jgrid__item"
                   style={{ flex: `${ratioOf(it, i)} 1 0` }}
                   onClick={() => onOpen(i)}
+                  aria-label={`Open ${it.alt || "item"} (${i + 1} of ${items.length})`}
                   initial={{ opacity: 0 }}
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true, margin: "-5% 0px" }}

@@ -22,6 +22,7 @@ const AgencyPage = lazyRetry(() => import("./pages/AgencyPage"));
 const PartnershipsPage = lazyRetry(() => import("./pages/PartnershipsPage"));
 const ArtistPage = lazyRetry(() => import("./pages/ArtistPage"));
 const ContactPage = lazyRetry(() => import("./pages/ContactPage"));
+const NotFoundPage = lazyRetry(() => import("./pages/NotFoundPage"));
 const AudiencePage = lazyRetry(() => import("./pages/AudiencePage"));
 
 /* Old /artists/:slug links redirect to /artists/:category/:slug */
@@ -54,7 +55,7 @@ export default function App() {
           <Route path="/artists" element={<ArtistsPage />} />
           <Route path="/artists/:category/:slug" element={<ArtistPage />} />
           <Route path="/artists/:slug" element={<LegacyArtist />} />
-          <Route path="*" element={<HomePage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
         </div></ErrorBoundary>
         </Suspense>

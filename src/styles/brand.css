@@ -163,7 +163,7 @@ html body .sg-story__title { margin: 0; font-weight: 800; }
 /* ---------- Artist header on tablets/phones: socials live in the page
    (social cards + CTA), so the header keeps just breadcrumb + enquire ---------- */
 @media (max-width: 1024px) {
-  html body .sag-hdr__right > a, html body .sag-hdr__right > .sag-bc__sep { display: none; }
+  html body .sag-hdr__right > a:not(.sag-hdr__ig), html body .sag-hdr__right > .sag-bc__sep { display: none; }
 }
 @media (max-width: 600px) {
   html body .sag-bc { display: none; }
@@ -416,4 +416,32 @@ html body .sag-card__cats { margin: 6px 0 0; font-size: 13px; opacity: .7; line-
   html body .sag-artist__body { grid-template-columns: max(250px, calc(var(--u) * 220)) 1fr; }
   html body .sag-sidenav { padding-left: 20px; }
   html body .sag-sidenav__item { white-space: nowrap; }
+}
+
+/* 404 */
+html body .sag-404 { min-height: 70vh; display: grid; align-content: center; justify-items: start; gap: 18px; max-width: 900px; margin: 0 auto; padding: 160px 32px 80px; color: #fff; }
+html body .sag-404 h1 { font-size: clamp(48px, 8vw, 112px); margin: 0; line-height: .95; }
+html body .sag-404 p { margin: 0; opacity: .8; }
+html body .sag-404__links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+html body .sag-404__links .sag-pill { padding: 12px 26px; border: 1px solid rgba(255,255,255,.35); color: #fff; text-decoration: none; }
+
+/* touch targets: at least ~44px tall hit areas on touch screens, without changing the look */
+@media (pointer: coarse), (max-width: 1024px) {
+  html body .sag-burger { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  html body .sag-bc a, html body .sag-enq__btn, html body .sag-hdr__right > a { display: inline-flex; align-items: center; min-height: 44px; }
+  html body .sag-sidenav__item { min-height: 44px; display: inline-flex; align-items: center; }
+  html body .sag-footer a { display: inline-flex; align-items: center; min-height: 36px; }
+  html body .sg-doors__links a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 6px; }
+  html body .contact-info a { display: inline-flex; align-items: center; min-height: 40px; }
+  html body .sag-aud__all { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 1024px) {
+  html body header .sag-hdr__right > a:not(.sag-hdr__ig), html body header .sag-hdr__right > .sag-bc__sep { display: none !important; }
+}
+@media (pointer: coarse), (max-width: 1024px) {
+  html body .sag-hdr__right a[aria-label="Instagram"], html body .sag-hdr a[aria-label="Instagram"] { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+}
+@media (pointer: coarse), (max-width: 1024px) {
+  html body .sag-burger { flex-direction: column; gap: 7.5px; justify-content: center; }
+  html body .sag-burger span { width: 26px; flex: none; }
 }

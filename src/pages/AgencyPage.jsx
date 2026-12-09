@@ -38,7 +38,7 @@ export default function AgencyPage() {
           </div>
         </section>
       ))}
-      <section id="services" className="sg-agency__services"><Services /></section>
+      <div className="sg-agency__services"><Services /></div>
     </div>
   );
 }
