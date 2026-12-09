@@ -40,7 +40,7 @@ const px = (n) => `calc(var(--u) * ${n})`;
    long empty stretches once images fade), blocks are stacked in order with a
    fixed gap. Nothing can overlap, and dead space is capped at GAP. */
 const GAP = 130;   // tight rhythm; drift below is kept under this so photos never touch
-const ORDER = ["p0", "s0", "p1", "s1", "w0", "p2", "s2", "p3", "s3", "p4", "line", "w1"];
+const ORDER = ["p0", "s0", "p1", "s1", "w0", "p2", "s2", "p3", "s3", "p4", "w1"];
 const heightOf = (k) => {
   const [t, i] = [k[0], +k.slice(1)];
   if (t === "p") { const p = PAIRS[i]; return Math.max(p.l.h, 400 + p.r.h); }
@@ -126,7 +126,7 @@ export default function HomePage() {
           </ScrollFocus>
         ))}
 
-        <p className="sg-abs sg-serif sg-line" style={{ order: ORDER.indexOf("line"), top: px(POS.line - 900), left: 0, width: "100%" }}>
+        <p className="sg-abs sg-serif sg-line" style={{ order: ORDER.length, top: px(POS.w1 - 900 + 150), left: 0, width: "100%", zIndex: 2 }}>
           where art meets strategy
         </p>
       </div>
