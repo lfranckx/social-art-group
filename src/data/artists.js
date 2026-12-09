@@ -170,6 +170,14 @@ if (sample) {
   sample.portfolio.education = sample.portfolio.redCarpet;
 }
 
+/* What each artist can be booked for. SAMPLE values by discipline until SAG
+   confirms per artist; real data: set a.availableFor = ["campaigns", "education", "events"]. */
+export const AVAILABILITY = ["campaigns", "education", "events", "content"];
+const SAMPLE_AVAIL = [["campaigns", "events"], ["campaigns", "education", "events"], ["campaigns", "content"], ["education", "events", "content"]];
+ARTISTS.forEach((a, n) => {
+  if (!a.availableFor) a.availableFor = a.discipline === "Education" ? ["education", "events"] : SAMPLE_AVAIL[n % SAMPLE_AVAIL.length];
+});
+
 export const getArtist = (slug) => ARTISTS.find((a) => a.slug === slug);
 
 /* Only sections with content are shown (sparse categories are fine). */

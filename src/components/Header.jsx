@@ -34,7 +34,7 @@ function crumbsFor(pathname) {
     }
     return c;
   }
-  const known = { agency: "agency", partnerships: "partnerships", contact: "contact", "brand-partnerships": "brand partnerships", "artist-management": "artist management" };
+  const known = { agency: "agency", partnerships: "partnerships", contact: "contact", "brand-partnerships": "brand partnerships", "artist-management": "artist management", "thank-you": "thank you" };
   return [{ label: parts.length === 1 && known[parts[0]] ? known[parts[0]] : "404" }];
 }
 
@@ -47,7 +47,7 @@ export default function Header() {
   const [enq, setEnq] = useState(false);
   const home = pathname === "/";
   const seg = pathname.split("/");
-  const artist = pathname.startsWith("/artists/") && getArtist(seg[3] || seg[2]);
+  const artist = !pathname.endsWith("/sheet") && pathname.startsWith("/artists/") && getArtist(seg[3] || seg[2]);
   // Artist pages open on a dark full-screen hero: keep the header white
   // until the hero has scrolled past, then switch to the light-page colours.
   const [onHero, setOnHero] = useState(false);

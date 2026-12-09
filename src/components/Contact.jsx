@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
+import { useNavigate } from "react-router-dom";
 import { getArtist } from "../data/artists";
 import "../styles/inquiry.css";
 import { track } from "../lib/track";
@@ -153,6 +154,17 @@ function readArtistEnquiry() {
 export default function Contact({ asPage = false }) {
   const H = asPage ? "h1" : "h2";
   const formRef = useRef();
+  const navigate = useNavigate();
+  const started = useRef(false);
+  const leadParams = () => ({
+    form: "inquiry",
+    inquiry_category: category || "none",
+    artist: enquiry?.name || "",
+    enquiry_type: enquiry?.type || "",
+    source_page: asPage ? "contact" : "home",
+  });
+  // first interaction with the form = form_start (once per page view)
+  const markStart = () => { if (!started.current) { started.current = true; track("form_start", leadParams()); } };
   const [enquiry] = useState(readArtistEnquiry);
   // ?for=brand|creator|founder|education|general preselects the form (used by the audience pages)
   const preset = useState(() => {
@@ -176,6 +188,7 @@ export default function Contact({ asPage = false }) {
   function chooseCategory(value) {
     // usi tab par dobara click = deselect (toggle)
     const next = value === category ? "" : value;
+    if (next) track("inquiry_category_select", { inquiry_category: next, source_page: asPage ? "contact" : "home" });
     setCategory(next);
     setValues(blankValues(next));
     setErrors({});
@@ -185,10 +198,12 @@ export default function Contact({ asPage = false }) {
     setSubmitError("");
   }
   function setField(name, value) {
+    markStart();
     setValues((v) => ({ ...v, [name]: value }));
     if (errors[name]) setErrors((e) => ({ ...e, [name]: undefined }));
   }
   function toggleCheckbox(name, optionValue) {
+    markStart();
     setValues((v) => {
       const current = v[name] || [];
       const nextArr = current.includes(optionValue) ? current.filter((x) => x !== optionValue) : [...current, optionValue];
@@ -218,6 +233,7 @@ export default function Contact({ asPage = false }) {
     e.preventDefault();
     if (status === "sending") return;
     if (!validate()) {
+      track("form_error", { ...leadParams(), reason: "validation" });
       // after React paints the errors, scroll to and focus the first invalid field
       requestAnimationFrame(() => {
         const field = document.querySelector("[data-error='true']");
@@ -261,10 +277,12 @@ export default function Contact({ asPage = false }) {
       if (!serviceID || !templateID || !publicKey) throw new Error("Email isn't configured yet (missing EmailJS env vars).");
       await emailjs.send(serviceID, templateID, templateParams, publicKey);
       setStatus("sent");
-      track("generate_lead", { form: "inquiry" });
+      track("generate_lead", leadParams());
+      navigate("/thank-you", { state: { category: categoryLabel, artist: enquiry?.name || "" } });
     } catch (err) {
       console.error("Inquiry submit error:", err);
       setStatus("error");
+      track("form_error", { ...leadParams(), reason: "send_failed" });
       setSubmitError(err?.message || err?.text || "Something went wrong. Please try again.");
     }
   }

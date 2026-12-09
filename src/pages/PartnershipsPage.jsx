@@ -1,3 +1,4 @@
+import { srcSet } from "../lib/srcset";
 import React, { useState } from "react";
 import { AnimatePresence, motion as Motion } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -64,7 +65,7 @@ export default function PartnershipsPage() {
           {[...TILES, ...TILES].map((t, i) => (
             <figure key={i} className={`sg-partner__tile ${t.story ? "has-story" : ""}`} aria-hidden={i >= TILES.length || undefined}
               onClick={t.story ? () => setOpen(t) : undefined}>
-              <img src={t.src} alt="" loading="eager" decoding="async" />
+              <img src={t.src} srcSet={srcSet(t.src)} sizes="(max-width: 760px) 70vw, 320px" alt="" loading="eager" decoding="async" />
               <figcaption><span className="pp-tile__x">sag x</span><span className="pp-tile__brand">{t.brand}</span><span className="pp-tile__type">{t.type}</span></figcaption>
             </figure>
           ))}

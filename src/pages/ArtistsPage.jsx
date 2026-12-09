@@ -1,7 +1,9 @@
+import { srcSet } from "../lib/srcset";
 import React, { useMemo } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion as Motion } from "framer-motion";
-import { ARTISTS, DISCIPLINES, categoriesFor } from "../data/artists";
+import { ARTISTS, DISCIPLINES, AVAILABILITY, categoriesFor } from "../data/artists";
+import { track } from "../lib/track";
 import { artistUrl, catSlug } from "../lib/routes";
 import { useSeo } from "../lib/seo";
 
@@ -10,14 +12,16 @@ import { useSeo } from "../lib/seo";
    active filter lives in the URL hash so links like /artists#hair-colorists work. */
 export default function ArtistsPage() {
   useSeo({ title: "Artists", description: "The Social Art Group roster: hair, color, makeup, barbering and education artists.", path: "/artists" });
-  const { hash } = useLocation();
+  const { hash, search } = useLocation();
+  const avail = new URLSearchParams(search).get("available") || "";
+  const availOk = AVAILABILITY.includes(avail) ? avail : "";
   const navigate = useNavigate();
   const filters = useMemo(() => ["All", ...DISCIPLINES.filter((d) => ARTISTS.some((a) => a.discipline === d))], []);
   const slugOf = (d) => (d === "All" ? "all" : catSlug(d));
   const active = filters.find((d) => slugOf(d) === hash.slice(1)) || "All";
   const list = useMemo(
-    () => ARTISTS.filter((a) => active === "All" || a.discipline === active).sort((a, b) => a.name.localeCompare(b.name)),
-    [active]
+    () => ARTISTS.filter((a) => (active === "All" || a.discipline === active) && (!availOk || a.availableFor?.includes(availOk))).sort((a, b) => a.name.localeCompare(b.name)),
+    [active, availOk]
   );
 
   return (
@@ -33,13 +37,27 @@ export default function ArtistsPage() {
             key={d}
             className={`sag-cards__filter ${d === active ? "is-active" : ""}`}
             aria-pressed={d === active}
-            onClick={() => navigate(d === "All" ? "/artists" : `#${slugOf(d)}`, { replace: true })}
+            onClick={() => { track("roster_filter", { filter: "discipline", value: slugOf(d) }); navigate(`/artists${search}${d === "All" ? "" : `#${slugOf(d)}`}`, { replace: true }); }}
           >
             {d.toLowerCase()}
             <span>{d === "All" ? ARTISTS.length : ARTISTS.filter((a) => a.discipline === d).length}</span>
           </button>
         ))}
       </nav>
+      <nav className="sag-cards__avail" aria-label="Filter by what artists are available for">
+        <span className="sag-cards__avail-h">available for</span>
+        {["", ...AVAILABILITY].map((v) => (
+          <button
+            key={v || "any"}
+            className={`sag-cards__chip ${v === availOk ? "is-active" : ""}`}
+            aria-pressed={v === availOk}
+            onClick={() => { track("roster_filter", { filter: "availability", value: v || "any" }); navigate(`/artists${v ? `?available=${v}` : ""}${hash}`, { replace: true }); }}
+          >
+            {v || "anything"}
+          </button>
+        ))}
+      </nav>
+      {list.length === 0 && <p className="sag-cards__empty">No artists match both filters yet. <button type="button" onClick={() => navigate("/artists", { replace: true })}>clear filters</button></p>}
 
       <Motion.ul layout className="sag-cards__grid">
         <AnimatePresence mode="popLayout">
@@ -54,7 +72,7 @@ export default function ArtistsPage() {
             >
               <Link to={artistUrl(a)} className="sag-card">
                 <div className="sag-card__img">
-                  <img src={a.headshot} alt={`${a.name}, ${a.discipline.toLowerCase()}`} loading="lazy" decoding="async" />
+                  <img src={a.headshot} srcSet={srcSet(a.headshot)} sizes="(max-width: 760px) 45vw, (max-width: 1100px) 30vw, 300px" alt={`${a.name}, ${a.discipline.toLowerCase()}`} loading="lazy" decoding="async" />
                   <span className="sag-card__go" aria-hidden="true">view portfolio →</span>
                 </div>
                 <div className="sag-card__meta">

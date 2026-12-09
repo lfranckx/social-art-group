@@ -508,3 +508,71 @@ html body footer.sag-footer.sag-footer--nocta::before { content: ""; grid-column
 /* partnerships: tighter gap between the closing CTA and the footer */
 html body .sg-partner { padding-bottom: 0 !important; }
 html body .sg-partner .pp-cta { margin-bottom: 24px !important; }
+
+/* ===== update 77: availability filter, share bar, one-sheet, thank-you ===== */
+html body .sag-cards__filters { margin-bottom: 14px !important; }
+@media (max-width: 760px) { html body .sag-cards__filters { margin-bottom: 10px !important; } }
+html body .sag-cards__avail { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 40px; font-size: 13px; }
+html body .sag-cards__avail-h { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .5; margin-right: 4px; }
+html body .sag-cards__chip { background: none; border: 0; padding: 6px 0; color: #111; opacity: .55; cursor: pointer; font: inherit; text-transform: lowercase; border-bottom: 1px solid transparent; transition: opacity .2s, border-color .2s; }
+html body .sag-cards__chip:hover { opacity: 1; }
+html body .sag-cards__chip.is-active { opacity: 1; border-bottom-color: #111; }
+html body .sag-cards__empty { font-size: 16px; margin: 0 0 40px; }
+html body .sag-cards__empty button { background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+@media (max-width: 760px) {
+  html body .sag-cards__avail { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px 28px; padding: 0 20px; scrollbar-width: none; }
+  html body .sag-cards__chip, html body .sag-cards__avail-h { flex: none; }
+  html body .sag-cards__chip { min-height: 40px; }
+}
+
+html body .sag-share { margin-top: 10px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,.12); }
+html body .sag-share__h { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .6; margin: 0 0 6px; }
+html body .sag-share__row { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+html body .sag-share__row button, html body .sag-share__row a { background: none; border: 0; padding: 4px 0; font: inherit; font-size: 14px; color: #111; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+html body .sag-share__sheet { display: inline-block; margin-top: 12px; font-size: 14px; color: #111; text-decoration: none; font-weight: 600; }
+html body .sag-share__sheet:hover { text-decoration: underline; }
+
+html body .sag-thanks { min-height: 70vh; display: grid; align-content: center; justify-items: start; gap: 16px; max-width: 900px; margin: 0 auto; padding: 160px 32px 80px; color: #fff; }
+html body .sag-thanks h1 { font-size: clamp(56px, 9vw, 120px); margin: 0; line-height: .95; }
+html body .sag-thanks p { margin: 0; max-width: 560px; font-size: 18px; line-height: 1.55; opacity: .85; }
+html body .sag-thanks__next { margin-top: 18px !important; font-size: 13px !important; letter-spacing: .14em; text-transform: uppercase; opacity: .55 !important; }
+
+/* one-sheet: A4-ish page on screen, clean single page when printed */
+html body .sag-sheet { padding: 120px 20px 80px; background: #f2f0ed; color: #111; }
+html body .sag-sheet__bar { max-width: 794px; margin: 0 auto 20px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+html body .sag-sheet__bar a { color: #111; }
+html body .sag-sheet__bar .sag-pill { background: #111; color: #fff; border: 0; padding: 12px 26px; cursor: pointer; font-size: 14px; }
+html body .sag-sheet__page { max-width: 794px; margin: 0 auto; background: #fff; padding: 48px; box-shadow: 0 10px 40px rgba(0,0,0,.08); font-family: var(--sag-font-body); }
+html body .sag-sheet__head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 18px; margin-bottom: 28px; }
+html body .sag-sheet__logo { width: 70px; height: auto; }
+html body .sag-sheet__head p { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .6; margin: 0; }
+html body .sag-sheet__top { display: grid; grid-template-columns: 240px 1fr; gap: 32px; }
+html body .sag-sheet__photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
+html body .sag-sheet h1 { font-family: var(--sag-font-display); font-weight: 800; text-transform: lowercase; font-size: 44px; line-height: 1; margin: 0; }
+html body .sag-sheet__disc { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; opacity: .6; margin: 8px 0 16px; }
+html body .sag-sheet__bio { font-size: 14px; line-height: 1.55; margin: 0 0 10px; }
+html body .sag-sheet__facts { margin: 16px 0 0; display: grid; gap: 10px; }
+html body .sag-sheet__facts dt { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; opacity: .55; }
+html body .sag-sheet__facts dd { margin: 2px 0 0; font-size: 14px; }
+html body .sag-sheet__work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 28px; }
+html body .sag-sheet__work img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+html body .sag-sheet__foot { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid #ddd; margin-top: 28px; padding-top: 16px; font-size: 13px; }
+html body .sag-sheet__foot span { display: block; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; opacity: .55; margin-bottom: 4px; }
+@media (max-width: 640px) {
+  html body .sag-sheet { padding: 100px 12px 60px; }
+  html body .sag-sheet__page { padding: 24px; }
+  html body .sag-sheet__top { grid-template-columns: 1fr; }
+  html body .sag-sheet__foot { flex-direction: column; }
+}
+@media print {
+  @page { size: A4; margin: 12mm; }
+  html, body { background: #fff !important; }
+  html body header.sag-hdr, html body .sag-hdr, html body footer.sag-footer, html body .sag-menu, html body .sag-sheet__bar, html body .sag-top { display: none !important; }
+  html body .sag-sheet { padding: 0; background: #fff; }
+  html body .sag-sheet__page { box-shadow: none; padding: 0; max-width: none; }
+  html body .sag-sheet__work img { aspect-ratio: 4 / 3; }
+  html body .sag-sheet__work img, html body .sag-sheet__photo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media (pointer: coarse), (max-width: 1024px) {
+  html body .sag-share__row button, html body .sag-share__row a, html body .sag-share__sheet { min-height: 44px; display: inline-flex; align-items: center; }
+}

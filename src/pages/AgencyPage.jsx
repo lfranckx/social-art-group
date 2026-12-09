@@ -1,3 +1,4 @@
+import { srcSet } from "../lib/srcset";
 import React from "react";
 import { Reveal, SplitText } from "../components/motion/Reveal";
 import { STOCK } from "../data/placeholders";
@@ -29,7 +30,7 @@ export default function AgencyPage() {
       {BLOCKS.map((b, i) => (
         <section key={b.id} id={b.id} className={`sg-agency__block ${i % 2 ? "is-flip" : ""}`}>
           <div className="sg-agency__cover">
-            <img src={b.img} alt="" loading="lazy" />
+            <img src={b.img} srcSet={srcSet(b.img)} sizes="(max-width: 900px) 80vw, 440px" alt="" loading="lazy" />
             <SplitText as="h2" text={`${b.title}.`} className="sg-agency__title" />
           </div>
           <div className="sg-agency__copy">

@@ -1,3 +1,5 @@
+import ShareBar from "../components/artist/ShareBar";
+import { track } from "../lib/track";
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { getArtist, sectionsFor, ARTISTS } from "../data/artists";
@@ -36,7 +38,7 @@ export default function ArtistPage() {
     worksFor: { "@type": "Organization", name: "Social Art Group", url: SITE },
     sameAs: [artist.instagram, artist.tiktok, artist.facebook].filter((u) => u && /\.com\/./.test(u)),
   }), [artist, path, proper]);
-  useSeo({ title: proper || undefined, description: artist ? `${proper}, ${artist.discipline.toLowerCase()} artist represented by Social Art Group. Portfolio, biography and bookings.` : undefined, path, image: artist ? SITE + artist.headshot : undefined, jsonLd });
+  useSeo({ title: proper || undefined, description: artist ? `${proper}, ${artist.discipline.toLowerCase()} artist represented by Social Art Group. Portfolio, biography and bookings.` : undefined, path, image: artist ? `${SITE}/og/${artist.slug}.jpg` : undefined, jsonLd });
 
   useEffect(() => {
     if (!artist) return;
@@ -68,8 +70,9 @@ export default function ArtistPage() {
           <dl className="sag-abio__facts">
             <div><dt>discipline</dt><dd>{artist.discipline.toLowerCase()}</dd></div>
             <div><dt>represented by</dt><dd>social art group</dd></div>
-            <div><dt>available for</dt><dd>campaigns, education, events</dd></div>
-            <Link className="sag-pill sag-abio__btn" to={`/contact?artist=${artist.slug}&type=booking`}>enquire</Link>
+            <div><dt>available for</dt><dd>{artist.availableFor.join(", ")}</dd></div>
+            <Link className="sag-pill sag-abio__btn" to={`/contact?artist=${artist.slug}&type=booking`} onClick={() => track("enquire_click", { artist: artist.slug, type: "booking", from: "bio" })}>enquire</Link>
+            <ShareBar artist={artist} url={SITE + path} name={proper} />
           </dl>
         </div>
       );

@@ -1,3 +1,4 @@
+import { srcSet } from "../lib/srcset";
 import React from "react";
 import { Link } from "react-router-dom";
 import { Reveal, SplitText } from "../components/motion/Reveal";
@@ -76,7 +77,7 @@ export default function AudiencePage({ who }) {
           <div className="sag-aud__grid">
             {featured.map((a) => (
               <Link key={a.slug} to={artistUrl(a)} className="sag-aud__card">
-                <img src={a.headshot} alt={`${a.name}, ${a.discipline.toLowerCase()}`} loading="lazy" />
+                <img src={a.headshot} srcSet={srcSet(a.headshot)} sizes="(max-width: 760px) 45vw, 160px" alt={`${a.name}, ${a.discipline.toLowerCase()}`} loading="lazy" />
                 <span>{a.name}</span>
               </Link>
             ))}

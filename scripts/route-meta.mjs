@@ -22,9 +22,40 @@ const pages = [
     path: `/artists/${cat(a.discipline)}/${a.slug}`,
     title: proper(a.name),
     desc: `${proper(a.name)}, ${a.discipline.toLowerCase()} artist represented by Social Art Group. Portfolio, biography and bookings.`,
-    image: SITE + a.headshot,
+    image: `${SITE}/og/${a.slug}.jpg`,
+    artist: a,
   })),
 ];
+
+const ORG = {
+  "@type": "Organization", "@id": `${SITE}/#org`, name: "Social Art Group", url: SITE,
+  logo: `${SITE}/sag-logo.png`, email: "marlene@socialartgroup.com", telephone: "+1-917-513-7555",
+  description: "Creative management agency representing artists, educators and creators in beauty.",
+  sameAs: ["https://www.instagram.com/socialartgroup/"],
+  address: { "@type": "PostalAddress", streetAddress: "1070 Norumbega Dr.", addressLocality: "Monrovia", addressRegion: "CA", postalCode: "91016", addressCountry: "US" },
+};
+function ldFor(p) {
+  const graph = [ORG, { "@type": "WebSite", "@id": `${SITE}/#site`, url: SITE, name: "Social Art Group", publisher: { "@id": `${SITE}/#org` } }];
+  if (p.artist) {
+    const a = p.artist, name = proper(a.name);
+    graph.push({
+      "@type": "Person", name, url: SITE + p.path, image: p.image,
+      jobTitle: `${a.discipline} artist`, worksFor: { "@id": `${SITE}/#org` },
+      knowsAbout: (a.categories || []).map((c) => c.label),
+    });
+    graph.push({ "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Artists", item: `${SITE}/artists` },
+      { "@type": "ListItem", position: 2, name: a.discipline, item: `${SITE}/artists#${cat(a.discipline)}` },
+      { "@type": "ListItem", position: 3, name, item: SITE + p.path },
+    ] });
+  }
+  return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
+}
+const ogExtra = (p) => `  <meta property="og:image" content="${esc(p.image || SITE + "/hero-poster.jpg")}" />
+    <meta property="og:image:alt" content="${esc(p.title)}, Social Art Group" />
+    <meta property="og:site_name" content="Social Art Group" />
+    ${p.image ? '<meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />\n    ' : ""}${ldFor(p)}
+  `;
 
 const swap = (html, re, val) => html.replace(re, (m, a, b) => `${a}${esc(val)}${b}`);
 for (const p of pages) {
@@ -38,10 +69,13 @@ for (const p of pages) {
   h = swap(h, /(<meta name="twitter:title" content=")[^"]*(")/, full);
   h = swap(h, /(<meta name="twitter:description" content=")[^"]*(")/, p.desc);
   h = swap(h, /(<link rel="canonical" href=")[^"]*(")/, SITE + p.path);
-  h = h.replace("</head>", `  <meta property="og:image" content="${esc(p.image || SITE + "/hero-poster.jpg")}" />\n  </head>`);
+  h = h.replace("</head>", `${ogExtra(p)}</head>`);
   mkdirSync(`dist${p.path}`, { recursive: true });
   writeFileSync(`dist${p.path}/index.html`, h);
 }
 // homepage also gets an og:image
-writeFileSync("dist/index.html", base.replace("</head>", `  <meta property="og:image" content="${SITE}/hero-poster.jpg" />\n  </head>`));
+writeFileSync("dist/index.html", base.replace("</head>", `${ogExtra({ title: "Social Art Group", path: "/" })}</head>`));
+// thank-you: own file so crawlers see noindex without running JS
+mkdirSync("dist/thank-you", { recursive: true });
+writeFileSync("dist/thank-you/index.html", base.replace("</head>", `  <meta name="robots" content="noindex" />\n  </head>`).replace(/<title>[^<]*<\/title>/, "<title>Thank you | Social Art Group</title>"));
 console.log(`route-meta: ${pages.length + 1} pages`);

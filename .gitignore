@@ -33,3 +33,7 @@ dist-ssr
 .env
 .env.local
 .env.*.local
+
+# generated at build time (scripts/og-cards.mjs, scripts/img-sizes.mjs)
+public/og/
+public/**/*-800.webp

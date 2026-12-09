@@ -33,3 +33,13 @@ export function useSeo({ title, description, path = "/", image = DEFAULT_IMG, js
     } else if (ld) ld.remove();
   }, [title, description, path, image, jsonLd]);
 }
+
+/* keep a page out of search results (404, thank-you, print sheets) */
+export function useNoindex() {
+  useEffect(() => {
+    const m = document.createElement("meta");
+    m.name = "robots"; m.content = "noindex";
+    document.head.appendChild(m);
+    return () => m.remove();
+  }, []);
+}
