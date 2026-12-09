@@ -1,7 +1,7 @@
 import React, { Suspense } from "react";
 import lazyRetry from "./lib/lazyRetry";
+import ErrorBoundary from "./components/ErrorBoundary";
 import { Routes, Route, Navigate, useParams, useLocation } from "react-router-dom";
-import { motion as Motion } from "framer-motion";
 import Header from "./components/Header";
 import SmoothScroll from "./components/SmoothScroll";
 import PageTheme from "./components/PageTheme";
@@ -41,7 +41,7 @@ export default function App() {
       <main>
         <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
         {/* short fade between pages, on top of the background colour fade */}
-        <Motion.div key={pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45, ease: [0.455, 0.03, 0.515, 0.955] }}>
+        <ErrorBoundary key={pathname}><div className="sag-page-fade">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/contact" element={<ContactPage />} />
@@ -56,7 +56,7 @@ export default function App() {
           <Route path="/artists/:slug" element={<LegacyArtist />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
-        </Motion.div>
+        </div></ErrorBoundary>
         </Suspense>
       </main>
       <Footer />

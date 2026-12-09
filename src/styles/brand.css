@@ -319,3 +319,61 @@ html body .sag-jgrid__item { position: relative; }
 html body .sag-jgrid__play { position: absolute; left: 14px; bottom: 14px; width: 36px; height: 36px; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; display: grid; place-items: center; font-size: 12px; pointer-events: none; }
 html body .sag-lightbox__video { max-width: 88vw; max-height: 82vh; }
 html body .sag-lightbox__embed { width: min(88vw, 1280px); aspect-ratio: 16 / 9; border: 0; }
+
+/* page fade done in CSS: can't get stuck invisible if a JS animation stalls */
+@keyframes sag-page-in { from { opacity: 0; } to { opacity: 1; } }
+.sag-page-fade { animation: sag-page-in .45s cubic-bezier(.455,.03,.515,.955) both; }
+@media (prefers-reduced-motion: reduce) { .sag-page-fade { animation: none; } }
+
+/* ================= enquiry form ================= */
+html body .inquiry-fieldset { border: 0; margin: 0 0 40px; padding: 0; min-width: 0; }
+html body .inquiry-legend { display: flex; align-items: center; gap: 14px; width: 100%; padding: 0; margin: 0 0 18px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; opacity: .7; text-align: left; }
+html body .inquiry-legend::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .35; }
+html body .inquiry-legend::before { display: none !important; }
+html body .inquiry-field { display: grid; gap: 8px; margin: 0 0 18px; text-align: left; }
+html body .inquiry-label { font-size: 13px; letter-spacing: .02em; text-transform: none; opacity: .85; text-align: left; }
+html body .inquiry-req { color: var(--sag-sand, #e9dccb); font-style: normal; }
+html body .inquiry-field input[type="text"], html body .inquiry-field input[type="email"], html body .inquiry-field input[type="tel"], html body .inquiry-field input:not([type]), html body .inquiry-field textarea {
+  width: 100%; box-sizing: border-box; background: rgba(255,255,255,.04); color: inherit; border: 1px solid rgba(255,255,255,.22); border-radius: 14px; padding: 14px 16px; font: inherit; font-size: 16px; transition: border-color .2s, background .2s; }
+html body .inquiry-field textarea { min-height: 140px; resize: vertical; }
+html body .inquiry-field input:focus, html body .inquiry-field textarea:focus { outline: none; border-color: var(--sag-sand, #e9dccb); background: rgba(255,255,255,.07); }
+html body .inquiry-field[data-error="true"] input, html body .inquiry-field[data-error="true"] textarea { border-color: #e07a6a; }
+html body .inquiry-err { color: #f0a090; font-size: 13px; margin: 4px 0 0; }
+/* options: checkbox + radio as tappable pills */
+html body .inquiry-options { display: flex; flex-wrap: wrap; gap: 10px; }
+html body .inquiry-option { position: relative; display: inline-flex; align-items: flex-start; gap: 0; margin: 0; padding: 0; border: 0 !important; background: none !important; min-height: 0 !important; height: auto !important; border-radius: 0; cursor: pointer; }
+html body .inquiry-option input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+html body .inquiry-option > span { display: block; padding: 11px 18px; border: 1px solid rgba(255,255,255,.28); border-radius: 50px; font-size: 14px; line-height: 1.3; text-align: left; transition: background .2s, color .2s, border-color .2s; }
+html body .inquiry-option:hover > span { border-color: rgba(255,255,255,.6); }
+html body .inquiry-option input:checked + span { background: var(--sag-sand, #e9dccb); color: #111; border-color: var(--sag-sand, #e9dccb); }
+html body .inquiry-option input:focus-visible + span { outline: 2px solid var(--sag-sand, #e9dccb); outline-offset: 3px; }
+html body .inquiry-option-help { display: block; margin-top: 4px; font-size: 12px; opacity: .7; line-height: 1.4; }
+html body .inquiry-option:has(.inquiry-option-help) { flex: 1 1 100%; }
+html body .inquiry-option:has(.inquiry-option-help) > span { border-radius: 16px; width: 100%; box-sizing: border-box; }
+/* who are you */
+html body .inquiry-cats { display: flex; flex-wrap: wrap; gap: 10px; }
+html body .inquiry-cat { padding: 12px 20px !important; border: 1px solid rgba(255,255,255,.28) !important; border-radius: 50px !important; background: transparent !important; color: inherit !important; font-size: 14px !important; min-height: 0 !important; }
+html body .inquiry-cat.is-active { background: var(--sag-sand, #e9dccb) !important; color: #111 !important; border-color: var(--sag-sand, #e9dccb) !important; }
+/* file + submit */
+html body .inquiry-file { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; cursor: pointer; }
+html body .inquiry-file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+html body .inquiry-file-btn { padding: 11px 20px; border: 1px dashed rgba(255,255,255,.4); border-radius: 50px; font-size: 13px; text-transform: lowercase; letter-spacing: .02em; }
+html body .inquiry-file-name { font-size: 13px; opacity: .6; }
+html body .inquiry-help { font-size: 13px; opacity: .7; text-align: left; margin: 0 0 12px; }
+html body .inquiry-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+html body .inquiry-actions .btn { background: var(--sag-sand, #e9dccb) !important; color: #111 !important; border: 0 !important; padding: 16px 40px !important; font-size: 15px !important; letter-spacing: .02em !important; text-transform: lowercase !important; }
+html body .inquiry-actions .btn:disabled { opacity: .6; }
+@media (max-width: 760px) {
+  html body .inquiry-legend, html body .inquiry-label, html body .inquiry-help { text-align: left !important; }
+  html body .inquiry-head, html body .inquiry-title, html body .inquiry-intro { text-align: left !important; }
+  html body .inquiry-cat { flex: 1 1 100%; text-align: left; }
+}
+html body .inquiry-options { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; gap: 10px !important; grid-template-columns: none !important; }
+html body .inquiry-option { width: auto !important; flex: 0 0 auto !important; }
+html body .inquiry-option > span { border-radius: 50px !important; border: 1px solid rgba(255,255,255,.28) !important; }
+html body .inquiry-option:has(.inquiry-option-help) { flex: 1 1 100% !important; width: 100% !important; }
+html body .inquiry-option:has(.inquiry-option-help) > span { border-radius: 16px !important; }
+html body .inquiry-option input:checked + span { border-color: var(--sag-sand, #e9dccb) !important; }
+html body .inquiry-field input[type="text"], html body .inquiry-field input[type="email"], html body .inquiry-field input[type="tel"], html body .inquiry-field input:not([type]), html body .inquiry-field textarea { border: 1px solid rgba(255,255,255,.3) !important; border-radius: 14px !important; background: rgba(255,255,255,.05) !important; }
+html body .inquiry-field input:focus, html body .inquiry-field textarea:focus { border-color: var(--sag-sand, #e9dccb) !important; }
+html body .inquiry-file-btn { border: 1px dashed rgba(255,255,255,.45) !important; border-radius: 50px !important; }

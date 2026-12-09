@@ -44,6 +44,10 @@
     <meta name="twitter:title" content="Social Art Group | A Creative Management Agency" />
     <meta name="twitter:description" content="Social Art Group blends creative direction, branding, and digital strategy to help artists, educators, and beauty professionals grow their influence with purpose. Where art meets strategy." />
   </head>
+  <script>
+    /* paint the right page colour before the app loads, so there's never a blank white flash on dark pages */
+    (function(){var p=location.pathname,t=/^\/(artists|partnerships)/.test(p)?'#ffffff':/^\/agency/.test(p)?'#d2c5bb':'#000000';document.documentElement.style.background=t;})();
+  </script>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

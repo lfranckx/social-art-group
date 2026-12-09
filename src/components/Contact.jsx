@@ -312,7 +312,7 @@ export default function Contact({ asPage = false }) {
                         <fieldset key={section.title} className="inquiry-fieldset">
                           <legend className="inquiry-legend">{section.title}</legend>
                           {section.fields.map((f) => (
-                            <Field key={f.name} field={f} value={values[f.name]} error={errors[f.name]} onText={(val) => setField(f.name, val)} onToggle={(opt) => toggleCheckbox(f.name, opt)} />
+                            <Field key={f.name} field={f.label && f.label.toLowerCase() === section.title.toLowerCase() ? { ...f, label: "" } : f} value={values[f.name]} error={errors[f.name]} onText={(val) => setField(f.name, val)} onToggle={(opt) => toggleCheckbox(f.name, opt)} />
                           ))}
                         </fieldset>
                       ))}
@@ -362,7 +362,7 @@ function Field({ field, value, error, onText, onToggle }) {
   if (type === "radio") {
     return (
       <div className="inquiry-field" data-error={hasError}>
-        <span className="inquiry-label">{label}</span>
+        {label && <span className="inquiry-label">{label}</span>}
         <div className="inquiry-options">
           {options.map((opt) => (
             <label key={opt.value} className="inquiry-option">
@@ -378,7 +378,7 @@ function Field({ field, value, error, onText, onToggle }) {
   if (type === "checkbox") {
     return (
       <div className="inquiry-field" data-error={hasError}>
-        <span className="inquiry-label">{label}</span>
+        {label && <span className="inquiry-label">{label}</span>}
         <div className="inquiry-options">
           {options.map((opt) => (
             <label key={opt.value} className="inquiry-option">
