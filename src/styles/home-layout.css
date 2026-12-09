@@ -42,7 +42,7 @@
 
 /* phones: drop the absolute canvas, stack in SAG order */
 @media (max-width: 760px) {
-  .sg-canvas { height: auto !important; display: flex; flex-direction: column; gap: 56px; padding: 56px 0; }
+  .sg-canvas { height: auto !important; display: flex; flex-direction: column; gap: 88px; padding: 64px 0; }
   .sg-wide { width: 100% !important; margin: 0 !important; aspect-ratio: 4 / 3; }
   .sg-doors { order: -1; }
   .sg-abs { position: relative; top: auto !important; left: auto !important; }

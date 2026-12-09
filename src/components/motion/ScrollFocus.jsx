@@ -16,6 +16,7 @@ export default function ScrollFocus({
   minScale = 0.85,
   drift = [0, 60],      // [x, y] px offset at the entry/exit edges
   as = "div",
+  floor = 0,            // lowest opacity at the edges (wide photos never go fully black)
   travel,               // [x, y]: reference-style linear drift — moves steadily from
                         // -travel to +travel across the whole pass (diagonal parallax)
 }) {
@@ -31,7 +32,7 @@ export default function ScrollFocus({
   const narrow = typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches;
   const u = typeof window !== "undefined" ? Math.min(window.innerWidth, 1440) / 1440 : 1; // same scale as --u
   const t = travel && (narrow ? [0, 0] : [travel[0] * u, travel[1] * u]);
-  const opacity = useTransform(scrollYProgress, t ? [0, 0.3, 0.75, 1] : [0, 0.5, 1], t ? [0, peak, peak, 0] : [0, peak, 0]);
+  const opacity = useTransform(scrollYProgress, t ? [0, 0.3, 0.75, 1] : [0, 0.5, 1], t ? [floor, peak, peak, floor] : [floor, peak, floor]);
   const scale = useTransform(scrollYProgress, t ? [0, 0.2, 0.8, 1] : [0, 0.5, 1], t ? [minScale, 1, 1, minScale] : [minScale, 1, minScale]);
   const x = useTransform(scrollYProgress, [0, 0.5, 1], t ? [-t[0], 0, t[0]] : [drift[0], 0, -drift[0]]);
   const y = useTransform(scrollYProgress, [0, 0.5, 1], t ? [-t[1], 0, t[1]] : [drift[1], 0, -drift[1]]);

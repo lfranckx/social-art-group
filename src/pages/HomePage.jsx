@@ -44,7 +44,7 @@ const ORDER = ["p0", "s0", "p1", "s1", "w0", "p2", "s2", "p3", "s3", "p4", "line
 const heightOf = (k) => {
   const [t, i] = [k[0], +k.slice(1)];
   if (t === "p") { const p = PAIRS[i]; return Math.max(p.l.h, 400 + p.r.h); }
-  if (t === "s") return 557 + 260;   // card + paragraph + read more
+  if (t === "s") return 557 + 400;   // card + paragraph (up to 5 lines) + rule + READ MORE
   if (t === "w") return 1086;
   return 70;                         // serif line (one line of 50px type)
 };
@@ -55,8 +55,9 @@ let cursor = 1450;                    // first block starts just under "start he
 const gapAfter = (k, next) => {
   if (next === "line") return 200;
   if (k === "line") return 60;
-  if (k[0] === "s" || k[0] === "w") return GAP + 90;
-  return GAP + 30;
+  if (k[0] === "s") return GAP + 200;   // after a story's READ MORE
+  if (k[0] === "w") return GAP + 170;   // after a wide photo
+  return GAP + 110;                     // after a photo pair
 };
 ORDER.forEach((k, idx) => { POS[k] = cursor; cursor += heightOf(k) + (idx < ORDER.length - 1 ? gapAfter(k, ORDER[idx + 1]) : GAP); });
 const CANVAS_END = cursor;
@@ -119,7 +120,7 @@ export default function HomePage() {
         {STORIES.map((s, i) => <Story key={s.title} s={{ ...s, y: POS[`s${i}`] }} order={ORDER.indexOf(`s${i}`)} />)}
 
         {WIDES.map((w, i) => ({ ...w, y: POS[`w${i}`] })).map((w, i) => (
-          <ScrollFocus key={w.y} className="sg-abs sg-img sg-wide" travel={[0, 0]} peak={0.8}
+          <ScrollFocus key={w.y} className="sg-abs sg-img sg-wide" travel={[0, 0]} peak={0.8} floor={0.3}
             style={{ order: ORDER.indexOf(`w${i}`), top: px(w.y - 900), left: 0, width: px(1440), height: px(1086) }}>
             <img src={w.src} alt="" loading="lazy" />
           </ScrollFocus>

@@ -18,7 +18,7 @@
   --page-fg: var(--sag-white);
 
   /* type */
-  --sag-font-body: "nexa", sans-serif;
+  --sag-font-body: "nexa", "Questrial", "Avenir Next", Avenir, sans-serif;  /* Questrial = fallback when the Typekit kit is blocked (e.g. localhost / new domains) */
   --sag-font-display: "MuseoModerno", "nexa", sans-serif;
   --sag-label-size: 11px;
   --sag-label-track: 0.18em;
