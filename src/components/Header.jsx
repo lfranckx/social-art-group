@@ -51,7 +51,7 @@ export default function Header() {
   // until the hero has scrolled past, then switch to the light-page colours.
   const [onHero, setOnHero] = useState(false);
   useEffect(() => {
-    if (!artist) return;
+    if (!artist) { setOnHero(false); return; }
     const check = () => setOnHero(window.scrollY < window.innerHeight - 80);
     const raf = requestAnimationFrame(check);
     window.addEventListener("scroll", check, { passive: true });
@@ -78,7 +78,7 @@ export default function Header() {
 
   return (
     <>
-      <header className={`sag-hdr ${home ? "sag-hdr--home" : "sag-hdr--inner"} ${onHero ? "sag-hdr--onhero" : ""} ${backdrop}`}>
+      <header className={`sag-hdr ${home ? "sag-hdr--home" : "sag-hdr--inner"} ${artist && onHero ? "sag-hdr--onhero" : ""} ${backdrop}`}>
         <div className="sag-hdr__left">
           {!home && (
             <Link to="/" className="sag-hdr__mark" aria-label="Social Art Group home">
