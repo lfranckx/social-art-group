@@ -5,6 +5,11 @@ import HeroVideo from "../components/hero/HeroVideo";
 import ScrollFocus from "../components/motion/ScrollFocus";
 import { Reveal } from "../components/motion/Reveal";
 import "../styles/home-layout.css";
+import { useSeo } from "../lib/seo";
+
+const ORG_LD = { "@context": "https://schema.org", "@type": "Organization", name: "Social Art Group", url: "https://socialartgroup.com",
+  description: "Creative management agency representing artists, educators and creators in beauty.", sameAs: ["https://www.instagram.com/socialartgroup/"],
+  email: "marlene@socialartgroup.com", address: { "@type": "PostalAddress", streetAddress: "1070 Norumbega Dr.", addressLocality: "Monrovia", addressRegion: "CA", postalCode: "91016", addressCountry: "US" } };
 
 // below-the-fold blocks load after the hero is on screen
 const Contact = lazy(() => import("../components/Contact"));
@@ -91,6 +96,7 @@ function Story({ s, order }) {
 }
 
 export default function HomePage() {
+  useSeo({ description: "Social Art Group is a creative management agency for artists, educators and creators in beauty. Where art meets strategy.", path: "/", jsonLd: ORG_LD });
   return (
     <div className="sg-home">
       <HeroVideo />

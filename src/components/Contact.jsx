@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { getArtist } from "../data/artists";
 import "../styles/inquiry.css";
+import { track } from "../lib/track";
 
 // Local dev mein API alag server (:3001) par chalta hai; production mein same-origin /api.
 const API_BASE = import.meta.env.DEV ? "http://localhost:3001" : "";
@@ -247,6 +248,7 @@ export default function Contact() {
       if (!serviceID || !templateID || !publicKey) throw new Error("Email isn't configured yet (missing EmailJS env vars).");
       await emailjs.send(serviceID, templateID, templateParams, publicKey);
       setStatus("sent");
+      track("generate_lead", { form: "inquiry" });
     } catch (err) {
       console.error("Inquiry submit error:", err);
       setStatus("error");

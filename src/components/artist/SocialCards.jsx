@@ -1,4 +1,5 @@
 import React from "react";
+import { track } from "../../lib/track";
 
 /* "Top content": 2–3 posts that link out to Instagram/TikTok.
    Avoids downloading reels (open question from the Dec 2 call).
@@ -17,7 +18,7 @@ export default function SocialCards({ items }) {
         );
         /* no real link yet → plain card, nothing clickable */
         return live
-          ? <a key={i} className="sag-social__card" href={s.url} target="_blank" rel="noreferrer">{inner}</a>
+          ? <a key={i} className="sag-social__card" href={s.url} target="_blank" rel="noreferrer" onClick={() => track("social_click", { platform: s.platform })}>{inner}</a>
           : <div key={i} className="sag-social__card">{inner}</div>;
       })}
     </div>

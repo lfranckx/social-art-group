@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Reveal } from "../components/motion/Reveal";
 import Partners from "../components/Partners";
+import { useSeo } from "../lib/seo";
 
 /* /partnerships — SAG layout: narrow 592px intro column, then an
    auto-scrolling strip of 284×504 tiles captioned "ARTIST X BRAND",
@@ -11,6 +12,7 @@ const BRANDS = ["Brand One","Brand Two","Brand Three","Brand Four","Brand Five",
 const TILES = SRC.map((f, i) => ({ src: `/placeholders/${f}.webp`, cap: `SAG artist x ${BRANDS[i]}` }));
 
 export default function PartnershipsPage() {
+  useSeo({ title: "Partnerships", description: "How brands partner with Social Art Group artists on campaigns, education, events and content.", path: "/partnerships" });
   return (
     <div className="sg-partner">
       <div className="sg-partner__intro">

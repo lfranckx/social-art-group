@@ -4,12 +4,14 @@ import { AnimatePresence, motion as Motion, useMotionValue, useSpring } from "fr
 import { ARTISTS, DISCIPLINES } from "../data/artists";
 import { artistUrl, catSlug } from "../lib/routes";
 import "../styles/roster.css";
+import { useSeo } from "../lib/seo";
 
 /* SAG roster: sticky discipline list on the left, every discipline's
    names laid out in one horizontal strip that slides to the active one.
    SAG upgrade: counts on each discipline + a duotone photo that follows
    the cursor while hovering a name (desktop only). */
 export default function ArtistsPage() {
+  useSeo({ title: "Artists", description: "The Social Art Group roster: hair, color, makeup, barbering and education artists.", path: "/artists" });
   const { hash } = useLocation();
   const navigate = useNavigate();
   const groups = useMemo(

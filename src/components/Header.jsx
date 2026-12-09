@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
+import { track } from "../lib/track";
 import MenuOverlay from "./MenuOverlay";
 import { getArtist } from "../data/artists";
 import { catSlug } from "../lib/routes";
@@ -103,8 +104,8 @@ export default function Header() {
                 <button className="sag-enq__btn" aria-expanded={enq} onClick={() => setEnq((v) => !v)}>enquire</button>
                 {enq && (
                   <div className="sag-enq__menu">
-                    <Link to={`/contact?artist=${artist.slug}&type=booking`}>bookings</Link>
-                    <Link to={`/contact?artist=${artist.slug}&type=partnership`}>partnerships</Link>
+                    <Link to={`/contact?artist=${artist.slug}&type=booking`} onClick={() => track("enquire_click", { artist: artist.slug, type: "booking" })}>bookings</Link>
+                    <Link to={`/contact?artist=${artist.slug}&type=partnership`} onClick={() => track("enquire_click", { artist: artist.slug, type: "partnership" })}>partnerships</Link>
                   </div>
                 )}
               </div>

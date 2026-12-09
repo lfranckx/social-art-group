@@ -46,6 +46,8 @@ export default function PortfolioGrid({ items, onOpen }) {
                   transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: (i % 5) * 0.06 }}
                 >
                   <img src={it.src} alt={it.alt} loading="lazy" decoding="async" />
+                  {/* optional credit: client / publication / photographer */}
+                  {it.caption && <span className="sag-jgrid__cap">{it.caption}</span>}
                 </Motion.button>
               ))}
             </div>

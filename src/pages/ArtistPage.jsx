@@ -11,6 +11,8 @@ import Lightbox from "../components/artist/Lightbox";
 import ArtistCTA from "../components/artist/ArtistCTA";
 import { Reveal } from "../components/motion/Reveal";
 import "../styles/artist-page.css";
+import { useSeo, SITE } from "../lib/seo";
+import { artistUrl } from "../lib/routes";
 
 const IMAGE_SECTIONS = ["commercial", "editorial", "redCarpet"];
 
@@ -20,10 +22,19 @@ export default function ArtistPage() {
   const sections = useMemo(() => (artist ? sectionsFor(artist) : []), [artist]);
   const [current, setCurrent] = useState(sections[0]?.key);
   const [lb, setLb] = useState({ items: [], index: null });
+  const path = artist ? artistUrl(artist) : "/artists";
+  // names are stored lowercase for the design; search results get proper case
+  const proper = artist ? artist.name.replace(/(^|[\s'-])([a-z])/g, (m, a, b) => a + b.toUpperCase()) : "";
+  const jsonLd = useMemo(() => artist && ({
+    "@context": "https://schema.org", "@type": "Person", name: proper, jobTitle: `${artist.discipline} artist`,
+    url: SITE + path, image: SITE + artist.headshot,
+    worksFor: { "@type": "Organization", name: "Social Art Group", url: SITE },
+    sameAs: [artist.instagram, artist.tiktok, artist.facebook].filter((u) => u && /\.com\/./.test(u)),
+  }), [artist, path, proper]);
+  useSeo({ title: proper || undefined, description: artist ? `${proper}, ${artist.discipline.toLowerCase()} artist represented by Social Art Group. Portfolio, biography and bookings.` : undefined, path, image: artist ? SITE + artist.headshot : undefined, jsonLd });
 
   useEffect(() => {
     if (!artist) return;
-    document.title = `${artist.name} | Social Art Group`;
     const els = sections.map((s) => document.getElementById(`sec-${s.key}`)).filter(Boolean);
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setCurrent(e.target.id.slice(4))),

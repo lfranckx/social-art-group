@@ -200,3 +200,7 @@ html body .sag-footer__legal { grid-column: 1 / -1; text-align: left; margin-top
 .sag-top { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 40px; height: 40px; border-radius: 50%; border: 1px solid currentColor; background: transparent; color: var(--page-fg); display: grid; place-items: center; cursor: pointer; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .3s, transform .3s; mix-blend-mode: difference; color: #fff; }
 .sag-top.is-on { opacity: .8; transform: none; pointer-events: auto; }
 .sag-top:hover { opacity: 1; }
+/* portfolio credit line, shown on hover */
+html body .sag-jgrid__item { position: relative; }
+.sag-jgrid__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 10px 8px; font-size: 11px; letter-spacing: .06em; text-transform: lowercase; color: #fff; text-align: left; background: linear-gradient(transparent, rgba(0,0,0,.55)); opacity: 0; transition: opacity .3s; }
+.sag-jgrid__item:hover .sag-jgrid__cap, .sag-jgrid__item:focus-visible .sag-jgrid__cap { opacity: 1; }

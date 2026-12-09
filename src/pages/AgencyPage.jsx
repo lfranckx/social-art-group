@@ -2,6 +2,7 @@ import React from "react";
 import { Reveal, SplitText } from "../components/motion/Reveal";
 import { STOCK } from "../data/placeholders";
 import Services from "../components/Services";
+import { useSeo } from "../lib/seo";
 
 /* /agency — SAG layout: centred 499×661 cover, Didot title over it,
    33px copy below, hairline between blocks. Mission block cut per Dec 2
@@ -21,6 +22,7 @@ const BLOCKS = [
 ];
 
 export default function AgencyPage() {
+  useSeo({ title: "Agency", description: "Who Social Art Group is, how we work and the services we offer artists and brands.", path: "/agency" });
   return (
     <div className="sg-agency">
       {BLOCKS.map((b) => (

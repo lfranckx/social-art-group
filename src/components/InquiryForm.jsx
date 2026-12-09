@@ -11,6 +11,7 @@ import {
 } from "./inquiryConfig";
 
 import { MEDIA_KIT_DROPBOX_URL } from "./inquiryConfig";
+import { track } from "../lib/track";
 
 // In local dev we hit the standalone test server on :3001.
 // In production this is empty, so it uses the same-origin /api path.
@@ -192,6 +193,7 @@ export default function InquiryForm() {
 
       await emailjs.send(serviceID, templateID, templateParams, publicKey);
       setStatus("sent");
+      track("generate_lead", { form: "inquiry" });
     } catch (err) {
       console.error("Inquiry submit error:", err);
       setStatus("error");
