@@ -150,7 +150,8 @@ function readArtistEnquiry() {
   return { name: a ? a.name : slug, type: q.get("type") === "partnership" ? "brand partnership" : "booking" };
 }
 
-export default function Contact() {
+export default function Contact({ asPage = false }) {
+  const H = asPage ? "h1" : "h2";
   const formRef = useRef();
   const [enquiry] = useState(readArtistEnquiry);
   // ?for=brand|creator|founder|education|general preselects the form (used by the audience pages)
@@ -276,7 +277,7 @@ export default function Contact() {
 
         <div className="contact-grid">
           <div className="contact-left">
-            <h2 className="contact-display">contact<br />us.</h2>
+            <H className="contact-display">contact<br />us.</H>
           </div>
 
           <div className="contact-right">

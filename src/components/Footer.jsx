@@ -15,15 +15,15 @@ export default function Footer() {
         <img src={light ? logoBlack : logoWhite} alt="" />
       </Link>
       <div className="sag-footer__col">
-        <h2 className="sag-footer__h">general</h2>
+        <p className="sag-footer__h">general</p>
         <a href="mailto:marlene@socialartgroup.com">marlene@socialartgroup.com</a>
-        <h2 className="sag-footer__h">phone</h2>
+        <p className="sag-footer__h">phone</p>
         <a href="tel:+19175137555">+1 917 513 7555</a>
-        <h2 className="sag-footer__h">instagram</h2>
+        <p className="sag-footer__h">instagram</p>
         <a href="https://instagram.com/socialartgroup" target="_blank" rel="noreferrer">socialartgroup</a>
       </div>
       <div className="sag-footer__col">
-        <h2 className="sag-footer__h">studio</h2>
+        <p className="sag-footer__h">studio</p>
         <p>1070 Norumbega Dr.<br />Monrovia, CA 91016</p>
       </div>
       <p className="sag-footer__legal sag-label">© {new Date().getFullYear()} social art group · where art meets strategy</p>

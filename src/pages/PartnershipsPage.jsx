@@ -38,6 +38,7 @@ export default function PartnershipsPage() {
   useSeo({ title: "Partnerships", description: "How brands partner with Social Art Group artists on campaigns, education, events and content.", path: "/partnerships" });
   return (
     <div className="sg-partner">
+      <h1 className="sag-sr">Brand partnerships with beauty artists</h1>
       <div className="sg-partner__intro">
         <Reveal><p>Our partnerships division connects brands with SAG artists for campaigns, education, events and content that feel authentic to both sides.</p></Reveal>
         <Reveal delay={0.08}><p>We build long-term collaborations, not one-off posts — matching each brand with the artists whose work and audience fit.</p></Reveal>

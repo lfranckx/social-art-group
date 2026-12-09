@@ -21,8 +21,9 @@ const ORDERED = [...ARTISTS].sort((a, b) => a.discipline.localeCompare(b.discipl
 const nextOf = (a) => ORDERED[(ORDERED.findIndex((x) => x.slug === a.slug) + 1) % ORDERED.length];
 
 export default function ArtistPage() {
-  const { slug } = useParams();
+  const { slug, category } = useParams();
   const artist = getArtist(slug);
+  const wrongCat = artist && category !== artistUrl(artist).split("/")[2];
   const sections = useMemo(() => (artist ? sectionsFor(artist) : []), [artist]);
   const [current, setCurrent] = useState(sections[0]?.key);
   const [lb, setLb] = useState({ items: [], index: null });
@@ -49,6 +50,7 @@ export default function ArtistPage() {
   }, [artist, sections]);
 
   if (!artist) return <Navigate to="/artists" replace />;
+  if (wrongCat) return <Navigate to={artistUrl(artist)} replace />;
 
   const go = (key) => {
     const el = document.getElementById(`sec-${key}`);

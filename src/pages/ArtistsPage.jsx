@@ -42,6 +42,7 @@ export default function ArtistsPage() {
 
   return (
     <section className="sag-roster" onMouseMove={onMove}>
+      <h1 className="sag-sr">Our artists: hair stylists, colorists, makeup artists and educators</h1>
       <nav className="sag-roster__cats" aria-label="Disciplines">
         {groups.map((g, i) => (
           <button

@@ -25,6 +25,7 @@ export default function AgencyPage() {
   useSeo({ title: "Agency", description: "Who Social Art Group is, how we work and the services we offer artists and brands.", path: "/agency" });
   return (
     <div className="sg-agency">
+      <h1 className="sag-sr">Social Art Group: creative management agency for beauty artists</h1>
       {BLOCKS.map((b) => (
         <section key={b.id} id={b.id} className="sg-agency__block">
           <div className="sg-agency__cover">

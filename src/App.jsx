@@ -44,8 +44,10 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/for-brands" element={<AudiencePage who="brands" />} />
-          <Route path="/for-artists" element={<AudiencePage who="artists" />} />
+          <Route path="/brand-partnerships" element={<AudiencePage who="brands" />} />
+          <Route path="/for-brands" element={<Navigate to="/brand-partnerships" replace />} />
+          <Route path="/artist-management" element={<AudiencePage who="artists" />} />
+          <Route path="/for-artists" element={<Navigate to="/artist-management" replace />} />
           <Route path="/agency" element={<AgencyPage />} />
           <Route path="/partnerships" element={<PartnershipsPage />} />
           <Route path="/artists" element={<ArtistsPage />} />

@@ -11,8 +11,8 @@ import { track } from "../lib/track";
    a form preset to their category. Copy is SAMPLE copy until the deck lands. */
 const CONTENT = {
   brands: {
-    path: "/for-brands", form: "brand",
-    title: "for brands", seo: "For brands",
+    path: "/brand-partnerships", form: "brand",
+    title: "for brands", seo: "Brand Partnerships with Beauty Artists",
     intro: "Work with the artists, educators and creators beauty audiences already trust. We match your brand with the right talent, then run the partnership end to end.",
     points: [
       ["talent partnerships", "campaigns, ambassadorships and launches with artists whose work and audience fit your brand."],
@@ -23,8 +23,8 @@ const CONTENT = {
     showRoster: true, cta: "start a brand partnership",
   },
   artists: {
-    path: "/for-artists", form: "creator",
-    title: "for artists", seo: "For artists",
+    path: "/artist-management", form: "creator",
+    title: "for artists", seo: "Artist Management for Beauty Pros",
     intro: "Representation for artists, educators and creators who want a career, not just bookings. We build your positioning, your partnerships and your platform with you.",
     points: [
       ["representation + management", "a long-term plan, negotiated opportunities and someone in your corner on every deal."],
