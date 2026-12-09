@@ -576,3 +576,6 @@ html body .sag-sheet__foot span { display: block; font-size: 10px; letter-spacin
 @media (pointer: coarse), (max-width: 1024px) {
   html body .sag-share__row button, html body .sag-share__row a, html body .sag-share__sheet { min-height: 44px; display: inline-flex; align-items: center; }
 }
+/* share row: native "share" only on phones/tablets (desktop has copy/email/whatsapp) so the row stays on one line */
+@media (min-width: 1025px) { html body .sag-share__row button:first-child:not(:only-child):not([aria-live]) { display: none; } }
+@media (max-width: 640px) { html body .sag-sheet__head { flex-direction: column; align-items: flex-start; gap: 10px; } }
