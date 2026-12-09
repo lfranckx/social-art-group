@@ -238,3 +238,7 @@ html body .pp-cta p { max-width: 520px; margin: 0 auto 24px; opacity: .8; font-s
 }
 html body .sg-partner section.pp-cta { background: #111 !important; color: #fff !important; }
 html body .sg-partner section.pp-cta h2, html body .sg-partner section.pp-cta p { color: #fff !important; }
+@media (min-width: 1025px) {
+  html body .pp-hero { grid-template-columns: auto minmax(380px, 460px); justify-content: space-between; }
+}
+html body .pp-cta { margin-bottom: 72px; }
