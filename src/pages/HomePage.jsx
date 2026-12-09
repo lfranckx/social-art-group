@@ -22,13 +22,17 @@ const P = (f) => `/placeholders/${f}.webp`;
    the viewport via --u in home-layout.css. Only change: their pairs overlap
    (left image starts at x=216), ours sit at x=64 / right edge 1376 so the
    same widths never touch (min gap 45px). */
+/* Pair photos scaled to 72% and pulled in from the edges so there is a
+   wide horizontal gap between them (~290-480 SAG px), like the reference. */
+const PAIR_SCALE = 0.72, PAIR_L = 120, PAIR_R = 1320;
+const sc = (o) => ({ ...o, w: Math.round(o.w * PAIR_SCALE), h: Math.round(o.h * PAIR_SCALE) });
 const PAIRS = [
   { y: 1500, l: { w: 686, h: 910, src: P("portrait-1") }, r: { w: 563, h: 746, src: P("portrait-2") } },
   { y: 3900, l: { w: 520, h: 654, src: P("editorial-1") }, r: { w: 573, h: 759, src: P("portrait-5") } },
   { y: 7700, l: { w: 587, h: 734, src: P("portrait-3") }, r: { w: 680, h: 907, src: P("redcarpet-1") } },
   { y: 10100, l: { w: 493, h: 643, src: P("editorial-4") }, r: { w: 500, h: 664, src: P("portrait-4") } },
   { y: 12500, l: { w: 513, h: 668, src: P("editorial-3") }, r: { w: 641, h: 802, src: P("beauty-1") } },
-];
+].map((p) => ({ ...p, l: sc(p.l), r: sc(p.r) }));
 const STORIES = [
   { y: 3000, title: "who we are", to: "/agency#who-we-are", img: P("salon-1"),
     text: "Social Art Group is a creative management agency representing the artists, educators and creators behind the looks, stages and moments that move beauty forward." },
@@ -115,11 +119,11 @@ export default function HomePage() {
         {PAIRS.map((p, i) => ({ ...p, y: POS[`p${i}`] })).map((p, i) => (
           <React.Fragment key={`p${i}`}>
             <ScrollFocus className="sg-abs sg-img" travel={[-40, 60]} peak={0.8}
-              style={{ order: ORDER.indexOf(`p${i}`), top: px(p.y - 900), left: px(64), width: px(p.l.w), height: px(p.l.h) }}>
+              style={{ order: ORDER.indexOf(`p${i}`), top: px(p.y - 900), left: px(PAIR_L), width: px(p.l.w), height: px(p.l.h) }}>
               <img src={p.l.src} alt="" loading="lazy" />
             </ScrollFocus>
             <ScrollFocus className="sg-abs sg-img" travel={[40, 60]} peak={0.8}
-              style={{ order: ORDER.indexOf(`p${i}`), top: px(p.y + 400 - 900), left: px(1376 - p.r.w), width: px(p.r.w), height: px(p.r.h) }}>
+              style={{ order: ORDER.indexOf(`p${i}`), top: px(p.y + 400 - 900), left: px(PAIR_R - p.r.w), width: px(p.r.w), height: px(p.r.h) }}>
               <img src={p.r.src} alt="" loading="lazy" />
             </ScrollFocus>
           </React.Fragment>
