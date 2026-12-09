@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { AnimatePresence, motion as Motion } from "framer-motion";
 import { getLenis } from "../../lib/lenis";
 
-/* Full-screen viewer: arrows / Esc / swipe. A-Frame has none. */
+/* Full-screen viewer: arrows / Esc / swipe. SAG has none. */
 export default function Lightbox({ items, index, onClose, onIndex }) {
   const open = index !== null && index !== undefined;
   useEffect(() => {

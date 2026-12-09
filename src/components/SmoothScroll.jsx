@@ -5,7 +5,7 @@ import { setLenis } from "../lib/lenis";
 
 let lenis = null;
 
-/* Lenis smooth scrolling (the A-Frame "glide") + scroll handling on route change. */
+/* Lenis smooth scrolling (the SAG "glide") + scroll handling on route change. */
 export default function SmoothScroll() {
   const { pathname, hash } = useLocation();
 

@@ -7,7 +7,7 @@ import { Reveal } from "./motion/Reveal";
 import "../styles/artists.css";
 
 /* Home page: the section pins while vertical scroll drives a
-   horizontal strip of artist portraits (A-Frame home gallery feel). */
+   horizontal strip of artist portraits (home gallery feel). */
 export default function FeaturedArtists() {
   const ref = useRef(null);
   const reduce = useReducedMotion();

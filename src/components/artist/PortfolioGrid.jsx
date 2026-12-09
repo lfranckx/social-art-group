@@ -1,35 +1,29 @@
-import React, { useState } from "react";
+import React from "react";
 import { motion as Motion } from "framer-motion";
 
-/* Masonry grid (CSS columns). 3 cols desktop / 2 tablet / 1 mobile —
-   SAG has 2–6 works per artist, so bigger tiles than A-Frame's 5 cols.
-   Click opens the lightbox. Each item: { src, alt, caption? } */
-export default function PortfolioGrid({ items, onOpen, limit = 9 }) {
-  const [open, setOpen] = useState(false);
-  const shown = open ? items : items.slice(0, limit);
+/* SAG justified rows: every image keeps its ratio, rows share one
+   height and fill the full width (flex-grow by ratio). Click → lightbox. */
+export default function PortfolioGrid({ items, onOpen }) {
   return (
-    <>
-      <div className="sag-pgrid">
-        {shown.map((it, i) => (
+    <div className="sag-jgrid">
+      {items.map((it, i) => {
+        const r = it.ratio || (i % 3 === 1 ? 1.5 : 0.75);
+        return (
           <Motion.button
             key={i}
-            className="sag-pgrid__item"
+            className="sag-jgrid__item"
+            style={{ flexGrow: r, flexBasis: `calc(var(--row) * ${r})` }}
             onClick={() => onOpen(i)}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-8% 0px" }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: (i % 3) * 0.08 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: (i % 5) * 0.06 }}
           >
             <img src={it.src} alt={it.alt} loading="lazy" decoding="async" />
-            {it.caption && <span className="sag-pgrid__cap sag-label">{it.caption}</span>}
           </Motion.button>
-        ))}
-      </div>
-      {items.length > limit && (
-        <button className="sag-showmore sag-label" onClick={() => setOpen((v) => !v)}>
-          {open ? "show less" : `show all (${items.length})`}
-        </button>
-      )}
-    </>
+        );
+      })}
+      <span className="sag-jgrid__fill" />
+    </div>
   );
 }

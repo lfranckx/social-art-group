@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import ScrollFocus from "../motion/ScrollFocus";
 import { STOCK } from "../../data/placeholders";
 
-/* A-Frame's "ARTISTS  US | EUROPE" block, reworked for SAG's two
+/* SAG "ARTISTS  US | EUROPE" block, reworked for SAG's two
    audiences (open question from the Dec 2 call): artists and brands. */
 export default function HomeDoors() {
   return (

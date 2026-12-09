@@ -6,7 +6,7 @@ import { useLocation } from "react-router-dom";
 export default function PageTheme() {
   const { pathname } = useLocation();
   useLayoutEffect(() => {
-    const theme = pathname.startsWith("/artists")
+    const theme = pathname.startsWith("/artists") || pathname.startsWith("/partnerships")
       ? "light"
       : pathname.startsWith("/agency")
       ? "stone"

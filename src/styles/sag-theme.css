@@ -1,0 +1,115 @@
+/* ============================================================
+   SAG LOOK — overrides on top of tokens/main/component CSS.
+   Display type: Bodoni Moda (free Didot-style serif), uppercase,
+   wide tracking. Swap --sag-font-display when SAG's luxe deck
+   names their serif. Selectors use `html body` so this file wins
+   regardless of import order.
+   ============================================================ */
+
+html:root body { --sag-font-display: "Bodoni Moda", "Didot", "Bodoni 72", serif; }
+
+html body .sag-display,
+html body .sag-story__title,
+html body .sag-agency__title,
+html body .sag-doors__links,
+html body .sag-ahero__name,
+html body .sag-nexta__name,
+html body .sag-acta__name,
+html body .sag-closing {
+  font-family: var(--sag-font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+}
+html body .sag-ahero__name { font-size: clamp(40px, 6.5vw, 96px); }
+html body .sag-story__title { font-size: clamp(24px, 2.4vw, 36px); }
+html body .sag-agency__title { font-size: clamp(30px, 3.6vw, 52px); }
+html body .sag-doors__links { font-size: clamp(30px, 3.8vw, 54px); gap: .5em; }
+html body .sag-doors__links span { font-weight: 300; opacity: .7; }
+html body .sag-closing { color: rgba(255,255,255,.55); font-size: clamp(26px, 3.4vw, 50px); }
+html body .sag-partner-page__intro .sag-display { font-size: clamp(40px, 6vw, 88px); }
+
+/* ---------- Hero: full-bleed, greyscale, wordmark only ---------- */
+html body .hero-wrapper { padding: 0; margin: 0; }
+html body .hero-card, html body .hero-card *, html body .hero-video { border-radius: 0 !important; }
+html body .hero-card { min-height: 100vh; height: 100vh; }
+html body .hero-video { filter: grayscale(1) contrast(1.05) brightness(.8); }
+html body .hero-card::before { background: rgba(0,0,0,.25); }
+.sag-hero-mark {
+  margin: 0; color: #fff; text-align: center;
+  font-family: var(--sag-font-display); font-weight: 400;
+  text-transform: uppercase; letter-spacing: .08em; line-height: .95;
+  font-size: clamp(44px, 8vw, 128px);
+}
+.sag-hero-sub { color: #fff; margin: 22px 0 0; text-align: center; letter-spacing: .4em; font-size: 13px; text-transform: uppercase; }
+
+/* ---------- Collage: brighter, bigger, like SAG ---------- */
+html body .sag-duotone::after { opacity: 0.12; }
+html body .sag-duotone img { filter: grayscale(1) contrast(1.05) brightness(1.05); }
+html body .sag-collage__item { width: calc(var(--w) * 1.15); }
+
+/* beat older ".sag-artist .sag-display { lowercase }" */
+html body .sag-artist .sag-display,
+html body .sag-artist .sag-split-word { text-transform: uppercase; }
+/* hero: kill every rounded edge from the old card design */
+html body .hero-wrapper, html body .hero-card, html body .hero-card::before { border-radius: 0 !important; }
+/* doors: darker image so the serif links read, like SAG */
+html body .sag-doors__media img { filter: grayscale(1) brightness(.5); }
+
+/* ============ SAG contact + inquiry form, SAG styling ============
+   Same markup and logic as the live site (EmailJS + media kit upload);
+   only the look changes: black page, serif heading, hairline inputs. */
+html body .contact-section { background: #000; color: #fff; padding: 140px 6vw 120px; border-radius: 0; }
+html body .contact-section *, html body .services-section * { border-radius: 0 !important; }
+html body .contact-topbar, html body .services-topbar { display: none; }
+html body .contact-inner, html body .contact-grid { background: transparent; color: #fff; box-shadow: none; max-width: 1200px; margin: 0 auto; padding: 0; }
+html body .contact-display, html body .services-display, html body .inquiry-title, html body .inquiry-confirm-title {
+  font-family: var(--sag-font-display); font-weight: 400; text-transform: uppercase; letter-spacing: .06em; line-height: 1.05; color: #fff;
+}
+html body .contact-display { font-size: clamp(40px, 5vw, 72px); }
+html body .inquiry-title { font-size: clamp(28px, 2.8vw, 42px); }
+html body .inquiry-intro, html body .inquiry-help, html body .inquiry-option-help { color: rgba(255,255,255,.7); font-family: var(--sag-font-body); }
+html body .inquiry-legend, html body .inquiry-label, html body .contact-row .label {
+  font-family: var(--sag-font-body); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.6); font-weight: 400;
+}
+html body .inquiry-legend::after { background: rgba(255,255,255,.25); }
+html body .inquiry-option, html body .inquiry-cat {
+  background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.3); font-family: var(--sag-font-body);
+  letter-spacing: .04em; transition: border-color .25s, background .25s;
+}
+html body .inquiry-option:hover, html body .inquiry-cat:hover { border-color: #fff; }
+html body .inquiry-option.is-active, html body .inquiry-cat.is-active,
+html body .inquiry-option[aria-pressed="true"], html body .inquiry-cat[aria-pressed="true"] { background: #fff; color: #000; border-color: #fff; }
+html body .inquiry-field input, html body .inquiry-field textarea, html body .inquiry-field select,
+html body .contact-section input, html body .contact-section textarea, html body .contact-section select {
+  background: transparent; color: #fff; border: 0; border-bottom: 1px solid rgba(255,255,255,.35); padding: 12px 0; font-family: var(--sag-font-body); font-size: 16px;
+}
+html body .contact-section input:focus, html body .contact-section textarea:focus { outline: none; border-bottom-color: #fff; }
+html body .contact-section ::placeholder { color: rgba(255,255,255,.35); }
+html body .contact-section .btn, html body .inquiry-file-btn {
+  background: transparent; color: #fff; border: 1px solid #fff; padding: 14px 34px; font-family: var(--sag-font-body);
+  font-size: 11px; letter-spacing: .22em; text-transform: uppercase; box-shadow: none;
+}
+html body .contact-section .btn:hover, html body .inquiry-file-btn:hover { background: #fff; color: #000; }
+html body .contact-row { border-color: rgba(255,255,255,.15); }
+html body .contact-row .value, html body .contact-row .value a { color: #fff; font-family: var(--sag-font-body); }
+html body .inquiry-err { color: #e9dccb; }
+
+/* ============ Services (agency page) as SAG text list ============ */
+html body .services-section { background: transparent; color: #fff; padding: 120px 6vw; }
+html body .services-inner { background: transparent; box-shadow: none; padding: 0; max-width: 1200px; margin: 0 auto; }
+html body .services-display { font-size: clamp(40px, 5vw, 72px); margin-bottom: 60px; }
+html body .services-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid rgba(255,255,255,.2); }
+html body .services-cards > * { background: transparent !important; color: #fff !important; border: 0; border-bottom: 1px solid rgba(255,255,255,.2); padding: 36px 28px 40px 0; box-shadow: none; }
+html body .service-title { font-family: var(--sag-font-display); font-weight: 400; text-transform: uppercase; letter-spacing: .05em; font-size: 22px; line-height: 1.2; color: #fff; }
+html body .service-kicker { font-family: var(--sag-font-body); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.55); margin: 12px 0 16px; }
+html body .service-body { font-family: var(--sag-font-body); font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.8); }
+@media (max-width: 900px) { html body .services-cards { grid-template-columns: 1fr; } }
+html body .services-cards, html body .services-cards * { background: transparent !important; background-color: transparent !important; color: #fff !important; box-shadow: none !important; }
+html body .services-cards .service-kicker { color: rgba(255,255,255,.55) !important; }
+html body .services-cards .service-body { color: rgba(255,255,255,.8) !important; }
+/* partners strip */
+html body .sag-partners { background: #000; border-top: 1px solid rgba(255,255,255,.15); padding: 90px 0; }
+html body .sag-partners__title { font-family: var(--sag-font-display); font-weight: 400; text-transform: uppercase; letter-spacing: .06em; font-size: clamp(28px, 3vw, 44px); color: #fff; text-align: center; margin-bottom: 48px; }
+html body .sag-marquee__item { font-family: var(--sag-font-body); font-weight: 400; font-size: 14px; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.45); padding: 0 40px; }

@@ -1,0 +1,95 @@
+/* ============================================================
+   SAG page geometry (measured at 1440 wide, scaled by --u).
+   Loaded last; `html body` prefix beats older page CSS.
+   ============================================================ */
+:root { --u: calc(min(100vw, 1440px) / 1440); }
+.sag-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- ROSTER: cats right-aligned to x256 from y226 (80px apart),
+   names at x384 from y224, 22px / 33px rows ---------- */
+html body .sag-roster { position: relative; min-height: max(100vh, calc(var(--u) * 1272)); background: #fff; color: #000; padding: 0; display: block; }
+html body .sag-roster__cats { position: absolute; left: 0; top: calc(var(--u) * 226); width: calc(var(--u) * 256); display: flex; flex-direction: column; align-items: flex-end; gap: calc(var(--u) * 48); }
+html body .sag-roster__cat { position: relative; height: 32px; font-size: 15px; text-transform: lowercase; text-align: right; background: none; border: 0; color: #000; opacity: .45; padding: 0 0 0 24px; cursor: pointer; transition: opacity .3s; }
+html body .sag-roster__cat.is-active { opacity: 1; }
+html body .sag-roster__cat sup { font-size: 9px; margin-left: 2px; }
+html body .sag-roster__dash { position: absolute; left: 0; top: 50%; width: 0; height: 1px; background: currentColor; transition: width .4s; }
+html body .sag-roster__cat.is-active .sag-roster__dash { width: 16px; }
+html body .sag-roster__viewport { position: absolute; left: calc(var(--u) * 384); right: 0; top: calc(var(--u) * 224); overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
+html body .sag-roster__track { display: flex; }
+html body .sag-roster__col { flex: 0 0 380px; list-style: none; margin: 0; padding: 0; opacity: .2; transition: opacity .6s; }
+html body .sag-roster__col.is-active { opacity: 1; }
+html body .sag-roster__col li { height: 33px; }
+html body .sag-roster__col a { font-size: 21.96px; line-height: 27px; text-transform: lowercase; color: #000; text-decoration: none; }
+html body .sag-roster__col a:hover { opacity: .5; }
+
+/* ---------- ARTIST: white page, sticky dash nav, justified rows ---------- */
+html body .sag-artist__body { display: grid; grid-template-columns: calc(var(--u) * 256) 1fr; gap: calc(var(--u) * 32); padding: 96px calc(var(--u) * 10) 64px 0; background: #fff; }
+html body .sag-sidenav { position: sticky; top: 120px; align-self: start; display: flex; flex-direction: column; align-items: flex-end; gap: 24px; }
+html body .sag-sidenav__item { font-size: 15px; text-transform: lowercase; color: #000; background: none; border: 0; opacity: .45; position: relative; padding-left: 24px; cursor: pointer; }
+html body .sag-sidenav__item.is-active { opacity: 1; }
+html body .sag-asec { margin-bottom: 8px; scroll-margin-top: 96px; }
+html body .sag-abio { max-width: 640px; font-size: 18px; line-height: 1.6; color: #000; padding-bottom: 64px; }
+.sag-jgrid { --row: calc(var(--u) * 300); display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.sag-jgrid__item { height: var(--row); padding: 0; border: 0; background: #eee; overflow: hidden; cursor: zoom-in; }
+.sag-jgrid__item img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter .5s, transform .8s; display: block; }
+.sag-jgrid__item:hover img { filter: none; transform: scale(1.03); }
+.sag-jgrid__fill { flex-grow: 999; }
+
+/* ---------- AGENCY: centred 499×661 cover + 96px Didot title,
+   33px copy at x224 w992, hairline between blocks ---------- */
+html body .sg-agency { padding-top: calc(var(--u) * 192); color: #fff; }
+html body .sg-agency__block { max-width: 1440px; margin: 0 auto; padding-bottom: calc(var(--u) * 140); margin-bottom: calc(var(--u) * 150); border-bottom: 1px solid rgba(255,255,255,.35); scroll-margin-top: 100px; }
+html body .sg-agency__cover { position: relative; width: calc(var(--u) * 499); aspect-ratio: 499 / 661; margin: 0 auto; }
+html body .sg-agency__cover img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.8); display: block; }
+html body .sg-agency__title { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: calc(var(--u) * 992); margin: 0; text-align: center;
+  font-family: var(--sag-font-display); font-size: calc(var(--u) * 96); line-height: .9; text-transform: uppercase; color: #fff; font-weight: 400; }
+html body .sg-agency__copy { width: calc(var(--u) * 992); margin: calc(var(--u) * 105) auto 0; }
+html body .sg-agency__copy p { font-size: calc(var(--u) * 33); line-height: 1.18; margin: 0 0 14px; }
+html body .sg-agency__services { padding-bottom: 80px; }
+
+/* ---------- PARTNERSHIPS: white, intro x408 w592 16px, tile strip ---------- */
+html body .sg-partner { background: #fff; color: rgb(26,32,44); padding-top: 128px; }
+html body .sg-partner__intro { width: calc(var(--u) * 592); margin-left: calc(var(--u) * 408); }
+html body .sg-partner__intro p { font-size: 16px; line-height: 1.5; margin: 0 0 14px; }
+html body .sg-partner__intro a { color: inherit; text-decoration: underline; }
+html body .sg-partner__strip { margin-top: 66px; overflow: hidden; }
+html body .sg-partner__track { display: flex; width: max-content; animation: sg-marquee 60s linear infinite; }
+html body .sg-partner__strip:hover .sg-partner__track { animation-play-state: paused; }
+html body .sg-partner__tile { position: relative; flex: 0 0 284px; height: 504px; margin: 0; overflow: hidden; }
+html body .sg-partner__tile img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.7); display: block; }
+html body .sg-partner__tile figcaption { position: absolute; left: 16px; right: 16px; top: 227px; text-align: center; color: #fff; font-size: 23px; line-height: 29px; text-transform: uppercase; }
+html body .sg-partner .sag-partners, html body .sg-partner section:last-child { background: #fff; color: #000; }
+@keyframes sg-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { html body .sg-partner__track { animation: none; } html body .sg-partner__strip { overflow-x: auto; } }
+
+/* ---------- MENU: links end at x256 from y387 (56 apart),
+   960×540 media at x240 y180 with washed image + wordmark ---------- */
+html body .sag-menu { background: #fff; display: block; }
+html body .sag-menu__links { position: absolute; left: 0; top: calc(var(--u) * 382); width: calc(var(--u) * 256); display: flex; flex-direction: column; align-items: flex-end; gap: 32px; z-index: 2; }
+html body .sag-menu__links a { font-size: 15px; text-transform: lowercase; color: #000; display: inline-flex; align-items: center; gap: 10px; }
+html body .sag-menu__visual { position: absolute; left: calc(var(--u) * 240); top: calc(var(--u) * 180); width: calc(var(--u) * 960); height: calc(var(--u) * 540); margin: 0; }
+html body .sag-menu__img { position: absolute; inset: 0; overflow: hidden; }
+html body .sag-menu__img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); opacity: .35; }
+html body .sag-menu__mark { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; font-family: var(--sag-font-display); font-size: calc(var(--u) * 96); text-transform: uppercase; color: #000; letter-spacing: .02em; }
+
+@media (max-width: 760px) {
+  html body .sag-roster__cats { position: static; flex-direction: row; flex-wrap: wrap; width: auto; gap: 12px; padding: 100px 20px 24px; align-items: center; }
+  html body .sag-roster__viewport { position: static; padding: 0 20px 60px; -webkit-mask-image: none; mask-image: none; }
+  html body .sag-artist__body { grid-template-columns: 1fr; padding: 40px 12px; }
+  html body .sag-sidenav { position: static; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .sag-jgrid { --row: 180px; }
+  html body .sg-agency__cover { width: 78vw; }
+  html body .sg-agency__title { font-size: 40px; width: 90vw; }
+  html body .sg-agency__copy { width: auto; padding: 0 20px; }
+  html body .sg-agency__copy p { font-size: 20px; }
+  html body .sg-partner__intro { width: auto; margin: 0 20px; }
+  html body .sag-menu__links { top: 110px; left: 20px; width: auto; align-items: flex-start; }
+  html body .sag-menu__visual { left: 20px; right: 20px; width: auto; top: 320px; height: 52vw; }
+  html body .sag-menu__mark { font-size: 32px; }
+}
+
+/* overrides of older roster/artist rules */
+html body .sag-roster__col { columns: auto; column-count: 1; width: 380px; }
+html body .sag-asec { padding: 0; min-height: 0; }
+html body .sag-jgrid__item { max-width: none; min-width: 0; }

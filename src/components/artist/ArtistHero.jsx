@@ -3,7 +3,7 @@ import { motion as Motion, useScroll, useTransform } from "framer-motion";
 import { SplitText } from "../motion/Reveal";
 
 /* Full-screen portrait with the name centred. Image eases down + scales
-   slightly as you scroll away (subtle, A-Frame keeps it static). */
+   slightly as you scroll away (subtle, SAG keeps it static). */
 export default function ArtistHero({ artist }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });

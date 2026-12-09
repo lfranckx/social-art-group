@@ -36,7 +36,7 @@ function crumbsFor(pathname) {
   return [{ label: parts[0] }];
 }
 
-/* Two variants, like A-Frame:
+/* Two variants, like:
    home  — hamburger left, Instagram right, no logo (the hero carries it)
    inner — logo mark + hamburger + breadcrumb left, instagram / enquire right */
 export default function Header() {
@@ -100,8 +100,8 @@ export default function Header() {
                 <button className="sag-enq__btn" aria-expanded={enq} onClick={() => setEnq((v) => !v)}>enquire</button>
                 {enq && (
                   <div className="sag-enq__menu">
-                    <Link to={`/?artist=${artist.slug}&type=booking#contact`}>bookings</Link>
-                    <Link to={`/?artist=${artist.slug}&type=partnership#contact`}>partnerships</Link>
+                    <Link to={`/contact?artist=${artist.slug}&type=booking`}>bookings</Link>
+                    <Link to={`/contact?artist=${artist.slug}&type=partnership`}>partnerships</Link>
                   </div>
                 )}
               </div>

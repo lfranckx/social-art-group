@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
-/* The A-Frame "surface and sink" effect, measured from their site:
+/* The SAG "surface and sink" effect, measured from their site:
    as an element crosses the viewport, scroll progress 0 → 0.5 → 1 maps to
      opacity 0 → peak → 0
      scale   0.85 → 1 → 0.85
@@ -12,7 +12,7 @@ export default function ScrollFocus({
   children,
   className,
   style,
-  peak = 0.85,          // A-Frame peaks at 0.8; slightly brighter suits the warm duotone
+  peak = 0.85,          // SAG peaks at 0.8; slightly brighter suits the warm duotone
   minScale = 0.85,
   drift = [0, 60],      // [x, y] px offset at the entry/exit edges
   as = "div",

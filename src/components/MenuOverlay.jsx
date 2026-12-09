@@ -2,18 +2,17 @@ import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion as Motion } from "framer-motion";
 import { getLenis } from "../lib/lenis";
-import logoBlack from "../assets/Logo_Black-Square.png";
 
 const LINKS = [
   { to: "/artists", label: "artists" },
   { to: "/agency", label: "agency" },
   { to: "/partnerships", label: "partnerships" },
-  { to: "/#contact", label: "contact" },
+  { to: "/contact", label: "contact" },
 ];
 const IMG = "/placeholders/editorial-2.jpg"; // TEMP placeholder
 
 /* Full-screen light panel: link list with dashes on the left,
-   image + logo in the middle (A-Frame menu pattern). */
+   image + logo in the middle (menu pattern). */
 export default function MenuOverlay({ onClose }) {
   const panel = useRef(null);
 
@@ -73,9 +72,8 @@ export default function MenuOverlay({ onClose }) {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="sag-duotone sag-menu__img"><img src={IMG} alt="" /></div>
-        <img src={logoBlack} alt="Social Art Group" className="sag-menu__logo" />
-        <p className="sag-menu__tag sag-label">where art meets strategy</p>
+        <div className="sag-menu__img"><img src={IMG} alt="" /></div>
+        <p className="sag-menu__mark">social art group</p>
       </Motion.div>
     </Motion.div>
   );

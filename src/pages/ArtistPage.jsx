@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
-import { getArtist, sectionsFor, ARTISTS } from "../data/artists";
+import { getArtist, sectionsFor } from "../data/artists";
 import { getLenis } from "../lib/lenis";
 import ArtistHero from "../components/artist/ArtistHero";
 import SideNav from "../components/artist/SideNav";
@@ -9,7 +9,6 @@ import VideoGrid from "../components/artist/VideoGrid";
 import SocialCards from "../components/artist/SocialCards";
 import Lightbox from "../components/artist/Lightbox";
 import ArtistCTA from "../components/artist/ArtistCTA";
-import NextArtist from "../components/artist/NextArtist";
 import { Reveal } from "../components/motion/Reveal";
 import "../styles/artist-page.css";
 
@@ -42,9 +41,6 @@ export default function ArtistPage() {
     l ? l.scrollTo(el, { offset: -90 }) : el?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const idx = ARTISTS.findIndex((a) => a.slug === artist.slug);
-  const next = ARTISTS[(idx + 1) % ARTISTS.length];
-
   const body = (key) => {
     if (key === "biography")
       return (
@@ -69,14 +65,13 @@ export default function ArtistPage() {
         <div className="sag-artist__sections">
           {sections.map((s) => (
             <section key={s.key} id={`sec-${s.key}`} className="sag-asec" aria-labelledby={`h-${s.key}`}>
-              <h2 id={`h-${s.key}`} className="sag-asec__title sag-label">{s.label.toLowerCase()}.</h2>
+              <h2 id={`h-${s.key}`} className="sag-sr">{s.label.toLowerCase()}.</h2>
               {body(s.key)}
             </section>
           ))}
         </div>
       </div>
       <ArtistCTA artist={artist} />
-      <NextArtist artist={next} />
       <Lightbox
         items={lb.items}
         index={lb.index}

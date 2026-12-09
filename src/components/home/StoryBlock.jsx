@@ -4,7 +4,7 @@ import ScrollFocus from "../motion/ScrollFocus";
 import { Reveal } from "../motion/Reveal";
 import Placeholder from "../Placeholder";
 
-/* A-Frame "Who We Are" block: narrow portrait card with the title laid
+/* SAG "Who We Are" block: narrow portrait card with the title laid
    over it, one line of copy, a hairline rule and a small "read more". */
 export default function StoryBlock({ title, text, to, img, tone = 0, align = "left" }) {
   return (

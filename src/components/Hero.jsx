@@ -29,18 +29,10 @@ export default function Hero() {
           <div className="hero-video hero-video--placeholder" aria-hidden="true" />
         )}
 
-        <div className="hero-overlay" aria-hidden="true">
-          <img src={logo} alt="Social Art Group" className="hero-logo" />
-          <p className="hero-tagline">A new era of creative partnership is here.</p>
-          {/* <a href="#contact" className="cta-btn">Book Now</a> */}
-          <button
-  className="hero-btn"
-  onClick={() => {
-    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-  }}
->
-  Book Now
-</button>
+        <div className="hero-overlay">
+          {/* SAG style: thin serif wordmark + small spaced line, nothing else */}
+          <h1 className="sag-hero-mark">social art group</h1>
+          <p className="sag-hero-sub sag-label">where art meets strategy</p>
         </div>
       </div>
     </section>

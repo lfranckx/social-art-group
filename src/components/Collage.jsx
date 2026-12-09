@@ -5,7 +5,7 @@ import "../styles/collage.css";
 
 /* Scattered editorial collage. Items cycle through preset slots
    (width, side, vertical overlap, drift) so any number of items
-   produces the staggered A-Frame rhythm without hand-placing each one.
+   produces the staggered SAG rhythm without hand-placing each one.
    Each item: { src?, alt?, caption? }. No src = placeholder block. */
 const SLOTS = [
   { w: 36, left: 4,  ratio: "4 / 5", overlap: 0,  drift: [-120, 90] },

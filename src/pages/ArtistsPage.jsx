@@ -5,7 +5,7 @@ import { ARTISTS, DISCIPLINES } from "../data/artists";
 import { artistUrl, catSlug } from "../lib/routes";
 import "../styles/roster.css";
 
-/* A-Frame roster: sticky discipline list on the left, every discipline's
+/* SAG roster: sticky discipline list on the left, every discipline's
    names laid out in one horizontal strip that slides to the active one.
    SAG upgrade: counts on each discipline + a duotone photo that follows
    the cursor while hovering a name (desktop only). */
