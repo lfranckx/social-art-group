@@ -1,4 +1,5 @@
-import React, { lazy, Suspense, useRef } from "react";
+import React, { Suspense, useRef } from "react";
+import lazyRetry from "../lib/lazyRetry";
 import { motion as Motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
 import HeroVideo from "../components/hero/HeroVideo";
@@ -12,8 +13,8 @@ const ORG_LD = { "@context": "https://schema.org", "@type": "Organization", name
   email: "marlene@socialartgroup.com", address: { "@type": "PostalAddress", streetAddress: "1070 Norumbega Dr.", addressLocality: "Monrovia", addressRegion: "CA", postalCode: "91016", addressCountry: "US" } };
 
 // below-the-fold blocks load after the hero is on screen
-const Contact = lazy(() => import("../components/Contact"));
-const Partners = lazy(() => import("../components/Partners"));
+const Contact = lazyRetry(() => import("../components/Contact"));
+const Partners = lazyRetry(() => import("../components/Partners"));
 
 const P = (f) => `/placeholders/${f}.webp`;
 

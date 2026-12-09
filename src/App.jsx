@@ -1,4 +1,5 @@
-import React, { lazy, Suspense } from "react";
+import React, { Suspense } from "react";
+import lazyRetry from "./lib/lazyRetry";
 import { Routes, Route, Navigate, useParams, useLocation } from "react-router-dom";
 import { motion as Motion } from "framer-motion";
 import Header from "./components/Header";
@@ -16,12 +17,12 @@ import { getArtist } from "./data/artists";
 import { artistUrl } from "./lib/routes";
 
 /* inner pages load on demand so the homepage ships less JavaScript */
-const ArtistsPage = lazy(() => import("./pages/ArtistsPage"));
-const AgencyPage = lazy(() => import("./pages/AgencyPage"));
-const PartnershipsPage = lazy(() => import("./pages/PartnershipsPage"));
-const ArtistPage = lazy(() => import("./pages/ArtistPage"));
-const ContactPage = lazy(() => import("./pages/ContactPage"));
-const AudiencePage = lazy(() => import("./pages/AudiencePage"));
+const ArtistsPage = lazyRetry(() => import("./pages/ArtistsPage"));
+const AgencyPage = lazyRetry(() => import("./pages/AgencyPage"));
+const PartnershipsPage = lazyRetry(() => import("./pages/PartnershipsPage"));
+const ArtistPage = lazyRetry(() => import("./pages/ArtistPage"));
+const ContactPage = lazyRetry(() => import("./pages/ContactPage"));
+const AudiencePage = lazyRetry(() => import("./pages/AudiencePage"));
 
 /* Old /artists/:slug links redirect to /artists/:category/:slug */
 function LegacyArtist() {
