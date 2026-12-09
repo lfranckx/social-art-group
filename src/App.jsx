@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import SmoothScroll from "./components/SmoothScroll";
 import PageTheme from "./components/PageTheme";
 import Footer from "./components/Footer";
+import BackToTop from "./components/BackToTop";
 
 import ArtistsPage from "./pages/ArtistsPage";
 import AgencyPage from "./pages/AgencyPage";
@@ -43,6 +44,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <BackToTop />
     </div>
   );
 }
