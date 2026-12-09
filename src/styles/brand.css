@@ -93,3 +93,50 @@ html body .btn, html body .sag-pill, html body .inquiry-option, html body .conta
 html body .sag-hdr { transition: background-color .35s, backdrop-filter .35s, padding .35s; }
 html body .sag-hdr--bd-white { background: rgba(255,255,255,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding-top: 12px; padding-bottom: 12px; }
 html body .sag-hdr--bd-sand { background: rgba(210,197,187,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding-top: 12px; padding-bottom: 12px; }
+/* still video tiles (no real video yet): not clickable */
+html body .sag-vtile--still { cursor: default; }
+/* audience reach under the artist name */
+html body .sag-ahero__reach { margin: 18px 0 0; color: var(--sag-sand); font-family: "nexa", "Questrial", sans-serif; font-weight: 700; font-size: 15px; letter-spacing: .12em; text-transform: lowercase; }
+/* clear, on-brand keyboard focus everywhere */
+html body a:focus-visible, html body button:focus-visible, html body input:focus-visible, html body textarea:focus-visible, html body [tabindex]:focus-visible {
+  outline: 2px solid var(--sag-taupe) !important; outline-offset: 3px; border-radius: 4px;
+}
+body[data-theme="light"] a:focus-visible, body[data-theme="light"] button:focus-visible { outline-color: var(--sag-ink) !important; }
+
+/* ---------- Audience pages: /for-brands, /for-artists ---------- */
+html body .sag-aud { color: #fff; padding: 180px calc(var(--u) * 224) 120px; max-width: 1440px; margin: 0 auto; }
+html body .sag-aud__title { font-size: calc(var(--u) * 120); margin: 0 0 32px; color: #fff; }
+html body .sag-aud__intro { font-size: calc(var(--u) * 30); line-height: 1.25; max-width: 860px; margin: 0; color: var(--sag-sand); }
+html body .sag-aud__points { list-style: none; padding: 0; margin: 120px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+html body .sag-aud__point { background: var(--sag-charcoal); border-radius: 20px; padding: 36px 34px 40px; }
+html body .sag-aud__point:nth-child(2), html body .sag-aud__point:nth-child(3) { background: var(--sag-taupe); color: #111; }
+html body .sag-aud__point h2 { font-family: "nexa", "Questrial", sans-serif; font-weight: 700; font-size: 26px; text-transform: lowercase; margin: 0 0 14px; }
+html body .sag-aud__point p { margin: 0; font-size: 16px; line-height: 1.55; }
+html body .sag-aud__roster { margin-top: 140px; }
+html body .sag-aud__sub { font-size: calc(var(--u) * 72); margin: 0 0 40px; color: #fff; }
+html body .sag-aud__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+html body .sag-aud__card { color: #fff; text-decoration: none; display: grid; gap: 10px; font-size: 14px; text-transform: lowercase; }
+html body .sag-aud__card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; filter: grayscale(1); border-radius: 12px; transition: filter .4s; }
+html body .sag-aud__card:hover img { filter: none; }
+html body .sag-aud__all { margin-top: 36px; text-align: left; }
+html body .sag-aud__cta { margin-top: 140px; display: flex; justify-content: center; }
+html body .sag-aud__cta .sag-pill { background: var(--sag-sand); color: var(--sag-ink); padding: 18px 40px; font-size: 15px; }
+@media (max-width: 760px) {
+  html body .sag-aud { padding: 120px 20px 80px; }
+  html body .sag-aud__title { font-size: 54px; }
+  html body .sag-aud__intro { font-size: 19px; }
+  html body .sag-aud__points { grid-template-columns: 1fr; margin-top: 64px; }
+  html body .sag-aud__grid { grid-template-columns: repeat(2, 1fr); }
+  html body .sag-aud__sub { font-size: 40px; }
+}
+/* partnership case study panel */
+html body .sg-partner__tile.has-story { cursor: pointer; }
+.sag-case { position: fixed; inset: 0; z-index: 80; background: rgba(11,11,11,.7); display: grid; place-items: center; padding: 24px; }
+.sag-case__panel { position: relative; background: var(--sag-sand); color: var(--sag-ink); border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 2fr 3fr; max-width: 980px; width: 100%; max-height: 86vh; }
+.sag-case__panel img { width: 100%; height: 100%; object-fit: cover; }
+.sag-case__copy { padding: 44px 40px; overflow: auto; display: grid; gap: 18px; align-content: start; }
+.sag-case__copy h2 { font-size: 40px; margin: 0; color: var(--sag-ink); }
+.sag-case__copy h3 { font-family: "nexa", sans-serif; font-size: 13px; letter-spacing: .14em; margin: 0 0 4px; text-transform: lowercase; }
+.sag-case__copy p { margin: 0; line-height: 1.55; }
+.sag-case__x { position: absolute; top: 12px; right: 16px; background: none; border: 0; font-size: 30px; cursor: pointer; color: var(--sag-ink); }
+@media (max-width: 760px) { .sag-case__panel { grid-template-columns: 1fr; } .sag-case__panel img { max-height: 30vh; } }

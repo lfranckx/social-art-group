@@ -153,8 +153,15 @@ function readArtistEnquiry() {
 export default function Contact() {
   const formRef = useRef();
   const [enquiry] = useState(readArtistEnquiry);
-  const [category, setCategory] = useState(enquiry ? "brand" : "");
-  const [values, setValues] = useState(() => (enquiry ? blankValues("brand") : {}));
+  // ?for=brand|creator|founder|education|general preselects the form (used by the audience pages)
+  const preset = useState(() => {
+    if (typeof window === "undefined") return "";
+    const f = new URLSearchParams(window.location.search).get("for");
+    return CATEGORIES.some((c) => c.value === f) ? f : "";
+  })[0];
+  const start = enquiry ? "brand" : preset;
+  const [category, setCategory] = useState(start);
+  const [values, setValues] = useState(() => (start ? blankValues(start) : {}));
   const [errors, setErrors] = useState({});
   const [file, setFile] = useState(null);
   const [fileError, setFileError] = useState("");

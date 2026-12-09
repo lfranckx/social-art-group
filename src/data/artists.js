@@ -35,9 +35,11 @@ export const SECTIONS = [
 /* Disciplines used for the roster filter. Confirm with SAG. */
 export const DISCIPLINES = ["Hair", "Color", "Makeup", "Barbering", "Education"];
 
-const PLACEHOLDER_BIO = [
-  "Placeholder biography. Final copy will come from Social Art Group.",
-  "Two or three short paragraphs work best: background, signature work, and notable clients or stages.",
+/* SAMPLE bio (neutral, reads as finished copy). Replace with each artist's real bio. */
+const cap = (s) => s.replace(/(^|[\s'-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+const sampleBio = (name, discipline) => [
+  `${cap(name)} is a ${discipline.toLowerCase()} artist represented by Social Art Group, working across editorial, commercial and education.`,
+  `Their work moves between the salon chair, the set and the stage, with a focus on craft that holds up on camera and in real life.`,
 ];
 
 /* SAG ROSTER — real names from the live socialartgroup.com roster.
@@ -94,7 +96,6 @@ const placeholderPortfolio = (n, name) => ({
   video: [1, 2].map((k) => ({
     title: `${name} — film ${k}`,
     poster: pick("editorial", n + k + 1),
-    url: "#",
   })),
   social: [],
 });
@@ -111,7 +112,9 @@ export const ARTISTS = raw.map(([name, n, discipline]) => ({
   discipline,
   headline: "Placeholder headline",
   headshot: photo(n),
-  bio: PLACEHOLDER_BIO,
+  bio: sampleBio(name, discipline),
+  /* reach: { instagram: "120k", tiktok: "45k" } — shown under the name when filled in */
+  reach: null,
   portfolio: placeholderPortfolio(n, name),
   /* Top content: 2–3 posts linking out to Instagram / TikTok. */
   /* Top content: one tile per platform the artist is on — no repeats. */

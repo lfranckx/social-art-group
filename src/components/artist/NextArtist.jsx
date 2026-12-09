@@ -9,7 +9,7 @@ export default function NextArtist({ artist }) {
     <Link to={artistUrl(artist)} className="sag-nexta">
       <Motion.img
         src={artist.headshot}
-        alt=""
+        alt={`${artist.name}, next artist`}
         className="sag-nexta__img sag-duotone-img"
         initial={{ scale: 1.1 }}
         whileInView={{ scale: 1 }}

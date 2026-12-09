@@ -108,7 +108,7 @@ export default function HomePage() {
         <section className="sg-abs sg-doors" style={{ top: px(1235 - 900), left: 0, width: "100%" }}>
           <p className="sg-kicker">start here</p>
           <p className="sg-serif sg-doors__links">
-            <Link to="/artists">artists</Link><span aria-hidden="true">|</span><Link to="/partnerships">brands</Link>
+            <Link to="/for-artists">artists</Link><span aria-hidden="true">|</span><Link to="/for-brands">brands</Link>
           </p>
         </section>
 

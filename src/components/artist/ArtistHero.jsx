@@ -14,10 +14,15 @@ export default function ArtistHero({ artist }) {
   return (
     <header className="sag-ahero" aria-label={artist.name}>
       <div className="sag-ahero__pin">
-        <Motion.img className="sag-ahero__img" src={artist.headshot} alt="" style={reduce ? undefined : { opacity: imgO }} />
+        <Motion.img className="sag-ahero__img" src={artist.headshot} alt={`${artist.name}, portrait`} style={reduce ? undefined : { opacity: imgO }} />
         <div className="sag-ahero__shade" />
         <Motion.div className="sag-ahero__text" style={reduce ? undefined : { opacity: nameO }}>
           <SplitText as="h1" text={artist.name} className="sag-display sag-ahero__name" />
+          {artist.reach && (
+            <p className="sag-ahero__reach">
+              {Object.entries(artist.reach).map(([k, v]) => `${v} ${k}`).join("  ·  ")}
+            </p>
+          )}
         </Motion.div>
       </div>
     </header>

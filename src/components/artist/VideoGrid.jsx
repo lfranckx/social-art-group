@@ -5,6 +5,14 @@ import React, { useState } from "react";
    { title, poster, vimeoId } or { title, poster, url } (link out). */
 function VideoTile({ v }) {
   const [play, setPlay] = useState(false);
+  if (!v.url && !v.src && !v.vimeoId) {
+    return (
+      <div className="sag-vtile sag-vtile--still">
+        {v.poster && <img src={v.poster} alt={v.title} loading="lazy" />}
+        <span className="sag-vtile__title">{v.title}</span>
+      </div>
+    );
+  }
   if (v.url) {
     return (
       <a className="sag-vtile" href={v.url} target="_blank" rel="noreferrer">

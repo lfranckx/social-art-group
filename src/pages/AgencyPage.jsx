@@ -14,10 +14,10 @@ const BLOCKS = [
   ]},
   { id: "how-we-work", title: "how we work", img: STOCK.how, copy: [
     "Representation, strategy, and creative converge here to shape work that resonates, careers that rise, and partnerships that move culture forward.",
-    "Placeholder: how SAG works with artists and brands day to day. Final copy from the new deck.",
+    "Day to day, we act as agents, strategists and creative partners: shaping each artist's positioning, negotiating the right opportunities and producing work that holds up long after the campaign ends.",
   ]},
   { id: "where-were-going", title: "where we're going", img: STOCK.what, copy: [
-    "Placeholder: where Social Art Group is headed in 2027 and beyond. Final copy from the new deck.",
+    "We're building the agency the beauty industry has been missing: one that treats artists as brands, brands as partners, and education as the engine for both.",
   ]},
 ];
 

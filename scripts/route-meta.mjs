@@ -16,6 +16,8 @@ const pages = [
   { path: "/agency", title: "Agency", desc: "Who Social Art Group is, how we work and the services we offer artists and brands." },
   { path: "/partnerships", title: "Partnerships", desc: "How brands partner with Social Art Group artists on campaigns, education, events and content." },
   { path: "/contact", title: "Contact", desc: "Talk to Social Art Group about representation, brand partnerships, education or events." },
+  { path: "/for-brands", title: "For brands", desc: "Work with the artists, educators and creators beauty audiences already trust. Partnerships run end to end by Social Art Group." },
+  { path: "/for-artists", title: "For artists", desc: "Representation for beauty artists, educators and creators: positioning, partnerships and platform growth." },
   ...ARTISTS.map((a) => ({
     path: `/artists/${cat(a.discipline)}/${a.slug}`,
     title: proper(a.name),

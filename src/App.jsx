@@ -21,6 +21,7 @@ const AgencyPage = lazy(() => import("./pages/AgencyPage"));
 const PartnershipsPage = lazy(() => import("./pages/PartnershipsPage"));
 const ArtistPage = lazy(() => import("./pages/ArtistPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
+const AudiencePage = lazy(() => import("./pages/AudiencePage"));
 
 /* Old /artists/:slug links redirect to /artists/:category/:slug */
 function LegacyArtist() {
@@ -43,6 +44,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/for-brands" element={<AudiencePage who="brands" />} />
+          <Route path="/for-artists" element={<AudiencePage who="artists" />} />
           <Route path="/agency" element={<AgencyPage />} />
           <Route path="/partnerships" element={<PartnershipsPage />} />
           <Route path="/artists" element={<ArtistsPage />} />
