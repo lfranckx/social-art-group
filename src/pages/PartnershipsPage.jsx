@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Reveal, SplitText } from "../components/motion/Reveal";
 import Collage from "../components/Collage";
 import Partners from "../components/Partners";
+import { collage } from "../data/placeholders";
 import "../styles/home.css";
 
 /* /partnerships — the brands door. Placeholder copy until SAG confirms
@@ -17,7 +18,7 @@ export default function PartnershipsPage() {
           <Link className="sag-pill" to="/?type=partnership#contact">start a partnership</Link>
         </Reveal>
       </header>
-      <Collage items={[{}, {}, {}, {}]} />
+      <Collage items={collage(3, 4)} />
       <Partners />
     </div>
   );

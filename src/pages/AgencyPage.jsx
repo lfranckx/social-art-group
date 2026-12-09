@@ -1,6 +1,6 @@
 import React from "react";
 import { Reveal, SplitText } from "../components/motion/Reveal";
-import Placeholder from "../components/Placeholder";
+import { STOCK } from "../data/placeholders";
 import Services from "../components/Services";
 import "../styles/home.css";
 
@@ -11,6 +11,7 @@ const BLOCKS = [
   {
     id: "who-we-are",
     title: "who we are.",
+    img: STOCK.who,
     copy: [
       "We’re not redefining the agency model — we’re replacing it. We don’t just represent talent; we elevate it.",
       "We merge creative services, strategic direction, and intentional career development into a unified powerhouse built for modern creators and culturally driven brands.",
@@ -19,6 +20,7 @@ const BLOCKS = [
   {
     id: "how-we-work",
     title: "how we work.",
+    img: STOCK.how,
     copy: [
       "Representation, strategy, and creative converge here to shape work that resonates, careers that rise, and partnerships that move culture forward.",
       "Placeholder: a second paragraph on how SAG works with artists and brands. Final copy from the new deck.",
@@ -29,10 +31,10 @@ const BLOCKS = [
 export default function AgencyPage() {
   return (
     <div className="sag-agency">
-      {BLOCKS.map((b, i) => (
+      {BLOCKS.map((b) => (
         <section key={b.id} id={b.id} className="sag-agency__block">
           <div className="sag-agency__media sag-duotone">
-            <Placeholder ratio="3 / 4" label={b.title} tone={i + 1} />
+            <img src={b.img} alt="" loading="lazy" style={{ aspectRatio: "3 / 4" }} />
             <SplitText as="h2" text={b.title} className="sag-display sag-agency__title" />
           </div>
           <div className="sag-agency__copy">

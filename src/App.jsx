@@ -8,9 +8,8 @@ import Hero from "./components/Hero";
 import Contact from "./components/Contact";
 import Partners from "./components/Partners";
 import Collage from "./components/Collage";
-import { ARTISTS } from "./data/artists";
+import { collage, STOCK } from "./data/placeholders";
 
-const COLLAGE = ARTISTS.slice(10, 18).map((a) => ({ src: a.headshot, alt: a.name }));
 import ArtistsPage from "./pages/ArtistsPage";
 import AgencyPage from "./pages/AgencyPage";
 import PartnershipsPage from "./pages/PartnershipsPage";
@@ -30,8 +29,9 @@ function LegacyArtist() {
 
 /* Home follows A-Frame's flow: reel → doors → collage → story blocks
    threaded through more collage → closing line → partners → contact. */
-const COLLAGE_B = ARTISTS.slice(4, 8).map((a) => ({ src: a.headshot, alt: a.name }));
-const COLLAGE_C = ARTISTS.slice(18, 22).map((a) => ({ src: a.headshot, alt: a.name }));
+const COLLAGE = collage(0, 6);
+const COLLAGE_B = collage(6, 4);
+const COLLAGE_C = collage(10, 4);
 
 function Home() {
   return (
@@ -43,7 +43,7 @@ function Home() {
         title="who we are."
         text="We’re not redefining the agency model — we’re replacing it. We don’t just represent talent; we elevate it."
         to="/agency#who-we-are"
-        tone={1}
+        img={STOCK.who}
       />
       <Collage items={COLLAGE_B} />
       <StoryBlock
@@ -51,14 +51,14 @@ function Home() {
         title="what we do."
         text="Management, strategy, creative direction, education and events — built for modern creators and culturally driven brands."
         to="/agency#services"
-        tone={3}
+        img={STOCK.what}
       />
       <Collage items={COLLAGE_C} />
       <StoryBlock
         title="partnerships."
         text="We align artists with brands, platforms and opportunities that strengthen credibility and drive sustainable growth."
         to="/partnerships"
-        tone={2}
+        img={STOCK.partners}
       />
       <p className="sag-closing sag-display">where art meets strategy.</p>
       <Partners />
