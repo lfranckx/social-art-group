@@ -35,13 +35,30 @@ const WIDES = [{ y: 6300, src: P("beauty-2") }, { y: 14600, src: P("redcarpet-2"
 
 const px = (n) => `calc(var(--u) * ${n})`;
 
+/* Vertical rhythm: instead of the reference's raw y positions (which leave
+   long empty stretches once images fade), blocks are stacked in order with a
+   fixed gap. Nothing can overlap, and dead space is capped at GAP. */
+const GAP = 170;   // > the 140px diagonal drift, so moving photos never touch
+const ORDER = ["p0", "s0", "p1", "s1", "w0", "p2", "s2", "p3", "s3", "p4", "line", "w1"];
+const heightOf = (k) => {
+  const [t, i] = [k[0], +k.slice(1)];
+  if (t === "p") { const p = PAIRS[i]; return Math.max(p.l.h, 400 + p.r.h); }
+  if (t === "s") return 557 + 260;   // card + paragraph + read more
+  if (t === "w") return 1086;
+  return 160;                        // serif line
+};
+const POS = {};
+let cursor = 1450;                    // first block starts just under "start here"
+for (const k of ORDER) { POS[k] = cursor; cursor += heightOf(k) + GAP; }
+const CANVAS_END = cursor;
+
 export default function HomePage() {
   return (
     <div className="sg-home">
       <HeroVideo />
 
       {/* Canvas: same height as SAG below the hero (16372 - 900 - footer) */}
-      <div className="sg-canvas" style={{ height: px(15700 - 900) }}>
+      <div className="sg-canvas" style={{ height: px(CANVAS_END - 900) }}>
         {/* SAG "ARTISTS / US | EUROPE": text only, centred at page y 1200,
             it scrolls up over the fixed, shrinking hero video. */}
         <section className="sg-abs sg-doors" style={{ top: px(1235 - 900), left: 0, width: "100%" }}>
@@ -51,7 +68,7 @@ export default function HomePage() {
           </p>
         </section>
 
-        {PAIRS.map((p, i) => (
+        {PAIRS.map((p, i) => ({ ...p, y: POS[`p${i}`] })).map((p, i) => (
           <React.Fragment key={`p${i}`}>
             <ScrollFocus className="sg-abs sg-img" travel={[-48, 140]} peak={0.8}
               style={{ top: px(p.y - 900), left: px(64), width: px(p.l.w), height: px(p.l.h) }}>
@@ -64,7 +81,7 @@ export default function HomePage() {
           </React.Fragment>
         ))}
 
-        {STORIES.map((s) => (
+        {STORIES.map((s, i) => ({ ...s, y: POS[`s${i}`] })).map((s) => (
           <section key={s.title} className="sg-abs sg-story" style={{ top: px(s.y - 900), left: px(510), width: px(420) }}>
             {/* reference: story card is static (no scale/fade), image held at 60% */}
             <Link to={s.to} className="sg-story__card" style={{ height: px(557) }} tabIndex={-1} aria-hidden="true">
@@ -80,14 +97,14 @@ export default function HomePage() {
           </section>
         ))}
 
-        {WIDES.map((w) => (
+        {WIDES.map((w, i) => ({ ...w, y: POS[`w${i}`] })).map((w) => (
           <ScrollFocus key={w.y} className="sg-abs sg-img" drift={[0, 40]} peak={0.8}
             style={{ top: px(w.y - 900), left: 0, width: px(1440), height: px(1086) }}>
             <img src={w.src} alt="" loading="lazy" />
           </ScrollFocus>
         ))}
 
-        <p className="sg-abs sg-serif sg-line" style={{ top: px(13950 - 900), left: 0, width: "100%" }}>
+        <p className="sg-abs sg-serif sg-line" style={{ top: px(POS.line - 900), left: 0, width: "100%" }}>
           where art meets strategy
         </p>
       </div>
