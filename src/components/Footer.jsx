@@ -11,7 +11,9 @@ export default function Footer() {
   const light = pathname.startsWith("/artists") || pathname.startsWith("/partnerships") || pathname.startsWith("/agency");
   return (
     <footer className="sag-footer">
-      <Link to="/contact" className="sag-footer__cta sag-display">let's work together.<span aria-hidden="true"> →</span></Link>
+      {pathname !== "/contact" && (
+        <Link to="/contact" className="sag-footer__cta sag-display">let's work together.<span aria-hidden="true"> →</span></Link>
+      )}
       <Link to="/" className="sag-footer__mark" aria-label="Social Art Group home">
         <img src={light ? logoBlack : logoWhite} alt="" />
       </Link>
