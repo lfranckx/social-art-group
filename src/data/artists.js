@@ -41,7 +41,7 @@ const PLACEHOLDER_BIO = [
 ];
 
 /* SAG ROSTER — real names from the live socialartgroup.com roster.
-   Social links intentionally left out until SAG approves them (add instagram/tiktok URLs per artist later).
+   Social links are generic (instagram.com / tiktok.com / facebook.com) until SAG approves real profiles.
    Disciplines are best guesses from handles (colorist → Color etc.) — confirm with SAG.
    Photos, bios and portfolio images are still placeholders. */
 const raw = [
@@ -96,8 +96,10 @@ export const ARTISTS = raw.map(([name, n, discipline]) => ({
   slug: slugify(name),
   name,
   handle: null,
-  instagram: null,
-  tiktok: null,
+  /* generic placeholders — swap for each artist's real profile when SAG approves */
+  instagram: "https://instagram.com",
+  facebook: "https://facebook.com",
+  tiktok: "https://tiktok.com",
   discipline,
   headline: "Placeholder headline",
   headshot: photo(n),
@@ -105,9 +107,9 @@ export const ARTISTS = raw.map(([name, n, discipline]) => ({
   portfolio: placeholderPortfolio(n, name),
   /* Top content: 2–3 posts linking out to Instagram / TikTok. */
   topContent: [
-    { platform: "Instagram", url: "#", thumb: pick("social", n) },
-    { platform: "Instagram", url: "#", thumb: pick("social", n + 1) },
-    { platform: "TikTok", url: "#", thumb: pick("social", n + 2) },
+    { platform: "Instagram", url: "https://instagram.com", thumb: pick("social", n) },
+    { platform: "Instagram", url: "https://instagram.com", thumb: pick("social", n + 1) },
+    { platform: "TikTok", url: "https://tiktok.com", thumb: pick("social", n + 2) },
   ],
 }));
 

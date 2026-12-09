@@ -96,7 +96,9 @@ export default function Header() {
         <div className="sag-hdr__right sag-label">
           {artist ? (
             <>
-              {artist.instagram && (<><a href={artist.instagram} target="_blank" rel="noreferrer">instagram</a><span className="sag-bc__sep">/</span></>)}
+              {[["instagram", artist.instagram], ["tiktok", artist.tiktok], ["facebook", artist.facebook]].filter(([, u]) => u).map(([l, u]) => (
+                <React.Fragment key={l}><a href={u} target="_blank" rel="noreferrer">{l}</a><span className="sag-bc__sep">/</span></React.Fragment>
+              ))}
               <div className="sag-enq" onMouseEnter={() => setEnq(true)} onMouseLeave={() => setEnq(false)}>
                 <button className="sag-enq__btn" aria-expanded={enq} onClick={() => setEnq((v) => !v)}>enquire</button>
                 {enq && (

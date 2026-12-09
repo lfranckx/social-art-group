@@ -1,3 +1,4 @@
+import { artistUrl } from "../lib/routes";
 import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion as Motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
@@ -25,13 +26,13 @@ export default function FeaturedArtists() {
         </div>
         <Motion.div className="sag-featured__track" style={{ x }}>
           {featured.map((a) => (
-            <div key={a.slug} className="sag-featured__card">
+            <Link key={a.slug} to={artistUrl(a)} className="sag-featured__card">
               <div className="sag-featured__img">
                 <img src={a.headshot} alt={a.name} loading="lazy" />
               </div>
               <span className="sag-featured__name">{a.name}</span>
               <span className="sag-featured__disc">{a.discipline}</span>
-            </div>
+            </Link>
           ))}
         </Motion.div>
       </div>
