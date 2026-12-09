@@ -244,3 +244,13 @@ html body .sg-partner .sag-partners img { filter: invert(1) grayscale(1); }
   .sag-roster__thumb { display: block; width: 48px; height: 60px; object-fit: cover; filter: grayscale(1); flex: none; }
   html body .sag-roster__preview { display: none; }
 }
+
+/* ---------- Next artist teaser (sits above the pinned hero, before the footer) ---------- */
+html body .sag-nexta { position: relative; z-index: 1; height: 64vh; min-height: 420px; background: #000; color: #fff; }
+html body .sag-nexta__img { filter: grayscale(1); opacity: .55; transition: opacity .6s, transform 1.2s; }
+html body .sag-nexta:hover .sag-nexta__img { opacity: .75; }
+html body .sag-nexta__label { color: #fff; opacity: .8; letter-spacing: .2em; }
+html body .sag-nexta__name { color: #fff; text-transform: uppercase; font-size: calc(var(--u) * 96); }
+/* footer after the dark teaser goes dark too */
+html body .sag-nexta ~ .sag-footer { background: #000; }
+@media (max-width: 760px) { html body .sag-nexta { height: 52vh; min-height: 320px; } html body .sag-nexta__name { font-size: 34px; } }

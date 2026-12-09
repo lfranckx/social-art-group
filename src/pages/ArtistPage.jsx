@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
-import { getArtist, sectionsFor } from "../data/artists";
+import { getArtist, sectionsFor, ARTISTS } from "../data/artists";
 import { getLenis } from "../lib/lenis";
 import ArtistHero from "../components/artist/ArtistHero";
 import SideNav from "../components/artist/SideNav";
@@ -9,12 +9,16 @@ import VideoGrid from "../components/artist/VideoGrid";
 import SocialCards from "../components/artist/SocialCards";
 import Lightbox from "../components/artist/Lightbox";
 import ArtistCTA from "../components/artist/ArtistCTA";
+import NextArtist from "../components/artist/NextArtist";
 import { Reveal } from "../components/motion/Reveal";
 import "../styles/artist-page.css";
 import { useSeo, SITE } from "../lib/seo";
 import { artistUrl } from "../lib/routes";
 
 const IMAGE_SECTIONS = ["commercial", "editorial", "redCarpet"];
+
+const ORDERED = [...ARTISTS].sort((a, b) => a.discipline.localeCompare(b.discipline) || a.name.localeCompare(b.name));
+const nextOf = (a) => ORDERED[(ORDERED.findIndex((x) => x.slug === a.slug) + 1) % ORDERED.length];
 
 export default function ArtistPage() {
   const { slug } = useParams();
@@ -83,6 +87,8 @@ export default function ArtistPage() {
         </div>
       </div>
       <ArtistCTA artist={artist} />
+      {/* next artist in the same discipline (wraps to the next discipline at the end) */}
+      <NextArtist artist={nextOf(artist)} />
       <Lightbox
         items={lb.items}
         index={lb.index}

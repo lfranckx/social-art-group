@@ -15,7 +15,7 @@ export default function NextArtist({ artist }) {
         whileInView={{ scale: 1 }}
         transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
       />
-      <span className="sag-nexta__label sag-label">next artist</span>
+      <span className="sag-nexta__label sag-label">next artist · {artist.discipline.toLowerCase()}</span>
       <span className="sag-display sag-nexta__name">{artist.name}</span>
     </Link>
   );
