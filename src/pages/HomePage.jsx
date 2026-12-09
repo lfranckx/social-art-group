@@ -8,7 +8,7 @@ import ScrollFocus from "../components/motion/ScrollFocus";
 import { Reveal } from "../components/motion/Reveal";
 import "../styles/home-layout.css";
 
-const P = (f) => `/placeholders/${f}.jpg`;
+const P = (f) => `/placeholders/${f}.webp`;
 
 /* Every size and vertical position below is SAG homepage measured at
    1440px with transforms off (Dec 9). Units are "SAG px" and scale with

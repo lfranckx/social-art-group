@@ -9,7 +9,7 @@ const LINKS = [
   { to: "/partnerships", label: "partnerships" },
   { to: "/contact", label: "contact" },
 ];
-const IMG = "/placeholders/editorial-2.jpg"; // TEMP placeholder
+const IMG = "/placeholders/editorial-2.webp"; // TEMP placeholder
 
 /* Full-screen light panel: link list with dashes on the left,
    image + logo in the middle (menu pattern). */

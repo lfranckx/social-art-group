@@ -8,7 +8,7 @@ import Partners from "../components/Partners";
    then SAG's partner logos (Dec 2 notes). Copy + pairings are placeholders. */
 const SRC = ["portrait-1","editorial-2","portrait-3","salon-1","portrait-5","editorial-1","redcarpet-1","portrait-4"];
 const BRANDS = ["Brand One","Brand Two","Brand Three","Brand Four","Brand Five","Brand Six","Brand Seven","Brand Eight"];
-const TILES = SRC.map((f, i) => ({ src: `/placeholders/${f}.jpg`, cap: `SAG artist x ${BRANDS[i]}` }));
+const TILES = SRC.map((f, i) => ({ src: `/placeholders/${f}.webp`, cap: `SAG artist x ${BRANDS[i]}` }));
 
 export default function PartnershipsPage() {
   return (

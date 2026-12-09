@@ -1,7 +1,7 @@
 /* TEMP stock placeholders (free Unsplash) for non-artist spots:
    homepage doors, collages, story blocks, agency + partnerships pages.
    Swap for SAG's own imagery from the new deck before launch. */
-const P = (f) => `/placeholders/${f}.jpg`;
+const P = (f) => `/placeholders/${f}.webp`;
 
 export const STOCK = {
   doors: P("editorial-2"),

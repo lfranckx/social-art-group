@@ -24,7 +24,7 @@ export default function HeroVideo() {
     <>
       <Motion.div className="sg-hero-video" style={reduce ? { opacity: 0.7 } : { opacity, scale }} aria-hidden="true">
         {heroVideo ? (
-          <video autoPlay muted loop playsInline preload="auto">
+          <video autoPlay muted loop playsInline preload="metadata" poster="/hero-poster.jpg">
             <source src={heroVideo} type="video/mp4" />
           </video>
         ) : (

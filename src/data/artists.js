@@ -11,7 +11,7 @@
 /* TEMP placeholder photos: free Unsplash stock in /public/placeholders,
    grouped by type so each portfolio section looks right. NOT SAG artists.
    Replace with each artist's real content before launch. */
-const P = (f) => `/placeholders/${f}.jpg`;
+const P = (f) => `/placeholders/${f}.webp`;
 const POOLS = {
   portrait: ["portrait-1", "portrait-2", "portrait-3", "portrait-4", "portrait-5"].map(P),
   commercial: ["beauty-1", "beauty-2", "salon-1", "portrait-3"].map(P),

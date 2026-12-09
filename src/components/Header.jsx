@@ -4,8 +4,8 @@ import { AnimatePresence } from "framer-motion";
 import MenuOverlay from "./MenuOverlay";
 import { getArtist } from "../data/artists";
 import { catSlug } from "../lib/routes";
-import logoWhite from "../assets/Logo_White-Square.png";
-import logoBlack from "../assets/Logo_Black-Square.png";
+import logoWhite from "../assets/Logo_White-Square.webp";
+import logoBlack from "../assets/Logo_Black-Square.webp";
 import "../styles/chrome.css";
 
 const IG = "https://www.instagram.com/socialartgroup/";

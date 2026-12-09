@@ -3,7 +3,7 @@ import React from "react";
    sparse checkout without people media), a neutral placeholder shows instead. */
 const reel = import.meta.glob("../assets/SAG_Site_Video.mp4", { eager: true, query: "?url", import: "default" });
 const heroVideo = Object.values(reel)[0];
-import logo from "../assets/Logo_Black-Square.png";
+import logo from "../assets/Logo_Black-Square.webp";
 
 export default function Hero() {
   return (

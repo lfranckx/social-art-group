@@ -1,8 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useLocation } from "react-router-dom";
-import logoWhite from "../assets/Logo_White-Square.png";
-import logoBlack from "../assets/Logo_Black-Square.png";
+import logoWhite from "../assets/Logo_White-Square.webp";
+import logoBlack from "../assets/Logo_Black-Square.webp";
 
 /* Reference footer: logo · contact column (email / phone / instagram) ·
    address column. Contact details from socialartgroup.com — confirm before launch. */
