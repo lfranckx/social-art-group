@@ -231,3 +231,16 @@ html body .sg-contact-page { padding-top: 120px; padding-bottom: 80px; }
 /* partner logos strip readable on the white partnerships page */
 html body .sg-partner .sag-partners, html body .sg-partner .sag-partners * { color: #111 !important; border-color: rgba(0,0,0,.15) !important; }
 html body .sg-partner .sag-partners img { filter: invert(1) grayscale(1); }
+
+/* ---------- Roster on phones: portrait thumbnails, one tappable row per artist ---------- */
+.sag-roster__thumb { display: none; }
+@media (max-width: 760px) {
+  html body .sag-roster__viewport { overflow: visible; }
+  html body .sag-roster__track { transform: none !important; display: block; }
+  html body .sag-roster__col { display: none !important; width: auto !important; }
+  html body .sag-roster__col.is-active { display: block !important; opacity: 1; }
+  html body .sag-roster__col li { height: auto; }
+  html body .sag-roster__col a { display: flex; align-items: center; gap: 14px; padding: 8px 0; font-size: 18px; line-height: 1.2; border-bottom: 1px solid rgba(0,0,0,.08); }
+  .sag-roster__thumb { display: block; width: 48px; height: 60px; object-fit: cover; filter: grayscale(1); flex: none; }
+  html body .sag-roster__preview { display: none; }
+}

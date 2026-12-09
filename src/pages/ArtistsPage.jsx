@@ -72,7 +72,9 @@ export default function ArtistsPage() {
                     onMouseEnter={() => setHover(a)}
                     onMouseLeave={() => setHover(null)}
                   >
-                    {a.name}
+                    {/* phones have no hover preview, so each name carries a small portrait */}
+                    <img className="sag-roster__thumb" src={a.headshot} alt="" loading="lazy" aria-hidden="true" />
+                    <span>{a.name}</span>
                   </Link>
                 </li>
               ))}
