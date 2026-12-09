@@ -51,20 +51,20 @@ const ORDER = ["p0", "s0", "p1", "s1", "w0", "p2", "s2", "p3", "s3", "p4", "w1"]
 const heightOf = (k) => {
   const [t, i] = [k[0], +k.slice(1)];
   if (t === "p") { const p = PAIRS[i]; return Math.max(p.l.h, 400 + p.r.h); }
-  if (t === "s") return 557 + 400;   // card + paragraph (up to 5 lines) + rule + READ MORE
+  if (t === "s") return 557 + 340;   // card + paragraph + rule + READ MORE (measured ~875 with fallback font)
   if (t === "w") return 1086;
   return 70;                         // serif line (one line of 50px type)
 };
 const POS = {};
-let cursor = 1450;                    // first block starts just under "start here"
+let cursor = 1640;                    // ~300px below "start here / artists | brands"
 /* gap after each block, by what comes next: a bit more air after stories and
    wide images, the line sits close to the wide photo it introduces */
 const gapAfter = (k, next) => {
   if (next === "line") return 200;
   if (k === "line") return 60;
-  if (k[0] === "s") return GAP + 200;   // after a story's READ MORE
+  if (k[0] === "s") return GAP + 180;   // after a story's READ MORE (~330 visible)
   if (k[0] === "w") return GAP + 170;   // after a wide photo
-  return GAP + 110;                     // after a photo pair
+  return GAP + 170;                     // after a photo pair (~300)
 };
 ORDER.forEach((k, idx) => { POS[k] = cursor; cursor += heightOf(k) + (idx < ORDER.length - 1 ? gapAfter(k, ORDER[idx + 1]) : GAP); });
 const CANVAS_END = cursor;

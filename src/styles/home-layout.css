@@ -67,3 +67,4 @@ html body .sg-home .contact-section { padding-top: 80px; padding-bottom: 80px; }
   html body .sg-wide { width: 100% !important; margin: 0 !important; aspect-ratio: 4 / 3; }
   html body .sg-line { margin-bottom: 0 !important; margin-top: calc(-75vw + 24px - 88px) !important; }
 }
+html body .sg-home .sag-partners { margin-top: 160px; }
