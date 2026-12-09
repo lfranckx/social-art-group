@@ -57,7 +57,7 @@ export default function Header() {
     window.addEventListener("scroll", check, { passive: true });
     return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", check); };
   }, [artist]);
-  const light = pathname.startsWith("/artists") && !(artist && onHero);
+  const light = (pathname.startsWith("/artists") && !(artist && onHero)) || pathname.startsWith("/agency") || pathname.startsWith("/partnerships");
 
   // close menus on route change (state-during-render pattern, no effect)
   const [prevPath, setPrevPath] = useState(pathname);

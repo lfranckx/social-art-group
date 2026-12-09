@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion as Motion } from "framer-motion";
 import { getLenis } from "../lib/lenis";
+import logoBlack from "../assets/Logo_Black-Square-lg.webp";
 
 const LINKS = [
   { to: "/artists", label: "artists" },
@@ -73,7 +74,7 @@ export default function MenuOverlay({ onClose }) {
         transition={{ delay: 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="sag-menu__img"><img src={IMG} alt="" /></div>
-        <p className="sag-menu__mark">social art group</p>
+        <p className="sag-menu__mark"><img src={logoBlack} alt="social art group" className="sag-menu__logo-img" /></p>
       </Motion.div>
     </Motion.div>
   );

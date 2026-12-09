@@ -8,7 +8,7 @@ import logoBlack from "../assets/Logo_Black-Square.webp";
    address column. Contact details from socialartgroup.com — confirm before launch. */
 export default function Footer() {
   const { pathname } = useLocation();
-  const light = pathname.startsWith("/artists") || pathname.startsWith("/partnerships");
+  const light = pathname.startsWith("/artists") || pathname.startsWith("/partnerships") || pathname.startsWith("/agency");
   return (
     <footer className="sag-footer">
       <Link to="/" className="sag-footer__mark" aria-label="Social Art Group home">

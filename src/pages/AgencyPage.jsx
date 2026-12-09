@@ -29,7 +29,7 @@ export default function AgencyPage() {
         <section key={b.id} id={b.id} className="sg-agency__block">
           <div className="sg-agency__cover">
             <img src={b.img} alt="" loading="lazy" />
-            <SplitText as="h2" text={b.title} className="sg-agency__title" />
+            <SplitText as="h2" text={`${b.title}.`} className="sg-agency__title" />
           </div>
           <div className="sg-agency__copy">
             {b.copy.map((p, k) => <Reveal key={k} delay={k * 0.08}><p>{p}</p></Reveal>)}

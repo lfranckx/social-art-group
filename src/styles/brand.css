@@ -1,0 +1,91 @@
+/* ============================================================
+   SAG BRAND LAYER — loaded last so it wins over the reference-style rules.
+   Source: socialartgroup.com (Dec 2026):
+     headings  MuseoModerno 800, lowercase, tight, ending in a period
+     body/nav  Nexa (Adobe Fonts kit ygq6bgc), lowercase labels
+     palette   black #000 / ink #0b0b0b / white,
+               sand #e9dccb · taupe #d8c4b6 · stone #d2c5bb · charcoal #1f1f1f
+     shapes    pill buttons (50px), 20px card radius
+   Layout and motion stay as built; only the look is SAG's.
+   ============================================================ */
+:root {
+  --sag-sand: #e9dccb; --sag-taupe: #d8c4b6; --sag-stone: #d2c5bb;
+  --sag-ink: #0b0b0b; --sag-charcoal: #1f1f1f;
+  --sag-font-display: "MuseoModerno", "nexa", sans-serif;
+}
+html:root body { --sag-font-display: "MuseoModerno", "nexa", sans-serif; }
+
+/* every big heading in SAG's display style */
+html body .sag-display, html body .sg-serif, html body .sg-story__title, html body .sg-line,
+html body .sg-agency__title, html body .sag-ahero__name, html body .sag-nexta__name,
+html body .sag-acta__name, html body .sg-doors__links, html body .sg-doors__links a,
+html body .contact-display, html body .services-display, html body .inquiry-title, html body .inquiry-confirm-title,
+html body .sag-partners h2, html body .sag-partners__title {
+  font-family: var(--sag-font-display) !important; font-weight: 800 !important;
+  text-transform: lowercase !important; letter-spacing: -0.02em !important; line-height: .95;
+}
+html body .sg-story__title { font-size: calc(var(--u) * 54); }
+html body .sg-agency__title { font-size: calc(var(--u) * 88); }
+html body .sag-ahero__name { font-size: calc(var(--u) * 104); }
+html body .sag-nexta__name { font-size: calc(var(--u) * 92); }
+html body .sg-line { font-size: calc(var(--u) * 46); color: var(--sag-sand); opacity: .9; }
+html body .sg-doors__links { font-size: calc(var(--u) * 50); }
+
+/* labels, nav, captions: Nexa, lowercase (SAG voice) */
+html body .sg-kicker, html body .sg-more, html body .sag-label, html body .sag-sidenav__item,
+html body .sag-roster__cat, html body .sag-menu__links a, html body .sg-partner__tile figcaption,
+html body .sag-vtile__title, html body .sag-footer__h, html body .sag-nexta__label {
+  font-family: "nexa", "Questrial", sans-serif !important; text-transform: lowercase !important;
+}
+html body .sg-more { letter-spacing: .14em; font-weight: 700; }
+html body .sag-vtile__title { font-family: var(--sag-font-display) !important; font-weight: 800; letter-spacing: -0.01em; }
+html body .sg-partner__tile figcaption { font-weight: 700; letter-spacing: .02em; font-size: 15px; }
+html body .sag-footer__h { font-weight: 700; font-size: 14px; letter-spacing: .08em; }
+
+/* logo, not typed wordmark, in hero + menu */
+html body .sag-hero-mark { line-height: 0; }
+html body .sag-hero-logo { width: clamp(150px, 15vw, 230px); height: auto; display: inline-block; }
+html body .sag-menu__logo-img { width: clamp(140px, 14vw, 220px); height: auto; }
+html body .sag-menu__mark { font-size: 0 !important; }
+
+/* agency page: SAG sand instead of the reference grey */
+body[data-theme="stone"] { background: var(--sag-sand) !important; }
+html body .sg-agency { color: var(--sag-ink); }
+html body .sg-agency__block { border-bottom-color: rgba(11,11,11,.18); }
+html body .sg-agency__copy p { color: var(--sag-ink); }
+html body .sg-agency__cover { border-radius: 20px; overflow: hidden; }
+
+/* services: SAG's own card palette back (charcoal / taupe / sand, 20px radius) */
+html body .services-section { background: transparent; color: var(--sag-ink); padding: 120px 6vw; }
+html body .services-section *, html body .services-cards * { border-radius: revert; }
+html body .services-cards > * { border-radius: 20px !important; }
+
+/* warm accents */
+html body .sag-roster__cat.is-active .sag-roster__dash, html body .sag-sidenav__item.is-active .sag-sidenav__dash { background: var(--sag-ink); }
+html body .sg-story__body hr { border-top-color: rgba(233,220,203,.45); }
+html body .sag-top { mix-blend-mode: normal; background: rgba(11,11,11,.75); color: var(--sag-sand); border-color: transparent; }
+
+/* pill buttons everywhere (SAG) */
+html body .btn, html body .sag-pill { border-radius: 50px !important; }
+
+@media (max-width: 760px) {
+  html body .sg-story__title { font-size: 34px; }
+  html body .sg-agency__title { font-size: 44px; }
+  html body .sag-ahero__name { font-size: 46px; }
+  html body .sag-nexta__name { font-size: 38px; }
+  html body .sg-line { font-size: 6vw !important; }
+}
+body[data-theme="stone"] { --page-bg: var(--sag-sand) !important; --page-fg: var(--sag-ink) !important; color: var(--sag-ink); }
+/* fixes after first brand pass */
+html body .sag-ahero__name, html body .sag-ahero__name * { text-transform: lowercase !important; }
+html body .sg-agency__title { font-size: calc(var(--u) * 70); width: calc(var(--u) * 499); padding: 0 16px; box-sizing: border-box; }
+/* services cards exactly as on socialartgroup.com: nexa bold, lowercase */
+html body .services-cards h3, html body .services-cards h4 { font-family: "nexa", "Questrial", sans-serif !important; font-weight: 700 !important; text-transform: lowercase !important; letter-spacing: 0 !important; font-size: 26px; line-height: 1.15; }
+html body .services-cards p, html body .services-cards span { font-family: "nexa", "Questrial", sans-serif !important; text-transform: lowercase !important; letter-spacing: 0 !important; }
+/* card text colours as on the live site: white on charcoal, ink on taupe */
+html body .service-card.is-dark, html body .service-card.is-dark * { color: #fff !important; }
+html body .service-card.is-light, html body .service-card.is-light * { color: #111 !important; }
+html body .service-card .service-kicker { font-weight: 700; }
+html body .contact-section *, html body .services-section * { border-radius: revert !important; }
+html body .services-section .service-card, html body .services-inner { border-radius: 20px !important; }
+html body .btn, html body .sag-pill, html body .inquiry-option, html body .contact-section button { border-radius: 50px !important; }

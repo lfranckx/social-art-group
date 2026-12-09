@@ -97,18 +97,11 @@ html body .contact-row .value, html body .contact-row .value a { color: #fff; fo
 html body .inquiry-err { color: #e9dccb; }
 
 /* ============ Services (agency page) as SAG text list ============ */
-html body .services-section { background: transparent; color: #fff; padding: 120px 6vw; }
-html body .services-inner { background: transparent; box-shadow: none; padding: 0; max-width: 1200px; margin: 0 auto; }
 html body .services-display { font-size: clamp(40px, 5vw, 72px); margin-bottom: 60px; }
-html body .services-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid rgba(255,255,255,.2); }
-html body .services-cards > * { background: transparent !important; color: #fff !important; border: 0; border-bottom: 1px solid rgba(255,255,255,.2); padding: 36px 28px 40px 0; box-shadow: none; }
 html body .service-title { font-family: var(--sag-font-display); font-weight: 400; text-transform: uppercase; letter-spacing: .05em; font-size: 22px; line-height: 1.2; color: #fff; }
 html body .service-kicker { font-family: var(--sag-font-body); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.55); margin: 12px 0 16px; }
 html body .service-body { font-family: var(--sag-font-body); font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.8); }
 @media (max-width: 900px) { html body .services-cards { grid-template-columns: 1fr; } }
-html body .services-cards, html body .services-cards * { background: transparent !important; background-color: transparent !important; color: #fff !important; box-shadow: none !important; }
-html body .services-cards .service-kicker { color: rgba(255,255,255,.55) !important; }
-html body .services-cards .service-body { color: rgba(255,255,255,.8) !important; }
 /* partners strip */
 html body .sag-partners { background: #000; border-top: 1px solid rgba(255,255,255,.15); padding: 90px 0; }
 html body .sag-partners__title { font-family: var(--sag-font-display); font-weight: 400; text-transform: uppercase; letter-spacing: .06em; font-size: clamp(28px, 3vw, 44px); color: #fff; text-align: center; margin-bottom: 48px; }

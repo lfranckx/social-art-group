@@ -1,4 +1,5 @@
 import React from "react";
+import logoWhite from "../../assets/Logo_White-Square-lg.webp";
 import { motion as Motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 const reel = import.meta.glob("../../assets/SAG_Site_Video.mp4", { eager: true, query: "?url", import: "default" });
@@ -33,7 +34,7 @@ export default function HeroVideo() {
       </Motion.div>
       <section className="sg-hero" aria-label="Social Art Group">
         <Motion.div className="sg-hero__mark" style={reduce ? undefined : { opacity: markOpacity, visibility: markVis }}>
-          <h1 className="sag-hero-mark">social art group</h1>
+          <h1 className="sag-hero-mark"><img src={logoWhite} alt="social art group" className="sag-hero-logo" /></h1>
           <p className="sag-hero-sub sag-label">where art meets strategy</p>
         </Motion.div>
       </section>

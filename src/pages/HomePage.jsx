@@ -83,7 +83,7 @@ function Story({ s, order }) {
     <section ref={ref} className="sg-abs sg-story" style={{ top: px(s.y - 900), left: px(510), width: px(420), order }}>
       <Link to={s.to} className="sg-story__card" style={{ height: px(557) }} tabIndex={-1} aria-hidden="true">
         <Motion.img src={s.img} alt="" loading="lazy" style={reduce ? undefined : { opacity: imgO }} />
-        <Motion.span className="sg-serif sg-story__title" style={reduce ? undefined : { opacity: txtO }}>{s.title}</Motion.span>
+        <Motion.span className="sg-serif sg-story__title" style={reduce ? undefined : { opacity: txtO }}>{s.title}.</Motion.span>
       </Link>
       <h2 className="sag-sr">{s.title}</h2>
       <Motion.div className="sg-story__body" style={reduce ? undefined : { opacity: txtO }}>
@@ -135,7 +135,7 @@ export default function HomePage() {
         ))}
 
         <p className="sg-abs sg-serif sg-line" style={{ order: ORDER.indexOf("line"), top: px(POS.line - 900), left: 0, width: "100%" }}>
-          where art meets strategy
+          where art meets strategy.
         </p>
       </div>
 

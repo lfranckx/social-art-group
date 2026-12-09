@@ -10,6 +10,7 @@ import BackToTop from "./components/BackToTop";
 import "./styles/home.css";
 import "./styles/sag-theme.css";
 import "./styles/pages-layout.css";
+import "./styles/brand.css";
 import HomePage from "./pages/HomePage";
 import { getArtist } from "./data/artists";
 import { artistUrl } from "./lib/routes";
