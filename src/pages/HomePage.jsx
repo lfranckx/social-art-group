@@ -86,7 +86,7 @@ function Story({ s, order }) {
   return (
     <section ref={ref} className="sg-abs sg-story" style={{ top: px(s.y - 900), left: px(510), width: px(420), order }}>
       <Link to={s.to} className="sg-story__card" style={{ height: px(557) }} tabIndex={-1} aria-hidden="true">
-        <Motion.img src={s.img} alt="" loading="lazy" style={reduce ? undefined : { opacity: imgO }} />
+        <Motion.img src={s.img} alt="" loading="eager" decoding="async" style={reduce ? undefined : { opacity: imgO }} />
         <Motion.span className="sg-serif sg-story__title" style={reduce ? undefined : { opacity: txtO }}>{s.title}.</Motion.span>
       </Link>
       <h2 className="sag-sr">{s.title}</h2>
@@ -120,11 +120,11 @@ export default function HomePage() {
           <React.Fragment key={`p${i}`}>
             <ScrollFocus className="sg-abs sg-img" travel={[-40, 60]} peak={0.8}
               style={{ order: ORDER.indexOf(`p${i}`), top: px(p.y - 900), left: px(PAIR_L), width: px(p.l.w), height: px(p.l.h) }}>
-              <img src={p.l.src} alt="" loading="lazy" />
+              <img src={p.l.src} alt="" loading="eager" decoding="async" />
             </ScrollFocus>
             <ScrollFocus className="sg-abs sg-img" travel={[40, 60]} peak={0.8}
               style={{ order: ORDER.indexOf(`p${i}`), top: px(p.y + 400 - 900), left: px(PAIR_R - p.r.w), width: px(p.r.w), height: px(p.r.h) }}>
-              <img src={p.r.src} alt="" loading="lazy" />
+              <img src={p.r.src} alt="" loading="eager" decoding="async" />
             </ScrollFocus>
           </React.Fragment>
         ))}
@@ -134,7 +134,7 @@ export default function HomePage() {
         {WIDES.map((w, i) => ({ ...w, y: POS[`w${i}`] })).map((w, i) => (
           <ScrollFocus key={w.y} className="sg-abs sg-img sg-wide" travel={[0, 0]} peak={0.8} floor={i === 1 ? 0.8 : 0.3} minScale={i === 1 ? 1 : 0.85}
             style={{ order: ORDER.indexOf(`w${i}`), top: px(w.y - 900), left: 0, width: px(1440), height: px(1086) }}>
-            <img src={w.src} alt="" loading="lazy" />
+            <img src={w.src} alt="" loading="eager" decoding="async" />
           </ScrollFocus>
         ))}
 
