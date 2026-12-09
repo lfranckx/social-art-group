@@ -127,6 +127,19 @@ export const ARTISTS = raw.map(([name, n, discipline]) => ({
     .map(([platform, url], k) => ({ platform, url, thumb: pick("social", n + k) })),
 }));
 
+/* SAMPLE media on Sonna Brado's page, one of each type the portfolio supports.
+   Shows the team how video, GIF and Vimeo/YouTube items look. Remove or replace
+   with real content: see the content guide in the project docs. */
+const sample = ARTISTS.find((x) => x.slug === "sonna-brado");
+if (sample) {
+  sample.portfolio.commercial = [
+    { src: "/samples/sample-clip.mp4", poster: "/samples/sample-clip.webp", ratio: 16 / 9, alt: "Sample video clip", caption: "sample: video file (mp4)" },
+    { src: "/samples/sample-loop.gif", ratio: 16 / 9, alt: "Sample GIF", caption: "sample: gif" },
+    { embed: "https://player.vimeo.com/video/76979871", poster: "/placeholders/editorial-2.webp", ratio: 16 / 9, alt: "Sample Vimeo film", caption: "sample: vimeo link" },
+    ...sample.portfolio.commercial,
+  ];
+}
+
 export const getArtist = (slug) => ARTISTS.find((a) => a.slug === slug);
 
 /* Only sections with content are shown (sparse categories are fine). */
