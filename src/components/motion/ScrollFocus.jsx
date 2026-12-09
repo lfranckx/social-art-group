@@ -32,8 +32,23 @@ export default function ScrollFocus({
   const narrow = typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches;
   const u = typeof window !== "undefined" ? Math.min(window.innerWidth, 1440) / 1440 : 1; // same scale as --u
   const t = travel && (narrow ? [0, 0] : [travel[0] * u, travel[1] * u]);
-  const opacity = useTransform(scrollYProgress, t ? [0, 0.3, 0.75, 1] : [0, 0.5, 1], t ? [floor, peak, peak, floor] : [floor, peak, floor]);
-  const scale = useTransform(scrollYProgress, t ? [0, 0.2, 0.8, 1] : [0, 0.5, 1], t ? [minScale, 1, 1, minScale] : [minScale, 1, minScale]);
+  // Measured on the reference: a photo fades in while its top rises from the
+  // bottom of the screen to ~10% from the top, then STAYS at peak while it is
+  // on screen, and only fades/shrinks once its bottom edge is in the top ~35%.
+  // So we key off where the element is in the viewport, not raw progress.
+  const pos = (p) => {
+    const vh = window.innerHeight, h = ref.current ? ref.current.offsetHeight : vh;
+    const top = 1 - (p * (vh + h)) / vh;           // element top, in viewport heights
+    return { top, bottom: top + h / vh };
+  };
+  const ramp = (v, a, b) => Math.min(1, Math.max(0, (a - v) / (a - b))); // 0 at a → 1 at b
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const shape = (p) => {
+    const { top, bottom } = pos(p);
+    return Math.min(ramp(top, 0.95, 0.1), 1 - ramp(bottom, 0.35, 0.05));
+  };
+  const opacity = useTransform(scrollYProgress, t ? (p) => lerp(floor, peak, shape(p)) : [0, 0.5, 1], t ? undefined : [floor, peak, floor]);
+  const scale = useTransform(scrollYProgress, t ? (p) => { const { top, bottom } = pos(p); return lerp(minScale, 1, Math.min(ramp(top, 0.95, 0.45), 1 - ramp(bottom, 0.35, 0.05))); } : [0, 0.5, 1], t ? undefined : [minScale, 1, minScale]);
   const x = useTransform(scrollYProgress, [0, 0.5, 1], t ? [-t[0], 0, t[0]] : [drift[0], 0, -drift[0]]);
   const y = useTransform(scrollYProgress, [0, 0.5, 1], t ? [-t[1], 0, t[1]] : [drift[1], 0, -drift[1]]);
 
