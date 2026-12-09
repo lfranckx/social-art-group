@@ -1,6 +1,6 @@
 import React from "react";
 
-export const SERVICES = [
+const SERVICES = [
   {
     title: "management +\nrepresentation",
     kicker: "for influencers, artists + creators",

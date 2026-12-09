@@ -50,15 +50,17 @@ export default function Header() {
   // until the hero has scrolled past, then switch to the light-page colours.
   const [onHero, setOnHero] = useState(false);
   useEffect(() => {
-    if (!artist) { setOnHero(false); return; }
+    if (!artist) return;
     const check = () => setOnHero(window.scrollY < window.innerHeight - 80);
-    check();
+    const raf = requestAnimationFrame(check);
     window.addEventListener("scroll", check, { passive: true });
-    return () => window.removeEventListener("scroll", check);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", check); };
   }, [artist]);
-  const light = pathname.startsWith("/artists") && !onHero;
+  const light = pathname.startsWith("/artists") && !(artist && onHero);
 
-  useEffect(() => { setOpen(false); setEnq(false); }, [pathname]);
+  // close menus on route change (state-during-render pattern, no effect)
+  const [prevPath, setPrevPath] = useState(pathname);
+  if (prevPath !== pathname) { setPrevPath(pathname); setOpen(false); setEnq(false); }
 
   const crumbs = crumbsFor(pathname);
 
