@@ -1,111 +1,72 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { AnimatePresence, motion as Motion, useMotionValue, useSpring } from "framer-motion";
-import { ARTISTS, DISCIPLINES } from "../data/artists";
+import { AnimatePresence, motion as Motion } from "framer-motion";
+import { ARTISTS, DISCIPLINES, categoriesFor } from "../data/artists";
 import { artistUrl, catSlug } from "../lib/routes";
-import "../styles/roster.css";
 import { useSeo } from "../lib/seo";
 
-/* SAG roster: sticky discipline list on the left, every discipline's
-   names laid out in one horizontal strip that slides to the active one.
-   SAG upgrade: counts on each discipline + a duotone photo that follows
-   the cursor while hovering a name (desktop only). */
+/* Artist roster as cards: photo, name, discipline and the artist's own
+   portfolio categories. Filter pills on top (all + each discipline); the
+   active filter lives in the URL hash so links like /artists#hair-colorists work. */
 export default function ArtistsPage() {
   useSeo({ title: "Artists", description: "The Social Art Group roster: hair, color, makeup, barbering and education artists.", path: "/artists" });
   const { hash } = useLocation();
   const navigate = useNavigate();
-  const groups = useMemo(
-    () => [
-      // "all" comes first and is the default view: every artist, A to Z
-      { d: "All", list: [...ARTISTS].sort((a, b) => a.name.localeCompare(b.name)) },
-      ...DISCIPLINES.map((d) => ({
-        d,
-        list: ARTISTS.filter((a) => a.discipline === d).sort((a, b) => a.name.localeCompare(b.name)),
-      })).filter((g) => g.list.length),
-    ],
-    []
+  const filters = useMemo(() => ["All", ...DISCIPLINES.filter((d) => ARTISTS.some((a) => a.discipline === d))], []);
+  const slugOf = (d) => (d === "All" ? "all" : catSlug(d));
+  const active = filters.find((d) => slugOf(d) === hash.slice(1)) || "All";
+  const list = useMemo(
+    () => ARTISTS.filter((a) => active === "All" || a.discipline === active).sort((a, b) => a.name.localeCompare(b.name)),
+    [active]
   );
-  // active discipline lives in the URL hash (#hair, #color) so it's shareable
-  const fromHash = groups.findIndex((g) => catSlug(g.d) === hash.slice(1));
-  const active = fromHash > -1 ? fromHash : 0;
-  const pick = (i) => navigate(`#${catSlug(groups[i].d)}`, { replace: true });
-
-  // cursor-follow preview
-  const [hover, setHover] = useState(null);
-  const mx = useMotionValue(0), my = useMotionValue(0);
-  const x = useSpring(mx, { stiffness: 300, damping: 30 });
-  const y = useSpring(my, { stiffness: 300, damping: 30 });
-  const onMove = (e) => { mx.set(e.clientX + 24); my.set(e.clientY - 120); };
-
-  /* Reference layout: names run down in columns of 16, then wrap into the
-     next column; each discipline's block is as wide as its columns. */
-  const COLW = 236, GROUP_GAP = 0;
-  // "all" runs in columns of 8 (24 artists = 3 even columns); disciplines in one column of up to 18
-  const rowsOf = (g) => (g.d === "All" ? Math.ceil(g.list.length / Math.ceil(g.list.length / 8)) : 18);
-  const colW = (g) => (g.d === "All" ? 300 : COLW);
-  const widths = groups.map((g) => Math.ceil(g.list.length / rowsOf(g)) * colW(g) + GROUP_GAP);
-  const offset = widths.slice(0, active).reduce((a, b) => a + b, 0);
 
   return (
-    <section className={`sag-roster ${active === 0 ? "is-all" : ""}`} onMouseMove={onMove}>
-      <h1 className="sag-sr">Our artists: hair stylists, colorists, makeup artists and educators</h1>
-      <nav className="sag-roster__cats" aria-label="Disciplines">
-        {groups.map((g, i) => (
+    <section className="sag-cards">
+      <header className="sag-cards__head">
+        <h1 className="sag-display sag-cards__title">our artists.</h1>
+        <p className="sag-cards__count">{ARTISTS.length} artists, educators and creators</p>
+      </header>
+
+      <nav className="sag-cards__filters" aria-label="Filter by discipline">
+        {filters.map((d) => (
           <button
-            key={g.d}
-            className={`sag-roster__cat sag-label ${i === active ? "is-active" : ""}`}
-            onClick={() => pick(i)}
-            aria-pressed={i === active}
+            key={d}
+            className={`sag-cards__filter ${d === active ? "is-active" : ""}`}
+            aria-pressed={d === active}
+            onClick={() => navigate(d === "All" ? "/artists" : `#${slugOf(d)}`, { replace: true })}
           >
-            {g.d.toLowerCase()}
-            <span className="sag-roster__dash" aria-hidden="true" />
+            {d.toLowerCase()}
+            <span>{d === "All" ? ARTISTS.length : ARTISTS.filter((a) => a.discipline === d).length}</span>
           </button>
         ))}
       </nav>
 
-      <div className="sag-roster__viewport">
-        <Motion.div
-          className="sag-roster__track"
-          animate={{ x: -offset }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {groups.map((g, i) => (
-            <ul key={g.d} className={`sag-roster__col ${i === active ? "is-active" : ""}`} aria-label={g.d} style={{ width: widths[i], gridAutoColumns: colW(g), gridTemplateRows: `repeat(${Math.min(rowsOf(g), g.list.length)}, 33px)` }}>
-              {g.list.map((a) => (
-                <li key={a.slug}>
-                  <Link
-                    to={artistUrl(a)}
-                    tabIndex={i === active ? 0 : -1}
-                    onMouseEnter={() => setHover(a)}
-                    onMouseLeave={() => setHover(null)}
-                  >
-                    {/* phones have no hover preview, so each name carries a small portrait */}
-                    <img className="sag-roster__thumb" src={a.headshot} alt="" loading="lazy" aria-hidden="true" />
-                    <span>{a.name}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+      <Motion.ul layout className="sag-cards__grid">
+        <AnimatePresence mode="popLayout">
+          {list.map((a, i) => (
+            <Motion.li
+              layout
+              key={a.slug}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.45, delay: Math.min(i, 12) * 0.03, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Link to={artistUrl(a)} className="sag-card">
+                <div className="sag-card__img">
+                  <img src={a.headshot} alt={`${a.name}, ${a.discipline.toLowerCase()}`} loading="lazy" decoding="async" />
+                  <span className="sag-card__go" aria-hidden="true">view portfolio →</span>
+                </div>
+                <div className="sag-card__meta">
+                  <h2 className="sag-card__name">{a.name}</h2>
+                  <p className="sag-card__disc">{a.discipline.toLowerCase()}</p>
+                  <p className="sag-card__cats">{categoriesFor(a).filter((c) => a.portfolio[c.key]?.length).map((c) => c.label.toLowerCase()).join(" · ")}</p>
+                </div>
+              </Link>
+            </Motion.li>
           ))}
-        </Motion.div>
-      </div>
-
-      <AnimatePresence>
-        {hover && (
-          <Motion.div
-            key={hover.slug}
-            className="sag-roster__preview sag-duotone"
-            style={{ x, y }}
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.25 }}
-            aria-hidden
-          >
-            <img src={hover.headshot} alt="" />
-          </Motion.div>
-        )}
-      </AnimatePresence>
+        </AnimatePresence>
+      </Motion.ul>
     </section>
   );
 }

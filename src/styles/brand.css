@@ -380,3 +380,34 @@ html body .inquiry-file-btn { border: 1px dashed rgba(255,255,255,.45) !importan
 /* roster "all" view: hide the discipline columns beside it so no name shows twice */
 html body .sag-roster.is-all .sag-roster__col:not(.is-active) { visibility: hidden; }
 html body .sag-roster.is-all .sag-roster__viewport { -webkit-mask-image: none; mask-image: none; }
+
+/* ================= /artists: artist cards ================= */
+html body .sag-cards { max-width: 1320px; margin: 0 auto; padding: 160px 48px 120px; color: #111; }
+html body .sag-cards__head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+html body .sag-cards__title { font-size: clamp(48px, 7vw, 104px); line-height: .95; margin: 0; }
+html body .sag-cards__count { margin: 0; font-size: 15px; opacity: .6; }
+html body .sag-cards__filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 48px; }
+html body .sag-cards__filter { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid rgba(0,0,0,.18); border-radius: 50px; background: transparent; color: #111; font-size: 14px; cursor: pointer; transition: background .2s, border-color .2s; }
+html body .sag-cards__filter span { font-size: 11px; opacity: .55; }
+html body .sag-cards__filter:hover { border-color: #111; }
+html body .sag-cards__filter.is-active { background: #111; color: #fff; border-color: #111; }
+html body .sag-cards__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 24px; }
+html body .sag-card { display: block; color: inherit; text-decoration: none; }
+html body .sag-card__img { position: relative; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: #d8c4b6; }
+html body .sag-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); transition: filter .6s, transform 1s cubic-bezier(.2,.7,.2,1); }
+html body .sag-card:hover .sag-card__img img { filter: none; transform: scale(1.04); }
+html body .sag-card__go { position: absolute; left: 14px; bottom: 14px; padding: 8px 14px; border-radius: 50px; background: rgba(255,255,255,.92); color: #111; font-size: 12px; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+html body .sag-card:hover .sag-card__go, html body .sag-card:focus-visible .sag-card__go { opacity: 1; transform: none; }
+html body .sag-card__meta { padding: 14px 2px 0; }
+html body .sag-card__name { font-family: var(--sag-font-display); font-weight: 800; text-transform: lowercase; font-size: 22px; line-height: 1.15; margin: 0 0 4px; }
+html body .sag-card__disc { margin: 0; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .55; }
+html body .sag-card__cats { margin: 6px 0 0; font-size: 13px; opacity: .7; line-height: 1.4; }
+@media (max-width: 1100px) { html body .sag-cards__grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) {
+  html body .sag-cards { padding: 120px 20px 80px; }
+  html body .sag-cards__grid { grid-template-columns: repeat(2, 1fr); gap: 28px 14px; }
+  html body .sag-card__name { font-size: 18px; }
+  html body .sag-card__go { display: none; }
+  html body .sag-cards__filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px 32px; padding: 0 20px; scrollbar-width: none; }
+  html body .sag-cards__filter { flex: none; }
+}
