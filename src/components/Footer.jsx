@@ -9,9 +9,10 @@ import logoBlack from "../assets/Logo_Black-Square.webp";
 export default function Footer() {
   const { pathname } = useLocation();
   const light = pathname.startsWith("/artists") || pathname.startsWith("/partnerships") || pathname.startsWith("/agency");
+  const noCta = ["/", "/contact", "/partnerships", "/brand-partnerships", "/artist-management"].includes(pathname);
   return (
-    <footer className="sag-footer">
-      {pathname !== "/contact" && (
+    <footer className={`sag-footer${noCta ? " sag-footer--nocta" : ""}`}>
+      {!noCta && (
         <Link to="/contact" className="sag-footer__cta sag-display">let's work together.<span aria-hidden="true"> →</span></Link>
       )}
       <Link to="/" className="sag-footer__mark" aria-label="Social Art Group home">

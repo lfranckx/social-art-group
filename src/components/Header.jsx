@@ -34,7 +34,8 @@ function crumbsFor(pathname) {
     }
     return c;
   }
-  return [{ label: parts[0].replace(/-/g, " ") }];
+  const known = { agency: "agency", partnerships: "partnerships", contact: "contact", "brand-partnerships": "brand partnerships", "artist-management": "artist management" };
+  return [{ label: parts.length === 1 && known[parts[0]] ? known[parts[0]] : "404" }];
 }
 
 /* Two variants, like:
