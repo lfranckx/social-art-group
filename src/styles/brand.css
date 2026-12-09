@@ -143,3 +143,32 @@ html body .sg-partner__tile.has-story { cursor: pointer; }
 html body .sg-partner__tile { background: #d8c4b6; }
 html body .sg-story__card, html body .sg-img { background-color: #1a1a1a; }
 html body .sg-story__title { margin: 0; font-weight: 800; }
+
+/* ---------- Tablet (761–1024): roster uses the phone list layout ---------- */
+@media (min-width: 761px) and (max-width: 1024px) {
+  html body .sag-roster { grid-template-columns: 1fr; gap: 28px; }
+  html body .sag-roster__cats { position: static; flex-direction: row; flex-wrap: wrap; width: auto; gap: 14px 28px; padding: 130px 48px 24px; align-items: center; }
+  html body .sag-roster__cat { font-size: 20px; }
+  html body .sag-roster__dash { display: none; }
+  html body .sag-roster__viewport { position: static; padding: 0 48px 80px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  html body .sag-roster__track { transform: none !important; display: block; }
+  html body .sag-roster__col { display: none !important; width: auto !important; }
+  html body .sag-roster__col.is-active { display: grid !important; grid-auto-flow: row; grid-template-columns: 1fr 1fr; grid-template-rows: none !important; column-gap: 40px; opacity: 1; }
+  html body .sag-roster__col li { height: auto; }
+  html body .sag-roster__col a { display: flex; align-items: center; gap: 16px; padding: 10px 0; font-size: 20px; line-height: 1.2; border-bottom: 1px solid rgba(0,0,0,.08); }
+  html body .sag-roster__thumb { display: block; width: 56px; height: 70px; object-fit: cover; filter: grayscale(1); flex: none; }
+  html body .sag-roster__preview { display: none; }
+}
+
+/* ---------- Artist header on tablets/phones: socials live in the page
+   (social cards + CTA), so the header keeps just breadcrumb + enquire ---------- */
+@media (max-width: 1024px) {
+  html body .sag-hdr__right > a, html body .sag-hdr__right > .sag-bc__sep { display: none; }
+}
+@media (max-width: 600px) {
+  html body .sag-bc { display: none; }
+}
+
+/* minimum readable sizes on tablets/phones (both scale with --u) */
+html body .sg-kicker { font-size: max(12px, calc(var(--u) * 14)); }
+html body .sag-vtile__title { font-size: max(16px, calc(var(--u) * 32)); }

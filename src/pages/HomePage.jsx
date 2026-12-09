@@ -42,9 +42,9 @@ const STORIES = [
     text: "Social Art Group is a creative management agency representing the artists, educators and creators behind the looks, stages and moments that move beauty forward." },
   { y: 5400, title: "what we do", to: "/agency#services", img: P("editorial-2"),
     text: "Management, strategy, creative direction, education and events, built for modern creators and culturally driven brands." },
-  { y: 9200, title: "our artists", to: "/artists", img: P("portrait-2"),
+  { y: 9200, title: "our artists", to: "/artists", img: P("story-1"),
     text: "A roster of stylists, colorists, makeup artists and educators working at the top of their craft." },
-  { y: 11600, title: "partnerships", to: "/partnerships", img: P("editorial-4"),
+  { y: 11600, title: "partnerships", to: "/partnerships", img: P("story-2"),
     text: "We align our artists with the brands, platforms and stages that build credibility and lasting growth." },
 ];
 const WIDES = [{ x: 109, w: 1223, h: 923, src: P("beauty-2") }, { x: 145, w: 1151, h: 750, src: P("redcarpet-2") }];
