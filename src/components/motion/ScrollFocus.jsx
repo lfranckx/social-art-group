@@ -17,6 +17,7 @@ export default function ScrollFocus({
   drift = [0, 60],      // [x, y] px offset at the entry/exit edges
   as = "div",
   floor = 0,            // lowest opacity at the edges (wide photos never go fully black)
+  offset = [0, 0],      // constant [x, y] shift (reference pairs sit pushed apart)
   travel,               // [x, y]: reference-style linear drift — moves steadily from
                         // -travel to +travel across the whole pass (diagonal parallax)
 }) {
@@ -49,8 +50,9 @@ export default function ScrollFocus({
   };
   const opacity = useTransform(scrollYProgress, t ? (p) => lerp(floor, peak, shape(p)) : [0, 0.5, 1], t ? undefined : [floor, peak, floor]);
   const scale = useTransform(scrollYProgress, t ? (p) => { const { top, bottom } = pos(p); return lerp(minScale, 1, Math.min(ramp(top, 0.95, 0.45), 1 - ramp(bottom, 0.35, 0.05))); } : [0, 0.5, 1], t ? undefined : [minScale, 1, minScale]);
-  const x = useTransform(scrollYProgress, [0, 0.5, 1], t ? [-t[0], 0, t[0]] : [drift[0], 0, -drift[0]]);
-  const y = useTransform(scrollYProgress, [0, 0.5, 1], t ? [-t[1], 0, t[1]] : [drift[1], 0, -drift[1]]);
+  const o = narrow ? [0, 0] : [offset[0] * u, offset[1] * u];
+  const x = useTransform(scrollYProgress, [0, 0.5, 1], t ? [o[0] - t[0], o[0], o[0] + t[0]] : [drift[0], 0, -drift[0]]);
+  const y = useTransform(scrollYProgress, [0, 0.5, 1], t ? [o[1] - t[1], o[1], o[1] + t[1]] : [drift[1], 0, -drift[1]]);
 
   const Tag = motion[as];
   if (reduce) {

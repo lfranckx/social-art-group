@@ -22,17 +22,21 @@ const P = (f) => `/placeholders/${f}.webp`;
    the viewport via --u in home-layout.css. Only change: their pairs overlap
    (left image starts at x=216), ours sit at x=64 / right edge 1376 so the
    same widths never touch (min gap 45px). */
-/* Pair photos scaled to 72% and pulled in from the edges so there is a
-   wide horizontal gap between them (~290-480 SAG px), like the reference. */
-const PAIR_SCALE = 0.72, PAIR_L = 120, PAIR_R = 1320;
-const sc = (o) => ({ ...o, w: Math.round(o.w * PAIR_SCALE), h: Math.round(o.h * PAIR_SCALE) });
+/* Pair geometry measured on the reference homepage (1440 units, transforms
+   off): left photo always starts at x=216, right photo always ends at x=1224
+   and sits 300 lower. On top of that each photo carries a constant sideways
+   offset (left -100, right +97) plus a slow diagonal drift, which is what
+   opens the wide gap you see while scrolling. */
+const PAIR_L = 216, PAIR_R = 1224, PAIR_DROP = 300;
 const PAIRS = [
-  { y: 1500, l: { w: 686, h: 910, src: P("portrait-1") }, r: { w: 563, h: 746, src: P("portrait-2") } },
-  { y: 3900, l: { w: 520, h: 654, src: P("editorial-1") }, r: { w: 573, h: 759, src: P("portrait-5") } },
-  { y: 7700, l: { w: 587, h: 734, src: P("portrait-3") }, r: { w: 680, h: 907, src: P("redcarpet-1") } },
-  { y: 10100, l: { w: 493, h: 643, src: P("editorial-4") }, r: { w: 500, h: 664, src: P("portrait-4") } },
-  { y: 12500, l: { w: 513, h: 668, src: P("editorial-3") }, r: { w: 641, h: 802, src: P("beauty-1") } },
-].map((p) => ({ ...p, l: sc(p.l), r: sc(p.r) }));
+  { l: { w: 413, h: 537, src: P("portrait-1") }, r: { w: 389, h: 518, src: P("portrait-2") } },
+  { l: { w: 434, h: 564, src: P("editorial-1") }, r: { w: 442, h: 602, src: P("portrait-5") } },
+  { l: { w: 466, h: 618, src: P("portrait-3") }, r: { w: 401, h: 505, src: P("redcarpet-1") } },
+  { l: { w: 458, h: 602, src: P("editorial-4") }, r: { w: 373, h: 494, src: P("portrait-4") } },
+  { l: { w: 514, h: 642, src: P("editorial-3") }, r: { w: 461, h: 599, src: P("beauty-1") } },
+];
+const L_MOTION = { offset: [-100, 110], travel: [-15, 55] };
+const R_MOTION = { offset: [97, 0], travel: [46, 52] };
 const STORIES = [
   { y: 3000, title: "who we are", to: "/agency#who-we-are", img: P("salon-1"),
     text: "Social Art Group is a creative management agency representing the artists, educators and creators behind the looks, stages and moments that move beauty forward." },
@@ -43,7 +47,7 @@ const STORIES = [
   { y: 11600, title: "partnerships", to: "/partnerships", img: P("editorial-4"),
     text: "We align our artists with the brands, platforms and stages that build credibility and lasting growth." },
 ];
-const WIDES = [{ y: 6300, src: P("beauty-2") }, { y: 14600, src: P("redcarpet-2") }];
+const WIDES = [{ x: 109, w: 1223, h: 923, src: P("beauty-2") }, { x: 145, w: 1151, h: 750, src: P("redcarpet-2") }];
 
 const px = (n) => `calc(var(--u) * ${n})`;
 
@@ -54,9 +58,9 @@ const GAP = 130;   // tight rhythm; drift below is kept under this so photos nev
 const ORDER = ["p0", "s0", "p1", "s1", "w0", "p2", "s2", "p3", "s3", "p4", "line", "w1"];
 const heightOf = (k) => {
   const [t, i] = [k[0], +k.slice(1)];
-  if (t === "p") { const p = PAIRS[i]; return Math.max(p.l.h, 400 + p.r.h); }
+  if (t === "p") { const p = PAIRS[i]; return Math.max(p.l.h + 170, PAIR_DROP + p.r.h + 50); }
   if (t === "s") return 557 + 340;   // card + paragraph + rule + READ MORE (measured ~875 with fallback font)
-  if (t === "w") return 1086;
+  if (t === "w") return WIDES[i].h;
   return 70;                         // serif line (one line of 50px type)
 };
 const POS = {};
@@ -66,9 +70,9 @@ let cursor = 1640;                    // ~300px below "start here / artists | br
 const gapAfter = (k, next) => {
   if (next === "line") return 200;
   if (k === "line") return 120;         // margin between the tagline and its photo
-  if (k[0] === "s") return GAP + 180;   // after a story's READ MORE (~330 visible)
-  if (k[0] === "w") return GAP + 170;   // after a wide photo
-  return GAP + 170;                     // after a photo pair (~300)
+  if (k[0] === "s") return 500;         // reference: ~500 after a story
+  if (k[0] === "w") return 130;         // reference: ~130 after a wide photo
+  return 300;                           // reference: ~300 after a pair
 };
 ORDER.forEach((k, idx) => { POS[k] = cursor; cursor += heightOf(k) + (idx < ORDER.length - 1 ? gapAfter(k, ORDER[idx + 1]) : GAP); });
 const CANVAS_END = cursor;
@@ -117,12 +121,12 @@ export default function HomePage() {
 
         {PAIRS.map((p, i) => ({ ...p, y: POS[`p${i}`] })).map((p, i) => (
           <React.Fragment key={`p${i}`}>
-            <ScrollFocus className="sg-abs sg-img" travel={[-40, 60]} peak={0.8}
+            <ScrollFocus className="sg-abs sg-img" {...L_MOTION} peak={0.8}
               style={{ order: ORDER.indexOf(`p${i}`), top: px(p.y - 900), left: px(PAIR_L), width: px(p.l.w), height: px(p.l.h) }}>
               <img src={p.l.src} alt="" loading="eager" decoding="async" />
             </ScrollFocus>
-            <ScrollFocus className="sg-abs sg-img" travel={[40, 60]} peak={0.8}
-              style={{ order: ORDER.indexOf(`p${i}`), top: px(p.y + 400 - 900), left: px(PAIR_R - p.r.w), width: px(p.r.w), height: px(p.r.h) }}>
+            <ScrollFocus className="sg-abs sg-img" {...R_MOTION} peak={0.8}
+              style={{ order: ORDER.indexOf(`p${i}`), top: px(p.y + PAIR_DROP - 900), left: px(PAIR_R - p.r.w), width: px(p.r.w), height: px(p.r.h) }}>
               <img src={p.r.src} alt="" loading="eager" decoding="async" />
             </ScrollFocus>
           </React.Fragment>
@@ -132,7 +136,7 @@ export default function HomePage() {
 
         {WIDES.map((w, i) => ({ ...w, y: POS[`w${i}`] })).map((w, i) => (
           <ScrollFocus key={w.y} className="sg-abs sg-img sg-wide" travel={[0, 0]} peak={0.8} floor={i === 1 ? 0.8 : 0.3} minScale={i === 1 ? 1 : 0.85}
-            style={{ order: ORDER.indexOf(`w${i}`), top: px(w.y - 900), left: 0, width: px(1440), height: px(1086) }}>
+            style={{ order: ORDER.indexOf(`w${i}`), top: px(w.y - 900), left: px(w.x), width: px(w.w), height: px(w.h) }}>
             <img src={w.src} alt="" loading="eager" decoding="async" />
           </ScrollFocus>
         ))}
