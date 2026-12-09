@@ -32,7 +32,11 @@ export default function ArtistsPage() {
   const y = useSpring(my, { stiffness: 300, damping: 30 });
   const onMove = (e) => { mx.set(e.clientX + 24); my.set(e.clientY - 120); };
 
-  const COL = 380; // px per discipline column, matches --col in roster.css
+  /* Reference layout: names run down in columns of 16, then wrap into the
+     next column; each discipline's block is as wide as its columns. */
+  const ROWS = 16, COLW = 236, GROUP_GAP = 0;
+  const widths = groups.map((g) => Math.ceil(g.list.length / ROWS) * COLW + GROUP_GAP);
+  const offset = widths.slice(0, active).reduce((a, b) => a + b, 0);
 
   return (
     <section className="sag-roster" onMouseMove={onMove}>
@@ -44,8 +48,8 @@ export default function ArtistsPage() {
             onClick={() => pick(i)}
             aria-pressed={i === active}
           >
-            {g.d.toLowerCase()} <sup>{g.list.length}</sup>
-            <span className="sag-roster__dash" />
+            {g.d.toLowerCase()}
+            <span className="sag-roster__dash" aria-hidden="true" />
           </button>
         ))}
       </nav>
@@ -53,11 +57,11 @@ export default function ArtistsPage() {
       <div className="sag-roster__viewport">
         <Motion.div
           className="sag-roster__track"
-          animate={{ x: -active * COL }}
+          animate={{ x: -offset }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
           {groups.map((g, i) => (
-            <ul key={g.d} className={`sag-roster__col ${i === active ? "is-active" : ""}`} aria-label={g.d}>
+            <ul key={g.d} className={`sag-roster__col ${i === active ? "is-active" : ""}`} aria-label={g.d} style={{ width: widths[i], gridTemplateRows: `repeat(${Math.min(ROWS, g.list.length)}, 33px)` }}>
               {g.list.map((a) => (
                 <li key={a.slug}>
                   <Link

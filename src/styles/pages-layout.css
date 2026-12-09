@@ -130,3 +130,12 @@ html body .sag-acta { padding-top: 64px !important; padding-bottom: 64px !import
   html body .sag-vgrid { grid-template-columns: 1fr; }
   html body .sag-sidenav__item { font-size: 16px; }
 }
+
+/* ---------- Roster v2: 16-row columns, dash to the right ---------- */
+html body .sag-roster__col { display: grid; grid-auto-flow: column; grid-auto-columns: 236px; flex: 0 0 auto; columns: auto; }
+html body .sag-roster__col li { height: 33px; white-space: nowrap; }
+html body .sag-roster__cat { display: inline-flex; align-items: center; gap: 14px; padding: 0; }
+html body .sag-roster__dash { position: static; width: 24px; height: 1px; background: currentColor; opacity: 0; transition: opacity .3s; }
+html body .sag-roster__cat.is-active .sag-roster__dash { opacity: 1; width: 24px; }
+html body .sag-roster__cat:not(.is-active) .sag-roster__dash { opacity: .5; width: 12px; }
+@media (max-width: 760px) { html body .sag-roster__col { grid-auto-flow: row; grid-template-rows: none !important; width: auto !important; } }
