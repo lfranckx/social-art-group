@@ -142,3 +142,4 @@ html body .sg-partner__tile.has-story { cursor: pointer; }
 @media (max-width: 760px) { .sag-case__panel { grid-template-columns: 1fr; } .sag-case__panel img { max-height: 30vh; } }
 html body .sg-partner__tile { background: #d8c4b6; }
 html body .sg-story__card, html body .sg-img { background-color: #1a1a1a; }
+html body .sg-story__title { margin: 0; font-weight: 800; }

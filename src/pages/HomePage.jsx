@@ -85,11 +85,10 @@ function Story({ s, order }) {
   const txtO = useTransform(scrollYProgress, [0.1, 0.3, 0.75, 0.92], [0, 1, 1, 0]);
   return (
     <section ref={ref} className="sg-abs sg-story" style={{ top: px(s.y - 900), left: px(510), width: px(420), order }}>
-      <Link to={s.to} className="sg-story__card" style={{ height: px(557) }} tabIndex={-1} aria-hidden="true">
+      <Link to={s.to} className="sg-story__card" style={{ height: px(557) }}>
         <Motion.img src={s.img} alt="" loading="eager" decoding="async" style={reduce ? undefined : { opacity: imgO }} />
-        <Motion.span className="sg-serif sg-story__title" style={reduce ? undefined : { opacity: txtO }}>{s.title}.</Motion.span>
+        <Motion.h2 className="sg-serif sg-story__title" style={reduce ? undefined : { opacity: txtO }}>{s.title}.</Motion.h2>
       </Link>
-      <h2 className="sag-sr">{s.title}</h2>
       <Motion.div className="sg-story__body" style={reduce ? undefined : { opacity: txtO }}>
         <p>{s.text}</p>
         <hr />
