@@ -242,3 +242,21 @@ html body .sg-partner section.pp-cta h2, html body .sg-partner section.pp-cta p 
   html body .pp-hero { grid-template-columns: auto minmax(380px, 460px); justify-content: space-between; }
 }
 html body .pp-cta { margin-bottom: 72px; }
+
+/* ---------- partnership tiles: gaps, rounded, readable captions ---------- */
+html body .sg-partner__strip { padding: 8px 0 24px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+html body .sg-partner__track { gap: 20px; padding-right: 20px; animation-duration: 120s; }
+html body .sg-partner__tile { flex: 0 0 300px; height: 440px; border-radius: 20px; overflow: hidden; position: relative; background: #d8c4b6; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+html body .sg-partner__tile img { filter: grayscale(1) contrast(1.05); transition: filter .6s, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+html body .sg-partner__tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.78) 100%); pointer-events: none; }
+html body .sg-partner__tile:hover { transform: translateY(-6px); }
+html body .sg-partner__tile:hover img { filter: none; transform: scale(1.04); }
+html body .sg-partner__tile figcaption { position: absolute; z-index: 1; left: 22px; right: 22px; bottom: 22px; top: auto !important; transform: none !important; display: grid; gap: 2px; text-align: left !important; text-transform: none !important; letter-spacing: 0 !important; white-space: normal; }
+html body .pp-tile__x { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; opacity: .75; font-family: var(--sag-font-body); }
+html body .pp-tile__brand { font-family: var(--sag-font-display); font-weight: 800; text-transform: lowercase; font-size: 30px; line-height: 1.05; }
+html body .pp-tile__type { margin-top: 8px; justify-self: start; font-size: 12px; text-transform: lowercase; padding: 4px 12px; border: 1px solid rgba(255,255,255,.5); border-radius: 50px; }
+@media (max-width: 760px) {
+  html body .sg-partner__tile { flex-basis: 240px; height: 340px; border-radius: 16px; }
+  html body .sg-partner__track { gap: 14px; }
+  html body .pp-tile__brand { font-size: 24px; }
+}

@@ -13,7 +13,8 @@ const SRC = ["portrait-1","editorial-2","portrait-3","salon-1","portrait-5","edi
 const BRANDS = ["L'Oréal Professionnel","Redken","Kérastase","Dyson","Matrix","Joico","Goldwell","Mizani"];
 /* Each tile can carry a case study: { brief, work, result } (plain sentences).
    Tiles with a case study open it in a panel; tiles without one stay static. */
-const TILES = SRC.map((f, i) => ({ src: `/placeholders/${f}.webp`, cap: `SAG x ${BRANDS[i]}`, story: null }));
+const TYPES = ["campaign","education","stage","content","campaign","education","ambassador","content"];
+const TILES = SRC.map((f, i) => ({ src: `/placeholders/${f}.webp`, brand: BRANDS[i], type: TYPES[i], cap: `SAG x ${BRANDS[i]}`, story: null }));
 
 const STEPS = [
   ["match", "We learn the brand, the product and the audience, then shortlist artists whose work and following genuinely fit."],
@@ -64,7 +65,7 @@ export default function PartnershipsPage() {
             <figure key={i} className={`sg-partner__tile ${t.story ? "has-story" : ""}`} aria-hidden={i >= TILES.length || undefined}
               onClick={t.story ? () => setOpen(t) : undefined}>
               <img src={t.src} alt="" loading="eager" decoding="async" />
-              <figcaption>{t.cap}</figcaption>
+              <figcaption><span className="pp-tile__x">sag x</span><span className="pp-tile__brand">{t.brand}</span><span className="pp-tile__type">{t.type}</span></figcaption>
             </figure>
           ))}
         </div>
