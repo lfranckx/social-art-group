@@ -127,6 +127,28 @@ export const ARTISTS = raw.map(([name, n, discipline]) => ({
     .map(([platform, url], k) => ({ platform, url, thumb: pick("social", n + k) })),
 }));
 
+/* SAMPLE category sets by discipline, so every artist shows their own kind of
+   work until SAG sends real portfolios. Real data: give each artist their own
+   `categories` list and matching `portfolio` arrays (see the note further down). */
+const SAMPLE_SETS = {
+  Hair: [["bridal", "Bridal"], ["editorial", "Editorial"], ["runway", "Runway"], ["commercial", "Commercial"]],
+  Color: [["colorWork", "Color Work"], ["transformations", "Transformations"], ["editorial", "Editorial"]],
+  Makeup: [["beauty", "Beauty"], ["redCarpet", "Red Carpet"], ["bridal", "Bridal"], ["editorial", "Editorial"]],
+  Barbering: [["cuts", "Cuts"], ["grooming", "Grooming"], ["editorial", "Editorial"]],
+  Education: [["classes", "Classes"], ["stage", "Stage"], ["editorial", "Editorial"]],
+};
+const POOL_FOR = { editorial: "editorial", redCarpet: "redCarpet", runway: "redCarpet", commercial: "commercial", beauty: "portrait", bridal: "portrait", stage: "redCarpet" };
+ARTISTS.forEach((a, n) => {
+  const set = SAMPLE_SETS[a.discipline] || SAMPLE_SETS.Hair;
+  // vary it a little per artist: everyone gets 2 to all of their discipline's categories
+  const take = set.slice(0, 2 + (n % (set.length - 1)));
+  a.categories = take.map(([key, label]) => ({ key, label }));
+  take.forEach(([key], k) => {
+    const pool = POOL_FOR[key] || ["commercial", "editorial", "portrait"][k % 3];
+    a.portfolio[key] = [1, 2, 3, 4].slice(0, 2 + ((n + k) % 3)).map((j) => ({ src: pick(pool, n + j + k), alt: `${a.name} ${key} ${j}` }));
+  });
+});
+
 /* SAMPLE media on Sonna Brado's page, one of each type the portfolio supports.
    Shows the team how video, GIF and Vimeo/YouTube items look. Remove or replace
    with real content: see the content guide in the project docs. */
@@ -138,16 +160,36 @@ if (sample) {
     { embed: "https://player.vimeo.com/video/76979871", poster: "/placeholders/editorial-2.webp", ratio: 16 / 9, alt: "Sample Vimeo film", caption: "sample: vimeo link" },
     ...sample.portfolio.commercial,
   ];
+  /* SAMPLE custom categories: Sonna's own set instead of the defaults */
+  sample.categories = [
+    { key: "commercial", label: "Commercial" },
+    { key: "runway", label: "Runway" },
+    { key: "education", label: "Education" },
+  ];
+  sample.portfolio.runway = sample.portfolio.editorial;
+  sample.portfolio.education = sample.portfolio.redCarpet;
 }
 
 export const getArtist = (slug) => ARTISTS.find((a) => a.slug === slug);
 
 /* Only sections with content are shown (sparse categories are fine). */
-export const sectionsFor = (artist) =>
-  SECTIONS.filter((s) =>
-    s.key === "biography"
-      ? artist.bio?.length
-      : s.key === "social"
-      ? artist.topContent?.length || artist.portfolio.social?.length
-      : artist.portfolio[s.key]?.length
-  );
+/* Portfolio categories are per artist. Each artist can list their own in
+   `categories`, in the order they should appear, e.g.
+     categories: [{ key: "bridal", label: "Bridal" }, { key: "runway", label: "Runway" }],
+     portfolio: { bridal: [...items], runway: [...items], video: [...], social: [] }
+   Without `categories`, the defaults are Commercial, Editorial, Red Carpet.
+   Any category with no items is hidden automatically. Biography always comes
+   first; Video and Social always come last. */
+export const DEFAULT_CATEGORIES = [
+  { key: "commercial", label: "Commercial" },
+  { key: "editorial", label: "Editorial" },
+  { key: "redCarpet", label: "Red Carpet" },
+];
+export const categoriesFor = (artist) => artist.categories?.length ? artist.categories : DEFAULT_CATEGORIES;
+
+export const sectionsFor = (artist) => [
+  ...(artist.bio?.length ? [{ key: "biography", label: "Biography" }] : []),
+  ...categoriesFor(artist).filter((c) => artist.portfolio[c.key]?.length),
+  ...(artist.portfolio.video?.length ? [{ key: "video", label: "Video" }] : []),
+  ...(artist.topContent?.length || artist.portfolio.social?.length ? [{ key: "social", label: "Social" }] : []),
+];

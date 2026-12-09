@@ -15,7 +15,7 @@ import "../styles/artist-page.css";
 import { useSeo, SITE } from "../lib/seo";
 import { artistUrl } from "../lib/routes";
 
-const IMAGE_SECTIONS = ["commercial", "editorial", "redCarpet"];
+const FIXED = ["biography", "video", "social"];
 
 const ORDERED = [...ARTISTS].sort((a, b) => a.discipline.localeCompare(b.discipline) || a.name.localeCompare(b.name));
 const nextOf = (a) => ORDERED[(ORDERED.findIndex((x) => x.slug === a.slug) + 1) % ORDERED.length];
@@ -73,7 +73,7 @@ export default function ArtistPage() {
           </dl>
         </div>
       );
-    if (IMAGE_SECTIONS.includes(key)) {
+    if (!FIXED.includes(key)) {
       const items = artist.portfolio[key];
       return <PortfolioGrid items={items} onOpen={(i) => setLb({ items, index: i })} />;
     }
