@@ -1,3 +1,165 @@
 {
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "redirects": [
+    {
+      "source": "/for-brands",
+      "destination": "/brand-partnerships",
+      "permanent": true
+    },
+    {
+      "source": "/for-artists",
+      "destination": "/artist-management",
+      "permanent": true
+    },
+    {
+      "source": "/artists/hair/:slug",
+      "destination": "/artists/hair-stylists/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/artists/color/:slug",
+      "destination": "/artists/hair-colorists/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/artists/makeup/:slug",
+      "destination": "/artists/makeup-artists/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/artists/barbering/:slug",
+      "destination": "/artists/barbers/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/artists/education/:slug",
+      "destination": "/artists/beauty-educators/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/artists/johnny-ramirez",
+      "destination": "/artists/hair-stylists/johnny-ramirez",
+      "permanent": true
+    },
+    {
+      "source": "/artists/leysa-carrillo",
+      "destination": "/artists/makeup-artists/leysa-carrillo",
+      "permanent": true
+    },
+    {
+      "source": "/artists/sonna-brado",
+      "destination": "/artists/hair-stylists/sonna-brado",
+      "permanent": true
+    },
+    {
+      "source": "/artists/wes-palmer",
+      "destination": "/artists/hair-stylists/wes-palmer",
+      "permanent": true
+    },
+    {
+      "source": "/artists/jessica-scott-santo",
+      "destination": "/artists/hair-stylists/jessica-scott-santo",
+      "permanent": true
+    },
+    {
+      "source": "/artists/jack-howard",
+      "destination": "/artists/hair-colorists/jack-howard",
+      "permanent": true
+    },
+    {
+      "source": "/artists/min-kim",
+      "destination": "/artists/hair-colorists/min-kim",
+      "permanent": true
+    },
+    {
+      "source": "/artists/michelle-oconnor",
+      "destination": "/artists/makeup-artists/michelle-oconnor",
+      "permanent": true
+    },
+    {
+      "source": "/artists/ira-pope-sage",
+      "destination": "/artists/hair-stylists/ira-pope-sage",
+      "permanent": true
+    },
+    {
+      "source": "/artists/tippi-shorter",
+      "destination": "/artists/hair-stylists/tippi-shorter",
+      "permanent": true
+    },
+    {
+      "source": "/artists/lisa-giles",
+      "destination": "/artists/hair-stylists/lisa-giles",
+      "permanent": true
+    },
+    {
+      "source": "/artists/savvy-hicks",
+      "destination": "/artists/hair-stylists/savvy-hicks",
+      "permanent": true
+    },
+    {
+      "source": "/artists/gina-bianca",
+      "destination": "/artists/hair-stylists/gina-bianca",
+      "permanent": true
+    },
+    {
+      "source": "/artists/pekela-riley",
+      "destination": "/artists/hair-stylists/pekela-riley",
+      "permanent": true
+    },
+    {
+      "source": "/artists/chita-beseau",
+      "destination": "/artists/hair-stylists/chita-beseau",
+      "permanent": true
+    },
+    {
+      "source": "/artists/ethan-king",
+      "destination": "/artists/barbers/ethan-king",
+      "permanent": true
+    },
+    {
+      "source": "/artists/laura-gibson",
+      "destination": "/artists/hair-colorists/laura-gibson",
+      "permanent": true
+    },
+    {
+      "source": "/artists/rolando-aqui",
+      "destination": "/artists/hair-stylists/rolando-aqui",
+      "permanent": true
+    },
+    {
+      "source": "/artists/jay-mahmood",
+      "destination": "/artists/hair-stylists/jay-mahmood",
+      "permanent": true
+    },
+    {
+      "source": "/artists/whitney-vermeer",
+      "destination": "/artists/hair-stylists/whitney-vermeer",
+      "permanent": true
+    },
+    {
+      "source": "/artists/greg-gilmore",
+      "destination": "/artists/hair-stylists/greg-gilmore",
+      "permanent": true
+    },
+    {
+      "source": "/artists/jorge-x",
+      "destination": "/artists/beauty-educators/jorge-x",
+      "permanent": true
+    },
+    {
+      "source": "/artists/erin-ray",
+      "destination": "/artists/hair-stylists/erin-ray",
+      "permanent": true
+    },
+    {
+      "source": "/artists/danielle-fusco",
+      "destination": "/artists/hair-stylists/danielle-fusco",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
 }
