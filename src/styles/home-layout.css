@@ -58,3 +58,4 @@
 /* tighter hand-off from the canvas into partners + contact */
 html body .sg-home .sag-partners { padding: 64px 0; }
 html body .sg-home .contact-section { padding-top: 80px; padding-bottom: 80px; }
+.sg-line { margin: 0; line-height: 70px; }

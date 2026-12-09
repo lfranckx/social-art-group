@@ -46,11 +46,19 @@ const heightOf = (k) => {
   if (t === "p") { const p = PAIRS[i]; return Math.max(p.l.h, 400 + p.r.h); }
   if (t === "s") return 557 + 260;   // card + paragraph + read more
   if (t === "w") return 1086;
-  return 160;                        // serif line
+  return 70;                         // serif line (one line of 50px type)
 };
 const POS = {};
 let cursor = 1450;                    // first block starts just under "start here"
-for (const k of ORDER) { POS[k] = cursor; cursor += heightOf(k) + GAP; }
+/* gap after each block, by what comes next: a bit more air after stories and
+   wide images, the line sits close to the wide photo it introduces */
+const gapAfter = (k, next) => {
+  if (next === "line") return 200;
+  if (k === "line") return 60;
+  if (k[0] === "s" || k[0] === "w") return GAP + 90;
+  return GAP + 30;
+};
+ORDER.forEach((k, idx) => { POS[k] = cursor; cursor += heightOf(k) + (idx < ORDER.length - 1 ? gapAfter(k, ORDER[idx + 1]) : GAP); });
 const CANVAS_END = cursor;
 
 /* Story block, as measured on the reference: the photo sits at 60% and
