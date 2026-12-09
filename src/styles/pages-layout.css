@@ -204,3 +204,30 @@ html body .sag-footer__legal { grid-column: 1 / -1; text-align: left; margin-top
 html body .sag-jgrid__item { position: relative; }
 .sag-jgrid__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 10px 8px; font-size: 11px; letter-spacing: .06em; text-transform: lowercase; color: #fff; text-align: left; background: linear-gradient(transparent, rgba(0,0,0,.55)); opacity: 0; transition: opacity .3s; }
 .sag-jgrid__item:hover .sag-jgrid__cap, .sag-jgrid__item:focus-visible .sag-jgrid__cap { opacity: 1; }
+
+/* ---------- Vertical rhythm pass (9 Dec) ---------- */
+/* footer: more air above it on every page */
+html body .sag-footer { padding-top: 120px; padding-bottom: 72px; }
+/* artist page: clearer breaks between sections, bio and CTA */
+html body .sag-asec { margin-bottom: 96px; }
+html body .sag-abio { padding-bottom: 24px; }
+html body .sag-acta { padding-top: 120px !important; padding-bottom: 120px !important; }
+/* partnerships: room between intro, strip, partners and footer */
+html body .sg-partner__strip { margin-top: 96px; }
+html body .sg-partner .sag-partners { margin-top: 120px; padding: 80px 0; }
+html body .sg-partner { padding-bottom: 40px; }
+/* agency: more space before services */
+html body .sg-agency__services { padding-top: 40px; padding-bottom: 120px; }
+/* contact page: breathing room above and below the form */
+html body .sg-contact-page { padding-top: 120px; padding-bottom: 80px; }
+@media (max-width: 760px) {
+  html body .sag-footer { padding-top: 72px; padding-bottom: 48px; }
+  html body .sag-asec { margin-bottom: 64px; }
+  html body .sag-acta { padding-top: 72px !important; padding-bottom: 72px !important; }
+  html body .sg-partner__strip { margin-top: 56px; }
+  html body .sg-partner .sag-partners { margin-top: 64px; }
+  html body .sg-contact-page { padding-top: 88px; }
+}
+/* partner logos strip readable on the white partnerships page */
+html body .sg-partner .sag-partners, html body .sg-partner .sag-partners * { color: #111 !important; border-color: rgba(0,0,0,.15) !important; }
+html body .sg-partner .sag-partners img { filter: invert(1) grayscale(1); }
