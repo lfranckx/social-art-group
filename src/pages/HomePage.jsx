@@ -66,10 +66,12 @@ export default function HomePage() {
 
         {STORIES.map((s) => (
           <section key={s.title} className="sg-abs sg-story" style={{ top: px(s.y - 900), left: px(510), width: px(420) }}>
-            <ScrollFocus className="sg-story__card" drift={[0, 50]} peak={0.9} style={{ height: px(557) }}>
+            {/* reference: story card is static (no scale/fade), image held at 60% */}
+            <Link to={s.to} className="sg-story__card" style={{ height: px(557) }} tabIndex={-1} aria-hidden="true">
               <img src={s.img} alt="" loading="lazy" />
-              <h2 className="sg-serif sg-story__title">{s.title}</h2>
-            </ScrollFocus>
+              <span className="sg-serif sg-story__title">{s.title}</span>
+            </Link>
+            <h2 className="sag-sr">{s.title}</h2>
             <Reveal className="sg-story__body">
               <p>{s.text}</p>
               <hr />
