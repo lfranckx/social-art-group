@@ -1,12 +1,14 @@
-import React, { useRef } from "react";
+import React, { lazy, Suspense, useRef } from "react";
 import { motion as Motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
 import HeroVideo from "../components/hero/HeroVideo";
-import Contact from "../components/Contact";
-import Partners from "../components/Partners";
 import ScrollFocus from "../components/motion/ScrollFocus";
 import { Reveal } from "../components/motion/Reveal";
 import "../styles/home-layout.css";
+
+// below-the-fold blocks load after the hero is on screen
+const Contact = lazy(() => import("../components/Contact"));
+const Partners = lazy(() => import("../components/Partners"));
 
 const P = (f) => `/placeholders/${f}.webp`;
 
@@ -132,8 +134,10 @@ export default function HomePage() {
       </div>
 
       {/* SAG content kept from the live site: partner logos + inquiry form */}
-      <Partners />
-      <Contact />
+      <Suspense fallback={null}>
+        <Partners />
+        <Contact />
+      </Suspense>
     </div>
   );
 }
