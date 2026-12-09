@@ -96,8 +96,7 @@ export default function Header() {
         <div className="sag-hdr__right sag-label">
           {artist ? (
             <>
-              <a href={artist.instagram} target="_blank" rel="noreferrer">instagram</a>
-              <span className="sag-bc__sep">/</span>
+              {artist.instagram && (<><a href={artist.instagram} target="_blank" rel="noreferrer">instagram</a><span className="sag-bc__sep">/</span></>)}
               <div className="sag-enq" onMouseEnter={() => setEnq(true)} onMouseLeave={() => setEnq(false)}>
                 <button className="sag-enq__btn" aria-expanded={enq} onClick={() => setEnq((v) => !v)}>enquire</button>
                 {enq && (

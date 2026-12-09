@@ -40,34 +40,35 @@ const PLACEHOLDER_BIO = [
   "Two or three short paragraphs work best: background, signature work, and notable clients or stages.",
 ];
 
-/* PLACEHOLDER ROSTER — 25 slots (target from the Dec 2 call).
-   Real names, handles and photos come from SAG's artist list. */
+/* SAG ROSTER — real names from the live socialartgroup.com roster.
+   Social links intentionally left out until SAG approves them (add instagram/tiktok URLs per artist later).
+   Disciplines are best guesses from handles (colorist → Color etc.) — confirm with SAG.
+   Photos, bios and portfolio images are still placeholders. */
 const raw = [
-  ["artist name 01", "@artisthandle01", 1, "Color"],
-  ["artist name 02", "@artisthandle02", 2, "Makeup"],
-  ["artist name 03", "@artisthandle03", 3, "Hair"],
-  ["artist name 04", "@artisthandle04", 4, "Barbering"],
-  ["artist name 05", "@artisthandle05", 5, "Education"],
-  ["artist name 06", "@artisthandle06", 6, "Hair"],
-  ["artist name 07", "@artisthandle07", 7, "Color"],
-  ["artist name 08", "@artisthandle08", 8, "Hair"],
-  ["artist name 09", "@artisthandle09", 9, "Color"],
-  ["artist name 10", "@artisthandle10", 10, "Makeup"],
-  ["artist name 11", "@artisthandle11", 11, "Hair"],
-  ["artist name 12", "@artisthandle12", 12, "Barbering"],
-  ["artist name 13", "@artisthandle13", 13, "Education"],
-  ["artist name 14", "@artisthandle14", 14, "Hair"],
-  ["artist name 15", "@artisthandle15", 15, "Color"],
-  ["artist name 16", "@artisthandle16", 16, "Hair"],
-  ["artist name 17", "@artisthandle17", 17, "Color"],
-  ["artist name 18", "@artisthandle18", 18, "Makeup"],
-  ["artist name 19", "@artisthandle19", 19, "Hair"],
-  ["artist name 20", "@artisthandle20", 20, "Barbering"],
-  ["artist name 21", "@artisthandle21", 21, "Education"],
-  ["artist name 22", "@artisthandle22", 22, "Hair"],
-  ["artist name 23", "@artisthandle23", 23, "Color"],
-  ["artist name 24", "@artisthandle24", 24, "Hair"],
-  ["artist name 25", "@artisthandle25", 25, "Color"]
+  ["johnny ramirez", 1, "Hair"],
+  ["leysa carrillo", 2, "Makeup"],
+  ["sonna brado", 3, "Hair"],
+  ["wes palmer", 4, "Hair"],
+  ["jessica scott santo", 5, "Hair"],
+  ["jack howard", 6, "Color"],
+  ["min kim", 7, "Color"],
+  ["michelle o'connor", 8, "Makeup"],
+  ["ira pope sage", 9, "Hair"],
+  ["tippi shorter", 10, "Hair"],
+  ["lisa giles", 11, "Hair"],
+  ["savvy hicks", 12, "Hair"],
+  ["gina bianca", 13, "Hair"],
+  ["pekela riley", 14, "Hair"],
+  ["chita beseau", 15, "Hair"],
+  ["ethan king", 16, "Barbering"],
+  ["laura gibson", 17, "Color"],
+  ["rolando aqui", 18, "Hair"],
+  ["jay mahmood", 19, "Hair"],
+  ["whitney vermeer", 20, "Hair"],
+  ["greg gilmore", 21, "Hair"],
+  ["jorge x", 22, "Education"],
+  ["erin ray", 23, "Hair"],
+  ["danielle fusco", 24, "Hair"],
 ];
 
 const slugify = (s) =>
@@ -91,11 +92,11 @@ const placeholderPortfolio = (n, name) => ({
   social: [],
 });
 
-export const ARTISTS = raw.map(([name, handle, n, discipline]) => ({
+export const ARTISTS = raw.map(([name, n, discipline]) => ({
   slug: slugify(name),
   name,
-  handle,
-  instagram: `https://instagram.com/${handle.replace("@", "")}`,
+  handle: null,
+  instagram: null,
   tiktok: null,
   discipline,
   headline: "Placeholder headline",
@@ -104,8 +105,8 @@ export const ARTISTS = raw.map(([name, handle, n, discipline]) => ({
   portfolio: placeholderPortfolio(n, name),
   /* Top content: 2–3 posts linking out to Instagram / TikTok. */
   topContent: [
-    { platform: "Instagram", url: `https://instagram.com/${handle.replace("@", "")}`, thumb: pick("social", n) },
-    { platform: "Instagram", url: `https://instagram.com/${handle.replace("@", "")}`, thumb: pick("social", n + 1) },
+    { platform: "Instagram", url: "#", thumb: pick("social", n) },
+    { platform: "Instagram", url: "#", thumb: pick("social", n + 1) },
     { platform: "TikTok", url: "#", thumb: pick("social", n + 2) },
   ],
 }));

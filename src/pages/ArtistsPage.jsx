@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion as Motion, useMotionValue, useSpring } from "framer-motion";
 import { ARTISTS, DISCIPLINES } from "../data/artists";
-import { artistUrl, catSlug } from "../lib/routes";
+import { catSlug } from "../lib/routes";
 import "../styles/roster.css";
 
 /* SAG roster: sticky discipline list on the left, every discipline's
@@ -60,14 +60,14 @@ export default function ArtistsPage() {
             <ul key={g.d} className={`sag-roster__col ${i === active ? "is-active" : ""}`} aria-label={g.d}>
               {g.list.map((a) => (
                 <li key={a.slug}>
-                  <Link
-                    to={artistUrl(a)}
-                    tabIndex={i === active ? 0 : -1}
+                  {/* plain names for now — artist pages get linked once SAG sends content */}
+                  <span
+                    className="sag-roster__name"
                     onMouseEnter={() => setHover(a)}
                     onMouseLeave={() => setHover(null)}
                   >
                     {a.name}
-                  </Link>
+                  </span>
                 </li>
               ))}
             </ul>

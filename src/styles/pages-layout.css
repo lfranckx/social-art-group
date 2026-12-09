@@ -93,3 +93,5 @@ html body .sag-menu__mark { position: absolute; inset: 0; display: grid; place-c
 html body .sag-roster__col { columns: auto; column-count: 1; width: 380px; }
 html body .sag-asec { padding: 0; min-height: 0; }
 html body .sag-jgrid__item { max-width: none; min-width: 0; }
+html body .sag-roster__name { font-size: 21.96px; line-height: 27px; text-transform: lowercase; color: #000; cursor: default; }
+@media (max-width: 760px) { html body .sag-roster__name { font-size: 20px; } }
