@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useRef } from "react";
+import { motion as Motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
 import HeroVideo from "../components/hero/HeroVideo";
 import Contact from "../components/Contact";
@@ -38,7 +39,7 @@ const px = (n) => `calc(var(--u) * ${n})`;
 /* Vertical rhythm: instead of the reference's raw y positions (which leave
    long empty stretches once images fade), blocks are stacked in order with a
    fixed gap. Nothing can overlap, and dead space is capped at GAP. */
-const GAP = 170;   // > the 140px diagonal drift, so moving photos never touch
+const GAP = 130;   // tight rhythm; drift below is kept under this so photos never touch
 const ORDER = ["p0", "s0", "p1", "s1", "w0", "p2", "s2", "p3", "s3", "p4", "line", "w1"];
 const heightOf = (k) => {
   const [t, i] = [k[0], +k.slice(1)];
@@ -51,6 +52,32 @@ const POS = {};
 let cursor = 1450;                    // first block starts just under "start here"
 for (const k of ORDER) { POS[k] = cursor; cursor += heightOf(k) + GAP; }
 const CANVAS_END = cursor;
+
+/* Story block, as measured on the reference: the photo sits at 60% and
+   brightens to 80% as it crosses the middle of the screen; the title,
+   paragraph and READ MORE fade in as the block rises and fade out as it
+   leaves (tied to scroll, so it rewinds). */
+function Story({ s, order }) {
+  const ref = useRef(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const imgO = useTransform(scrollYProgress, [0, 0.35, 0.5, 0.65, 1], [0.6, 0.6, 0.8, 0.6, 0.6]);
+  const txtO = useTransform(scrollYProgress, [0.1, 0.3, 0.75, 0.92], [0, 1, 1, 0]);
+  return (
+    <section ref={ref} className="sg-abs sg-story" style={{ top: px(s.y - 900), left: px(510), width: px(420), order }}>
+      <Link to={s.to} className="sg-story__card" style={{ height: px(557) }} tabIndex={-1} aria-hidden="true">
+        <Motion.img src={s.img} alt="" loading="lazy" style={reduce ? undefined : { opacity: imgO }} />
+        <Motion.span className="sg-serif sg-story__title" style={reduce ? undefined : { opacity: txtO }}>{s.title}</Motion.span>
+      </Link>
+      <h2 className="sag-sr">{s.title}</h2>
+      <Motion.div className="sg-story__body" style={reduce ? undefined : { opacity: txtO }}>
+        <p>{s.text}</p>
+        <hr />
+        <Link to={s.to} className="sg-more">read more</Link>
+      </Motion.div>
+    </section>
+  );
+}
 
 export default function HomePage() {
   return (
@@ -70,41 +97,27 @@ export default function HomePage() {
 
         {PAIRS.map((p, i) => ({ ...p, y: POS[`p${i}`] })).map((p, i) => (
           <React.Fragment key={`p${i}`}>
-            <ScrollFocus className="sg-abs sg-img" travel={[-48, 140]} peak={0.8}
-              style={{ top: px(p.y - 900), left: px(64), width: px(p.l.w), height: px(p.l.h) }}>
+            <ScrollFocus className="sg-abs sg-img" travel={[-40, 60]} peak={0.8}
+              style={{ order: ORDER.indexOf(`p${i}`), top: px(p.y - 900), left: px(64), width: px(p.l.w), height: px(p.l.h) }}>
               <img src={p.l.src} alt="" loading="lazy" />
             </ScrollFocus>
-            <ScrollFocus className="sg-abs sg-img" travel={[48, 140]} peak={0.8}
-              style={{ top: px(p.y + 400 - 900), left: px(1376 - p.r.w), width: px(p.r.w), height: px(p.r.h) }}>
+            <ScrollFocus className="sg-abs sg-img" travel={[40, 60]} peak={0.8}
+              style={{ order: ORDER.indexOf(`p${i}`), top: px(p.y + 400 - 900), left: px(1376 - p.r.w), width: px(p.r.w), height: px(p.r.h) }}>
               <img src={p.r.src} alt="" loading="lazy" />
             </ScrollFocus>
           </React.Fragment>
         ))}
 
-        {STORIES.map((s, i) => ({ ...s, y: POS[`s${i}`] })).map((s) => (
-          <section key={s.title} className="sg-abs sg-story" style={{ top: px(s.y - 900), left: px(510), width: px(420) }}>
-            {/* reference: story card is static (no scale/fade), image held at 60% */}
-            <Link to={s.to} className="sg-story__card" style={{ height: px(557) }} tabIndex={-1} aria-hidden="true">
-              <img src={s.img} alt="" loading="lazy" />
-              <span className="sg-serif sg-story__title">{s.title}</span>
-            </Link>
-            <h2 className="sag-sr">{s.title}</h2>
-            <Reveal className="sg-story__body">
-              <p>{s.text}</p>
-              <hr />
-              <Link to={s.to} className="sg-more">read more</Link>
-            </Reveal>
-          </section>
-        ))}
+        {STORIES.map((s, i) => <Story key={s.title} s={{ ...s, y: POS[`s${i}`] }} order={ORDER.indexOf(`s${i}`)} />)}
 
-        {WIDES.map((w, i) => ({ ...w, y: POS[`w${i}`] })).map((w) => (
-          <ScrollFocus key={w.y} className="sg-abs sg-img" drift={[0, 40]} peak={0.8}
-            style={{ top: px(w.y - 900), left: 0, width: px(1440), height: px(1086) }}>
+        {WIDES.map((w, i) => ({ ...w, y: POS[`w${i}`] })).map((w, i) => (
+          <ScrollFocus key={w.y} className="sg-abs sg-img sg-wide" travel={[0, 0]} peak={0.8}
+            style={{ order: ORDER.indexOf(`w${i}`), top: px(w.y - 900), left: 0, width: px(1440), height: px(1086) }}>
             <img src={w.src} alt="" loading="lazy" />
           </ScrollFocus>
         ))}
 
-        <p className="sg-abs sg-serif sg-line" style={{ top: px(POS.line - 900), left: 0, width: "100%" }}>
+        <p className="sg-abs sg-serif sg-line" style={{ order: ORDER.indexOf("line"), top: px(POS.line - 900), left: 0, width: "100%" }}>
           where art meets strategy
         </p>
       </div>

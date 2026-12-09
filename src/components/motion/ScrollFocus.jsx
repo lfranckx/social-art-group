@@ -26,7 +26,11 @@ export default function ScrollFocus({
   // travel mode = measured reference curve: grows to full size quickly on entry,
   // holds at peak opacity through the middle, shrinks/fades on exit,
   // while drifting diagonally at a constant rate the whole time
-  const t = travel;
+  // phones stack everything in one column, so the sideways/vertical drift is
+  // switched off there (it would push photos into each other)
+  const narrow = typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches;
+  const u = typeof window !== "undefined" ? Math.min(window.innerWidth, 1440) / 1440 : 1; // same scale as --u
+  const t = travel && (narrow ? [0, 0] : [travel[0] * u, travel[1] * u]);
   const opacity = useTransform(scrollYProgress, t ? [0, 0.3, 0.75, 1] : [0, 0.5, 1], t ? [0, peak, peak, 0] : [0, peak, 0]);
   const scale = useTransform(scrollYProgress, t ? [0, 0.2, 0.8, 1] : [0, 0.5, 1], t ? [minScale, 1, 1, minScale] : [minScale, 1, minScale]);
   const x = useTransform(scrollYProgress, [0, 0.5, 1], t ? [-t[0], 0, t[0]] : [drift[0], 0, -drift[0]]);
