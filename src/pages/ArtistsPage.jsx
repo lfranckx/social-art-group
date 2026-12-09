@@ -36,7 +36,7 @@ export default function ArtistsPage() {
 
   /* Reference layout: names run down in columns of 16, then wrap into the
      next column; each discipline's block is as wide as its columns. */
-  const ROWS = 16, COLW = 236, GROUP_GAP = 0;
+  const ROWS = 18, COLW = 236, GROUP_GAP = 0;
   const widths = groups.map((g) => Math.ceil(g.list.length / ROWS) * COLW + GROUP_GAP);
   const offset = widths.slice(0, active).reduce((a, b) => a + b, 0);
 

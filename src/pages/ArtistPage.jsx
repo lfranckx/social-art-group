@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { getArtist, sectionsFor, ARTISTS } from "../data/artists";
 import { getLenis } from "../lib/lenis";
 import ArtistHero from "../components/artist/ArtistHero";
@@ -62,7 +62,15 @@ export default function ArtistPage() {
     if (key === "biography")
       return (
         <div className="sag-abio">
-          {artist.bio.map((p, i) => <Reveal key={i} delay={i * 0.08}><p>{p}</p></Reveal>)}
+          <div className="sag-abio__text">
+            {artist.bio.map((p, i) => <Reveal key={i} delay={i * 0.08}><p>{p}</p></Reveal>)}
+          </div>
+          <dl className="sag-abio__facts">
+            <div><dt>discipline</dt><dd>{artist.discipline.toLowerCase()}</dd></div>
+            <div><dt>represented by</dt><dd>social art group</dd></div>
+            <div><dt>available for</dt><dd>campaigns, education, events</dd></div>
+            <Link className="sag-pill sag-abio__btn" to={`/contact?artist=${artist.slug}&type=booking`}>enquire</Link>
+          </dl>
         </div>
       );
     if (IMAGE_SECTIONS.includes(key)) {
