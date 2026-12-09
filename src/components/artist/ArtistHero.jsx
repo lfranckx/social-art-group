@@ -15,7 +15,6 @@ export default function ArtistHero({ artist }) {
       <div className="sag-ahero__shade" />
       <div className="sag-ahero__text">
         <SplitText text={artist.name} className="sag-display sag-ahero__name" />
-        <p className="sag-label sag-ahero__meta">{artist.discipline.toLowerCase()}{artist.handle ? ` · ${artist.handle}` : ""}</p>
       </div>
     </header>
   );

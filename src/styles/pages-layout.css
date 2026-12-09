@@ -101,3 +101,32 @@ html body .sag-roster__name { font-size: 21.96px; line-height: 27px; text-transf
 html body .sag-hdr { padding: 20px calc(var(--u) * 252) 20px calc(var(--u) * 164); }
 html body .sag-hdr--home { padding-left: calc(var(--u) * 224); }
 @media (max-width: 760px) { html body .sag-hdr, html body .sag-hdr--home { padding: 16px 20px; } }
+
+/* ---------- Artist page v2 (reference measurements) ---------- */
+html body .sag-ahero__name { font-size: calc(var(--u) * 112); text-transform: uppercase; letter-spacing: .02em; }
+html body .sag-artist__body { padding-top: 120px; padding-bottom: 80px; }
+/* side nav: 24px items, inactive at .6, right edge at x192 */
+html body .sag-artist__body { grid-template-columns: calc(var(--u) * 192) 1fr; gap: calc(var(--u) * 36); }
+html body .sag-sidenav { top: 230px; gap: 24px; }
+html body .sag-sidenav__item { font-size: 24px; letter-spacing: 0; line-height: 24px; opacity: .6; }
+html body .sag-sidenav__item.is-active { opacity: 1; }
+/* sections sit tight: 18px between rows, 48px between sections */
+html body .sag-asec { margin: 0 0 48px; }
+.sag-jgrid { --rowmax: 460px; display: flex; flex-direction: column; gap: 18px; margin: 0; }
+.sag-jgrid__row { display: flex; gap: 12px; width: 100%; }
+html body .sag-jgrid__item { height: 100%; flex-basis: 0; }
+html body .sag-showmore { display: block; margin: 18px auto 0; font-size: 14px; text-transform: lowercase; text-decoration: none; opacity: .6; }
+html body .sag-showmore:hover { opacity: 1; }
+/* video: 2 columns, 588×331 cards, 32px uppercase title over the poster */
+html body .sag-vgrid { grid-template-columns: repeat(2, minmax(0, 588px)); gap: 24px; justify-content: center; }
+html body .sag-vtile__title { font-size: calc(var(--u) * 32); letter-spacing: .02em; line-height: 1.1; }
+/* biography: narrow centred column */
+html body .sag-abio { max-width: 444px; margin: 0 auto; padding-bottom: 0; }
+/* CTA + footer: less dead space */
+html body .sag-acta { padding-top: 64px !important; padding-bottom: 64px !important; }
+@media (max-width: 760px) {
+  .sag-jgrid__row { flex-wrap: wrap; aspect-ratio: auto !important; }
+  html body .sag-jgrid__item { flex: 1 1 45% !important; height: 220px; }
+  html body .sag-vgrid { grid-template-columns: 1fr; }
+  html body .sag-sidenav__item { font-size: 16px; }
+}
