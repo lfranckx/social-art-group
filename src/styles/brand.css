@@ -411,3 +411,9 @@ html body .sag-card__cats { margin: 6px 0 0; font-size: 13px; opacity: .7; line-
   html body .sag-cards__filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px 32px; padding: 0 20px; scrollbar-width: none; }
   html body .sag-cards__filter { flex: none; }
 }
+/* artist side menu: room for longer category names ("transformations", "red carpet") */
+@media (min-width: 761px) {
+  html body .sag-artist__body { grid-template-columns: max(250px, calc(var(--u) * 220)) 1fr; }
+  html body .sag-sidenav { padding-left: 20px; }
+  html body .sag-sidenav__item { white-space: nowrap; }
+}
