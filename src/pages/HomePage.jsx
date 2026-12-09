@@ -47,7 +47,7 @@ const px = (n) => `calc(var(--u) * ${n})`;
    long empty stretches once images fade), blocks are stacked in order with a
    fixed gap. Nothing can overlap, and dead space is capped at GAP. */
 const GAP = 130;   // tight rhythm; drift below is kept under this so photos never touch
-const ORDER = ["p0", "s0", "p1", "s1", "w0", "p2", "s2", "p3", "s3", "p4", "w1"];
+const ORDER = ["p0", "s0", "p1", "s1", "w0", "p2", "s2", "p3", "s3", "p4", "line", "w1"];
 const heightOf = (k) => {
   const [t, i] = [k[0], +k.slice(1)];
   if (t === "p") { const p = PAIRS[i]; return Math.max(p.l.h, 400 + p.r.h); }
@@ -61,7 +61,7 @@ let cursor = 1640;                    // ~300px below "start here / artists | br
    wide images, the line sits close to the wide photo it introduces */
 const gapAfter = (k, next) => {
   if (next === "line") return 200;
-  if (k === "line") return 60;
+  if (k === "line") return 120;         // margin between the tagline and its photo
   if (k[0] === "s") return GAP + 180;   // after a story's READ MORE (~330 visible)
   if (k[0] === "w") return GAP + 170;   // after a wide photo
   return GAP + 170;                     // after a photo pair (~300)
@@ -128,13 +128,13 @@ export default function HomePage() {
         {STORIES.map((s, i) => <Story key={s.title} s={{ ...s, y: POS[`s${i}`] }} order={ORDER.indexOf(`s${i}`)} />)}
 
         {WIDES.map((w, i) => ({ ...w, y: POS[`w${i}`] })).map((w, i) => (
-          <ScrollFocus key={w.y} className="sg-abs sg-img sg-wide" travel={[0, 0]} peak={0.8} floor={0.3}
+          <ScrollFocus key={w.y} className="sg-abs sg-img sg-wide" travel={[0, 0]} peak={0.8} floor={i === 1 ? 0.8 : 0.3} minScale={i === 1 ? 1 : 0.85}
             style={{ order: ORDER.indexOf(`w${i}`), top: px(w.y - 900), left: 0, width: px(1440), height: px(1086) }}>
             <img src={w.src} alt="" loading="lazy" />
           </ScrollFocus>
         ))}
 
-        <p className="sg-abs sg-serif sg-line" style={{ order: ORDER.length, top: px(POS.w1 - 900 + 150), left: 0, width: "100%", zIndex: 2 }}>
+        <p className="sg-abs sg-serif sg-line" style={{ order: ORDER.indexOf("line"), top: px(POS.line - 900), left: 0, width: "100%" }}>
           where art meets strategy
         </p>
       </div>

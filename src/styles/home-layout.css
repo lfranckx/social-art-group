@@ -59,12 +59,10 @@
 html body .sg-home .sag-partners { padding: 64px 0; }
 html body .sg-home .contact-section { padding-top: 80px; padding-bottom: 80px; }
 .sg-line { margin: 0; line-height: 70px; }
-/* tagline sits over the top of the last wide photo (no empty band above it) */
-.sg-line { color: rgba(255,255,255,.85); pointer-events: none; text-shadow: 0 2px 24px rgba(0,0,0,.6); }
-@media (max-width: 760px) { .sg-line { order: 99 !important; margin-top: -40vw !important; position: relative; } }
-@media (max-width: 760px) { .sg-line { font-size: 5.2vw !important; white-space: nowrap; margin-top: calc(-75vw + 20px) !important; margin-bottom: calc(75vw - 60px); } }
+/* tagline sits above the last wide photo with a small margin */
+.sg-line { color: rgba(255,255,255,.7); }
 @media (max-width: 760px) {
   html body .sg-wide { width: 100% !important; margin: 0 !important; aspect-ratio: 4 / 3; }
-  html body .sg-line { margin-bottom: 0 !important; margin-top: calc(-75vw + 24px - 88px) !important; }
+  html body .sg-line { font-size: 5.2vw !important; white-space: nowrap; margin: 0 0 -24px !important; }
 }
 html body .sg-home .sag-partners { margin-top: 160px; }
